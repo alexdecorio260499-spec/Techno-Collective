@@ -183,6 +183,7 @@
           </div>
 
           <div class="feed-grid--ig" id="ig-grid"></div>
+          <section class="archived-tray" id="archived-tray" hidden aria-label="Archived posts"></section>
         </div>
       </section>
 
@@ -225,6 +226,8 @@
       <div class="dialog-header__actions">
         <button type="button" class="btn btn--sm" id="btn-prev-post">← Prev</button>
         <button type="button" class="btn btn--sm" id="btn-next-post">Next →</button>
+        <button type="button" class="btn btn--sm btn--amber" id="btn-archive-post" title="Archive post completely (hide from feed, restorable)">Archive</button>
+        <button type="button" class="btn btn--sm btn--danger" id="btn-delete-post" title="Delete post and rendered files permanently">Delete</button>
         <button type="button" class="btn btn--sm btn--ghost" id="btn-reset-post">Reset</button>
         <button type="button" class="btn btn--sm" id="btn-close-inspector">Close ×</button>
       </div>

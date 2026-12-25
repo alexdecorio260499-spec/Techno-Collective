@@ -79,11 +79,48 @@ export function renderEditorialDashboardBanner(data) {
   `;
 }
 
+export function renderArchivedPostsDrawer(archivedPosts = [], basePath = '/campaign/editions/edition_khaos_transmission_01') {
+  if (!archivedPosts.length) return '';
+  return `
+    <section class="t01-phase-section t01-archived-section" style="margin-top:28px; border-top:1px dashed rgba(245,201,118,0.35); padding-top:20px;">
+      <div class="phase-header">
+        <span class="mono phase-num" style="color:#f5c976; border-color:rgba(245,201,118,0.4);">ARCHIVE // ${archivedPosts.length}</span>
+        <h3 class="phase-title">ARCHIVED POSTS (HIDDEN FROM ACTIVE FEED)</h3>
+        <span class="phase-count mono muted">${archivedPosts.length} ARCHIVED</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:14px; margin-top:14px;">
+        ${archivedPosts.map((p) => {
+          const imgSrc = p.imageUrl || (p.fileStem ? `${basePath}/posts/${p.fileStem}.jpg` : '');
+          const archDate = p.archivedAt ? new Date(p.archivedAt).toLocaleDateString() : 'Archived';
+          return `
+            <article style="background:rgba(255,255,255,0.02); border:1px solid rgba(245,201,118,0.28); display:flex; flex-direction:column; opacity:0.9;">
+              ${imgSrc ? `<div style="aspect-ratio:4/5; background:#000; overflow:hidden; border-bottom:1px solid var(--line); filter:grayscale(0.35);"><img src="${esc(imgSrc)}" alt="Archived Post ${esc(p.id)}" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy"></div>` : ''}
+              <div style="padding:10px; display:flex; flex-direction:column; gap:6px; flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mono text-xs" style="color:#f5c976;">POST ${esc(p.id)} · ARCHIVED</span>
+                  <span class="mono muted text-xs">${esc(archDate)}</span>
+                </div>
+                <strong style="font-size:12px; color:#fff;">${esc(p.title || '')}</strong>
+                <div class="mono muted text-xs">${esc(p.publishDate || p.timing || '')}</div>
+                <div style="display:flex; gap:6px; margin-top:auto; padding-top:8px;">
+                  <button type="button" class="btn small primary" data-t01-restore-post="${esc(p.id)}" style="flex:1;">↩ Restore</button>
+                  <button type="button" class="btn small danger" data-t01-delete-post="${esc(p.id)}" data-from-archive="true" style="color:#ff6b6b; border-color:rgba(255,92,92,0.4); background:rgba(255,92,92,0.08);" title="Permanently delete post and files">🗑 Delete</button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('')}
+      </div>
+    </section>
+  `;
+}
+
 /**
  * VIEW 01 (DEFAULT): Clean Instagram Feed Mockup — matching Edition G4's polished look!
  */
 export function renderEditorialGridView(data, currentMeta = {}, aspectMode = 'portrait') {
   const posts = data.posts || [];
+  const archivedPosts = data.archivedPosts || [];
   const profileSequence = [...posts].reverse(); // Post 15 down to Post 01 (live IG order)
   const basePath = currentMeta.basePath || data.basePath || '/campaign/editions/edition_khaos_transmission_01';
   const hubUrl = currentMeta.lookbookUrl || data.lookbookUrl || '/transmission01/overview/';
@@ -169,11 +206,16 @@ export function renderEditorialGridView(data, currentMeta = {}, aspectMode = 'po
                   <button type="button" class="btn small primary">Inspect &amp; Edit</button>
                   <a href="${esc(hubUrl)}?post=${esc(p.id)}" target="_blank" class="btn small" onclick="event.stopPropagation()">Live SVG ↗</a>
                 </div>
+                <div class="ig-overlay-actions" style="margin-top:5px;">
+                  <button type="button" class="btn small" data-t01-archive-post="${esc(p.id)}" onclick="event.stopPropagation()" style="color:#f5c976; border-color:rgba(245,201,118,0.4); background:rgba(245,201,118,0.08);" title="Archive post (hide from feed, keep restorable)">Archive</button>
+                  <button type="button" class="btn small danger" data-t01-delete-post="${esc(p.id)}" onclick="event.stopPropagation()" style="color:#ff6b6b; border-color:rgba(255,92,92,0.4); background:rgba(255,92,92,0.08);" title="Delete post and rendered files permanently">Delete</button>
+                </div>
               </div>
             </div>
           `;
         }).join('')}
       </div>
+      ${renderArchivedPostsDrawer(archivedPosts, basePath)}
     </div>
   `;
 }
@@ -371,9 +413,11 @@ export function renderEditorialPhasesView(data, { typeFilter = 'ALL', statusFilt
                           <select class="t01-status-select status-${statusClass(p.status)}" data-t01-inline-status="${esc(p.id)}" data-t01-kind="post">
                             ${STATUS_OPTIONS.map((st) => `<option value="${st}" ${p.status === st ? 'selected' : ''}>${st}</option>`).join('')}
                           </select>
-                          <div style="display:flex; gap:6px;">
-                            <a href="${esc(hubUrl)}?post=${esc(p.id)}" target="_blank" class="btn small" onclick="event.stopPropagation()">Live SVG ↗</a>
+                          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <a href="${esc(hubUrl)}?post=${esc(p.id)}" target="_blank" class="btn small" onclick="event.stopPropagation()">SVG ↗</a>
                             <button type="button" class="btn small primary" data-t01-inspect="${esc(p.id)}" data-t01-kind="post">Edit</button>
+                            <button type="button" class="btn small" data-t01-archive-post="${esc(p.id)}" onclick="event.stopPropagation()" style="color:#f5c976; border-color:rgba(245,201,118,0.4);" title="Archive post">Archive</button>
+                            <button type="button" class="btn small danger" data-t01-delete-post="${esc(p.id)}" onclick="event.stopPropagation()" style="color:#ff6b6b; border-color:rgba(255,92,92,0.4);" title="Delete post permanently">✕</button>
                           </div>
                         </div>
                       </div>
@@ -415,6 +459,7 @@ export function renderEditorialPhasesView(data, { typeFilter = 'ALL', statusFilt
           </table>
         </div>
       </section>
+      ${renderArchivedPostsDrawer(data.archivedPosts || [], basePath)}
     </div>
   `;
 }
@@ -467,6 +512,8 @@ export function renderEditorialCalendarView(data) {
                 <td style="white-space:nowrap;">
                   <a href="${esc(hubUrl)}?post=${esc(p.id)}" target="_blank" class="btn small">SVG ↗</a>
                   <button type="button" class="btn small" data-t01-inspect="${esc(p.id)}" data-t01-kind="post">Edit</button>
+                  <button type="button" class="btn small" data-t01-archive-post="${esc(p.id)}" style="color:#f5c976; border-color:rgba(245,201,118,0.4);" title="Archive post">Archive</button>
+                  <button type="button" class="btn small danger" data-t01-delete-post="${esc(p.id)}" style="color:#ff6b6b; border-color:rgba(255,92,92,0.4);" title="Delete post permanently">✕</button>
                 </td>
               </tr>
             `).join('')}
@@ -546,7 +593,7 @@ export function renderEditorialRulesView(data) {
 /**
  * Clean Modal Inspector showing the rendered poster + Live SVG Customizer link + Editable Form.
  */
-export function openEditorialModal({ item, kind, editionId, editionTitle, onSave }) {
+export function openEditorialModal({ item, kind, editionId, editionTitle, onSave, onArchive, onDelete }) {
   const modal = document.getElementById('campaign-modal');
   if (!modal || !item) return;
 
@@ -671,9 +718,15 @@ export function openEditorialModal({ item, kind, editionId, editionTitle, onSave
               <textarea name="productionNotes" rows="3">${esc(item.productionNotes || '')}</textarea>
             </label>
 
-            <div class="t01-modal-save-bar">
+            <div class="t01-modal-save-bar" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
               <button type="submit" class="btn primary" id="t01-btn-save">Save Changes</button>
               <button type="button" class="btn close-modal-btn">← Close</button>
+              ${kind === 'post' ? `
+                <div style="margin-left:auto; display:flex; gap:8px;">
+                  <button type="button" class="btn small" id="t01-btn-archive" style="color:#f5c976; border-color:rgba(245,201,118,0.45); background:rgba(245,201,118,0.08);" title="Move post to Archive (hidden from feed, restorable)">Archive Post</button>
+                  <button type="button" class="btn small danger" id="t01-btn-delete" style="color:#ff6b6b; border-color:rgba(255,92,92,0.45); background:rgba(255,92,92,0.1);" title="Permanently delete post and rendered files">Delete Permanently</button>
+                </div>
+              ` : ''}
             </div>
           </form>
         </div>
@@ -695,6 +748,20 @@ export function openEditorialModal({ item, kind, editionId, editionTitle, onSave
         const b = modal.querySelector('#t01-btn-copy-caption');
         if (b) { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy Caption'; }, 1500); }
       });
+    });
+
+    modal.querySelector('#t01-btn-archive')?.addEventListener('click', async () => {
+      if (typeof onArchive === 'function') {
+        const ok = await onArchive(item.id, { editionId });
+        if (ok && modal.open) modal.close();
+      }
+    });
+
+    modal.querySelector('#t01-btn-delete')?.addEventListener('click', async () => {
+      if (typeof onDelete === 'function') {
+        const ok = await onDelete(item.id, { editionId });
+        if (ok && modal.open) modal.close();
+      }
     });
 
     modal.querySelector('#t01-edit-form')?.addEventListener('submit', async (e) => {

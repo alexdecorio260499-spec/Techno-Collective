@@ -24,6 +24,31 @@ export function createCampaignView(app) {
   let activeEditionId = 'edition_khaos_01_system_fracture';
   const editionsCache = {};
   const editionPayloadCache = {};
+  const archivedPostsCache = {};
+  const LOCAL_ARCHIVE_KEY = 'rup_campaign_archived_posts_v1';
+  const LOCAL_DELETE_KEY = 'rup_campaign_deleted_posts_v1';
+
+  function loadLocalMap(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }
+  }
+  function saveLocalMap(key, map) {
+    try { localStorage.setItem(key, JSON.stringify(map)); } catch {}
+  }
+  function normPid(pid) {
+    const s = String(pid ?? '').trim();
+    return /^\d+$/.test(s) ? s.padStart(2, '0') : s;
+  }
+  function matchPid(a, b) {
+    return String(a) === String(b) || normPid(a) === normPid(b);
+  }
+  function sortByPid(list) {
+    return [...list].sort((a, b) => {
+      const na = parseInt(a.id, 10);
+      const nb = parseInt(b.id, 10);
+      if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+      return String(a.id).localeCompare(String(b.id));
+    });
+  }
   let viewMode = 'grid'; // 'grid' | 'timeline' | 'families' | 'direction' | 'templates' | 'logic' | 'phases' | 'calendar' | 'rules'
   let editorialTypeFilter = 'ALL';
   let editorialStatusFilter = 'ALL';
@@ -630,20 +655,229 @@ export function createCampaignView(app) {
     }
   }
 
-  async function loadEditionData(editionId) {
-    if (editionsCache[editionId] && editionPayloadCache[editionId]) return editionsCache[editionId];
+  async function loadEditionData(editionId, force = false) {
+    if (!force && editionsCache[editionId] && editionPayloadCache[editionId]) return editionsCache[editionId];
     try {
       const res = await fetch(`/campaign/editions/${editionId}/edition_data.json?_t=${Date.now()}`);
       if (!res.ok) throw new Error(`Failed to load data for edition ${editionId}`);
       const raw = await res.json();
-      editionPayloadCache[editionId] = Array.isArray(raw) ? { posts: raw } : raw;
-      editionsCache[editionId] = Array.isArray(raw) ? raw : (raw.posts || []);
+      let posts = Array.isArray(raw) ? [...raw] : [...(raw.posts || [])];
+      let archivedPosts = Array.isArray(raw) ? [] : [...(raw.archivedPosts || [])];
+
+      if (Array.isArray(raw)) {
+        try {
+          const archRes = await fetch(`/api/campaign/editions/${encodeURIComponent(editionId)}/archived-posts`);
+          if (archRes.ok) {
+            const archData = await archRes.json();
+            if (Array.isArray(archData.archivedPosts)) archivedPosts = archData.archivedPosts;
+          } else {
+            const staticArch = await fetch(`/campaign/editions/${editionId}/archived_posts.json?_t=${Date.now()}`);
+            if (staticArch.ok) {
+              const arr = await staticArch.json();
+              if (Array.isArray(arr)) archivedPosts = arr;
+            }
+          }
+        } catch {}
+      }
+
+      // Apply any client-side static-host overrides (when running on Vercel without Node API)
+      const localDeleted = loadLocalMap(LOCAL_DELETE_KEY)[editionId] || [];
+      const localArchived = loadLocalMap(LOCAL_ARCHIVE_KEY)[editionId] || [];
+      if (localDeleted.length) {
+        posts = posts.filter((p) => !localDeleted.some((id) => matchPid(p.id, id)));
+        archivedPosts = archivedPosts.filter((p) => !localDeleted.some((id) => matchPid(p.id, id)));
+      }
+      if (localArchived.length) {
+        for (const archItem of localArchived) {
+          const idx = posts.findIndex((p) => matchPid(p.id, archItem.id));
+          if (idx !== -1) {
+            const [moved] = posts.splice(idx, 1);
+            if (!archivedPosts.some((a) => matchPid(a.id, moved.id))) {
+              archivedPosts.push({ ...moved, archived: true, archivedAt: archItem.archivedAt || new Date().toISOString() });
+            }
+          }
+        }
+        archivedPosts = sortByPid(archivedPosts);
+      }
+
+      const payload = Array.isArray(raw)
+        ? { posts, archivedPosts }
+        : { ...raw, posts, archivedPosts };
+      editionPayloadCache[editionId] = payload;
+      editionsCache[editionId] = posts;
+      archivedPostsCache[editionId] = archivedPosts;
     } catch (err) {
       console.error(err);
-      editionPayloadCache[editionId] = { posts: [] };
+      editionPayloadCache[editionId] = { posts: [], archivedPosts: [] };
       editionsCache[editionId] = [];
+      archivedPostsCache[editionId] = [];
     }
     return editionsCache[editionId];
+  }
+
+  /**
+   * Archive a campaign post completely (removes it from the active feed,
+   * persists it into archivedPosts on disk/server, and allows 1-click Restore).
+   */
+  async function archivePost(postId, { editionId = activeEditionId, skipConfirm = false } = {}) {
+    const targetEdition = editionId || activeEditionId;
+    const posts = editionsCache[targetEdition] || await loadEditionData(targetEdition);
+    const post = posts.find((p) => matchPid(p.id, postId));
+    if (!post) {
+      showToast(`Post ${postId} not found`, true);
+      return false;
+    }
+
+    if (!skipConfirm) {
+      const ok = confirm(`Archive Post ${post.id} — "${post.title || 'Untitled'}"?\n\nIt will be removed completely from the active Instagram feed and moved into the Archived Posts drawer (you can restore or delete it later).`);
+      if (!ok) return false;
+    }
+
+    try {
+      const res = await fetch(`/api/campaign/editions/${encodeURIComponent(targetEdition)}/posts/${encodeURIComponent(post.id)}/archive`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) throw new Error('API_FALLBACK');
+      const data = await res.json();
+      if (data.posts) {
+        editionsCache[targetEdition] = data.posts;
+        archivedPostsCache[targetEdition] = data.archivedPosts || [];
+        if (editionPayloadCache[targetEdition]) {
+          editionPayloadCache[targetEdition].posts = data.posts;
+          editionPayloadCache[targetEdition].archivedPosts = data.archivedPosts || [];
+        }
+      }
+      manifest = null;
+      await loadManifest(true);
+      await render();
+      showToast(`📦 Archived Post ${post.id} ("${post.title || ''}") — restorable from Archived Posts`);
+      return true;
+    } catch (err) {
+      // Static-hosting fallback (Vercel)
+      const map = loadLocalMap(LOCAL_ARCHIVE_KEY);
+      const list = map[targetEdition] || [];
+      if (!list.some((x) => matchPid(x.id, post.id))) {
+        list.push({ id: post.id, archivedAt: new Date().toISOString() });
+        map[targetEdition] = list;
+        saveLocalMap(LOCAL_ARCHIVE_KEY, map);
+      }
+      delete editionsCache[targetEdition];
+      delete editionPayloadCache[targetEdition];
+      await loadEditionData(targetEdition, true);
+      await render();
+      showToast(`📦 Archived Post ${post.id} locally (static preview mode)`);
+      return true;
+    }
+  }
+
+  /**
+   * Restore a previously archived post back into the active campaign feed.
+   */
+  async function restorePost(postId, { editionId = activeEditionId } = {}) {
+    const targetEdition = editionId || activeEditionId;
+    const archived = archivedPostsCache[targetEdition] || editionPayloadCache[targetEdition]?.archivedPosts || [];
+    const post = archived.find((p) => matchPid(p.id, postId));
+    if (!post) {
+      showToast(`Archived Post ${postId} not found`, true);
+      return false;
+    }
+
+    try {
+      const res = await fetch(`/api/campaign/editions/${encodeURIComponent(targetEdition)}/posts/${encodeURIComponent(post.id)}/restore`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' }
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) throw new Error('API_FALLBACK');
+      const data = await res.json();
+      if (data.posts) {
+        editionsCache[targetEdition] = data.posts;
+        archivedPostsCache[targetEdition] = data.archivedPosts || [];
+        if (editionPayloadCache[targetEdition]) {
+          editionPayloadCache[targetEdition].posts = data.posts;
+          editionPayloadCache[targetEdition].archivedPosts = data.archivedPosts || [];
+        }
+      }
+      manifest = null;
+      await loadManifest(true);
+      await render();
+      showToast(`↩ Restored Post ${post.id} ("${post.title || ''}") to active feed`);
+      return true;
+    } catch {
+      const map = loadLocalMap(LOCAL_ARCHIVE_KEY);
+      map[targetEdition] = (map[targetEdition] || []).filter((x) => !matchPid(x.id, post.id));
+      saveLocalMap(LOCAL_ARCHIVE_KEY, map);
+      delete editionsCache[targetEdition];
+      delete editionPayloadCache[targetEdition];
+      await loadEditionData(targetEdition, true);
+      await render();
+      showToast(`↩ Restored Post ${post.id} to active feed`);
+      return true;
+    }
+  }
+
+  /**
+   * Permanently delete a campaign post AND its rendered poster files (.jpg/.png/.svg/_sq.jpg).
+   */
+  async function deletePost(postId, { editionId = activeEditionId, fromArchive = false, skipConfirm = false } = {}) {
+    const targetEdition = editionId || activeEditionId;
+    const pool = fromArchive
+      ? (archivedPostsCache[targetEdition] || editionPayloadCache[targetEdition]?.archivedPosts || [])
+      : ([...(editionsCache[targetEdition] || []), ...(archivedPostsCache[targetEdition] || [])]);
+    const post = pool.find((p) => matchPid(p.id, postId));
+    if (!post) {
+      showToast(`Post ${postId} not found`, true);
+      return false;
+    }
+
+    if (!skipConfirm) {
+      const ok = confirm(`PERMANENTLY DELETE Post ${post.id} — "${post.title || 'Untitled'}"?\n\nThis completely removes the post entry AND deletes its rendered files (.jpg, .png, .svg) from disk. This cannot be undone.\n\n(Tip: Click Cancel and use "Archive Post" instead if you want to restore it later.)`);
+      if (!ok) return false;
+    }
+
+    try {
+      const res = await fetch(`/api/campaign/editions/${encodeURIComponent(targetEdition)}/posts/${encodeURIComponent(post.id)}`, {
+        method: 'DELETE'
+      });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) throw new Error('API_FALLBACK');
+      const data = await res.json();
+      if (data.posts) {
+        editionsCache[targetEdition] = data.posts;
+        archivedPostsCache[targetEdition] = data.archivedPosts || [];
+        if (editionPayloadCache[targetEdition]) {
+          editionPayloadCache[targetEdition].posts = data.posts;
+          editionPayloadCache[targetEdition].archivedPosts = data.archivedPosts || [];
+        }
+      }
+      manifest = null;
+      await loadManifest(true);
+      await render();
+      const fileCount = (data.removedFiles || []).length;
+      showToast(`🗑 Permanently deleted Post ${post.id}${fileCount ? ` (${fileCount} files removed)` : ''}`);
+      return true;
+    } catch {
+      const delMap = loadLocalMap(LOCAL_DELETE_KEY);
+      const list = delMap[targetEdition] || [];
+      if (!list.some((id) => matchPid(id, post.id))) list.push(post.id);
+      delMap[targetEdition] = list;
+      saveLocalMap(LOCAL_DELETE_KEY, delMap);
+
+      const archMap = loadLocalMap(LOCAL_ARCHIVE_KEY);
+      if (archMap[targetEdition]) {
+        archMap[targetEdition] = archMap[targetEdition].filter((x) => !matchPid(x.id, post.id));
+        saveLocalMap(LOCAL_ARCHIVE_KEY, archMap);
+      }
+
+      delete editionsCache[targetEdition];
+      delete editionPayloadCache[targetEdition];
+      await loadEditionData(targetEdition, true);
+      await render();
+      showToast(`🗑 Permanently deleted Post ${post.id} (static preview mode)`);
+      return true;
+    }
   }
 
   async function saveEditorialItem(editionId, kind, itemId, patch, closeModal = false) {
@@ -1259,11 +1493,43 @@ export function createCampaignView(app) {
                           <button type="button" class="btn small ig-reroll-btn" data-reroll-post-id="${p.id}" title="Re-roll composition & camera perspective while keeping family and material">🎲 Re-roll</button>
                         ` : ''}
                       </div>
+                      <div class="ig-overlay-actions" style="margin-top:5px;">
+                        <button type="button" class="btn small" data-archive-post-id="${p.id}" style="color:#f5c976; border-color:rgba(245,201,118,0.4); background:rgba(245,201,118,0.08);" title="Archive post (hide from feed, restorable)">Archive</button>
+                        <button type="button" class="btn small danger" data-delete-post-id="${p.id}" style="color:#ff6b6b; border-color:rgba(255,92,92,0.4); background:rgba(255,92,92,0.08);" title="Delete post and rendered files permanently">Delete</button>
+                      </div>
                     </div>
                   </div>
                 `;
               }).join('')}
             </div>
+
+            ${(archivedPostsCache[activeEditionId] || []).length ? `
+              <section style="margin-top:28px; border-top:1px dashed rgba(245,201,118,0.35); padding-top:18px;">
+                <div class="phase-header">
+                  <span class="mono phase-num" style="color:#f5c976; border-color:rgba(245,201,118,0.4);">ARCHIVE // ${(archivedPostsCache[activeEditionId] || []).length}</span>
+                  <h3 class="phase-title">ARCHIVED POSTS (HIDDEN FROM ACTIVE FEED)</h3>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px; margin-top:12px;">
+                  ${(archivedPostsCache[activeEditionId] || []).map((ap) => {
+                    const bp = currentEditionMeta.basePath;
+                    const thumb = (bp && bp.length && ap.fileStem) ? `${bp}/posts/${ap.fileStem}.jpg` : (ap.artwork ? `/artworks/masters/${ap.artwork}` : '');
+                    return `
+                      <article style="background:rgba(255,255,255,0.02); border:1px solid rgba(245,201,118,0.28); display:flex; flex-direction:column;">
+                        ${thumb ? `<div style="aspect-ratio:4/5; background:#000; overflow:hidden; filter:grayscale(0.35);"><img src="${thumb}" alt="Archived Post ${ap.id}" style="width:100%; height:100%; object-fit:cover; display:block;" loading="lazy"></div>` : ''}
+                        <div style="padding:10px; display:flex; flex-direction:column; gap:6px; flex:1;">
+                          <span class="mono text-xs" style="color:#f5c976;">POST ${esc(ap.id)} · ARCHIVED</span>
+                          <strong style="font-size:12px; color:#fff;">${esc(ap.title || '')}</strong>
+                          <div style="display:flex; gap:6px; margin-top:auto; padding-top:6px;">
+                            <button type="button" class="btn small primary" data-restore-post-id="${esc(ap.id)}" style="flex:1;">↩ Restore</button>
+                            <button type="button" class="btn small danger" data-delete-post-id="${esc(ap.id)}" data-from-archive="true" style="color:#ff6b6b; border-color:rgba(255,92,92,0.4);">🗑 Delete</button>
+                          </div>
+                        </div>
+                      </article>
+                    `;
+                  }).join('')}
+                </div>
+              </section>
+            ` : ''}
           </div>
         ` : ''}
 
@@ -2221,9 +2487,30 @@ export function createCampaignView(app) {
               editionId: activeEditionId,
               editionTitle: currentEditionMeta.title,
               slideIndex: editorialSlideState[id] || 0,
-              onSave: (edId, k, itemId, patch) => saveEditorialItem(edId, k, itemId, patch, true)
+              onSave: (edId, k, itemId, patch) => saveEditorialItem(edId, k, itemId, patch, true),
+              onArchive: (postId, opts) => archivePost(postId, opts),
+              onDelete: (postId, opts) => deletePost(postId, opts)
             });
           }
+        });
+      });
+
+      el.querySelectorAll('[data-t01-archive-post]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          archivePost(btn.dataset.t01ArchivePost);
+        });
+      });
+      el.querySelectorAll('[data-t01-restore-post]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          restorePost(btn.dataset.t01RestorePost);
+        });
+      });
+      el.querySelectorAll('[data-t01-delete-post]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deletePost(btn.dataset.t01DeletePost, { fromArchive: btn.dataset.fromArchive === 'true' });
         });
       });
 
@@ -2240,12 +2527,34 @@ export function createCampaignView(app) {
               editionId: activeEditionId,
               editionTitle: currentEditionMeta.title,
               slideIndex: editorialSlideState[id] || 0,
-              onSave: (edId, k, itemId, patch) => saveEditorialItem(edId, k, itemId, patch, true)
+              onSave: (edId, k, itemId, patch) => saveEditorialItem(edId, k, itemId, patch, true),
+              onArchive: (postId, opts) => archivePost(postId, opts),
+              onDelete: (postId, opts) => deletePost(postId, opts)
             });
           }
         });
       });
     }
+
+    // Standard campaign post Archive / Restore / Delete controls
+    el.querySelectorAll('[data-archive-post-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        archivePost(btn.dataset.archivePostId);
+      });
+    });
+    el.querySelectorAll('[data-restore-post-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        restorePost(btn.dataset.restorePostId);
+      });
+    });
+    el.querySelectorAll('[data-delete-post-id]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        deletePost(btn.dataset.deletePostId, { fromArchive: btn.dataset.fromArchive === 'true' });
+      });
+    });
     // Edition selector dropdown
     const selectEdition = el.querySelector('#select-edition');
     if (selectEdition) {
@@ -2637,10 +2946,14 @@ export function createCampaignView(app) {
             <pre class="caption-text-box" id="caption-content">${esc(post.caption)}</pre>
           </div>
 
-          <div class="modal-section modal-footer-close-row">
+          <div class="modal-section modal-footer-close-row" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
             <button type="button" class="btn close-modal-btn close-modal-footer-btn" aria-label="Close dialog">
               ← Close Post Inspector
             </button>
+            <div style="margin-left:auto; display:flex; gap:8px;">
+              <button type="button" class="btn small" id="btn-modal-archive-post" style="color:#f5c976; border-color:rgba(245,201,118,0.45); background:rgba(245,201,118,0.08);" title="Move post to Archive (hidden from feed, restorable)">Archive Post</button>
+              <button type="button" class="btn small danger" id="btn-modal-delete-post" style="color:#ff6b6b; border-color:rgba(255,92,92,0.45); background:rgba(255,92,92,0.1);" title="Delete post and rendered files permanently">Delete Permanently</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2759,13 +3072,25 @@ export function createCampaignView(app) {
       });
     });
 
+    modal.querySelector('#btn-modal-archive-post')?.addEventListener('click', async () => {
+      const ok = await archivePost(post.id);
+      if (ok && modal.open) modal.close();
+    });
+    modal.querySelector('#btn-modal-delete-post')?.addEventListener('click', async () => {
+      const ok = await deletePost(post.id);
+      if (ok && modal.open) modal.close();
+    });
+
     if (!modal.open) modal.showModal();
   }
 
-  // Expose deleteEdition, swapPostArtwork, and rerollPostComposition globally on window for direct programmatic/console access
+  // Expose campaign post & edition actions globally on window for direct programmatic/console access
   window.ruptureDeleteCampaignEdition = deleteEdition;
   window.ruptureSwapPostArtwork = swapPostArtwork;
   window.ruptureRerollPostComposition = rerollPostComposition;
+  window.ruptureArchivePost = archivePost;
+  window.ruptureRestorePost = restorePost;
+  window.ruptureDeletePost = deletePost;
 
-  return { render, randomiseFromGroup, loadGroups, deleteEdition, swapPostArtwork, rerollPostComposition };
+  return { render, randomiseFromGroup, loadGroups, deleteEdition, swapPostArtwork, rerollPostComposition, archivePost, restorePost, deletePost };
 }

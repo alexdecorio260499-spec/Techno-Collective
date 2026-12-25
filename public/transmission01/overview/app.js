@@ -10,8 +10,12 @@
 
   const STORAGE_KEY = 'khaos_t01_edits_v3';
   const SPRINT_KEY = 'khaos_t01_sprint_checks_v1';
+  const ARCHIVED_KEY = 'khaos_t01_archived_v1';
+  const DELETED_KEY = 'khaos_t01_deleted_v1';
+  const EDITION_ID = DATA.campaign.id || 'edition_khaos_transmission_01';
   const WORDMARK_PATHS = DATA.wordmarkPaths || [];
-  const EDITION_POSTS_URL = `/campaign/editions/${DATA.campaign.id}/posts`;
+  const EDITION_POSTS_URL = `/campaign/editions/${EDITION_ID}/posts`;
+  DATA.archivedPosts = Array.isArray(DATA.archivedPosts) ? DATA.archivedPosts : [];
 
   const STORY_PRESETS = [
     { label: '72H TO GO', lines: ['72 HOURS', 'TO GO.'], ed: ['SIX PERFORMANCES · EIGHT HOURS · ONE DANCEFLOOR', 'ADVANCE PASSES ONLY · NO DOOR SALES'] },
@@ -38,6 +42,8 @@
     showLabels: false,
     edits: loadJson(STORAGE_KEY, {}),
     sprintChecks: loadJson(SPRINT_KEY, {}),
+    localArchivedIds: loadJson(ARCHIVED_KEY, []),
+    localDeletedIds: loadJson(DELETED_KEY, []),
     activePostId: null,
     activeTemplateId: null,
     activeSlideIndex: 0,
@@ -103,10 +109,129 @@
     updateTelemetry();
   }
 
+  function sortPostsById(list) {
+    return [...list].sort((a, b) => (parseInt(a.id, 10) || 0) - (parseInt(b.id, 10) || 0));
+  }
+
+  function getActivePostsRaw() {
+    const delSet = new Set(state.localDeletedIds || []);
+    const archSet = new Set(state.localArchivedIds || []);
+    return DATA.posts.filter((p) => !delSet.has(p.id) && !archSet.has(p.id));
+  }
+
+  function getArchivedPostsRaw() {
+    const delSet = new Set(state.localDeletedIds || []);
+    const archSet = new Set(state.localArchivedIds || []);
+    const serverArch = (DATA.archivedPosts || []).filter((p) => !delSet.has(p.id));
+    const localArch = DATA.posts
+      .filter((p) => archSet.has(p.id) && !delSet.has(p.id) && !serverArch.some((s) => s.id === p.id))
+      .map((p) => ({ ...p, archived: true }));
+    return sortPostsById([...serverArch, ...localArch]);
+  }
+
   function updateTelemetry() {
     const count = Object.keys(state.edits).length;
+    const activeCount = getActivePostsRaw().length;
+    const archCount = getArchivedPostsRaw().length;
     document.getElementById('stat-edited').textContent = `${count} MODIFIED`;
+    document.getElementById('stat-posts').textContent = `${activeCount} MAIN${archCount ? ` · ${archCount} ARCHIVED` : ''} + 5 SUPPORTING`;
+    document.getElementById('tab-ig').textContent = `01 IG Feed Grid (${activeCount})`;
+    document.getElementById('tab-sequence').textContent = `04 Sequence (${activeCount}+5)`;
+    const allPhaseBtn = document.querySelector('[data-phase="ALL"]');
+    if (allPhaseBtn) allPhaseBtn.textContent = `All (${activeCount})`;
     document.getElementById('btn-reset-all').hidden = count === 0;
+  }
+
+  async function archivePost(postId, { skipConfirm = false } = {}) {
+    const pid = String(postId).padStart(2, '0');
+    const post = getActivePostsRaw().find((p) => p.id === pid);
+    if (!post) return false;
+    if (!skipConfirm) {
+      const ok = confirm(`Archive Post ${post.id} — "${post.title}"?\n\nThis removes it completely from the active IG feed and moves it into the Archived Posts drawer (restorable anytime).`);
+      if (!ok) return false;
+    }
+
+    try {
+      const res = await fetch(`/api/campaign/editions/${encodeURIComponent(EDITION_ID)}/posts/${encodeURIComponent(pid)}/archive`, { method: 'POST' });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) throw new Error('STATIC_FALLBACK');
+      const idx = DATA.posts.findIndex((p) => p.id === pid);
+      if (idx !== -1) {
+        const [moved] = DATA.posts.splice(idx, 1);
+        moved.archived = true;
+        moved.archivedAt = new Date().toISOString();
+        DATA.archivedPosts = sortPostsById([...DATA.archivedPosts.filter((p) => p.id !== pid), moved]);
+      }
+    } catch {
+      if (!state.localArchivedIds.includes(pid)) {
+        state.localArchivedIds.push(pid);
+        saveJson(ARCHIVED_KEY, state.localArchivedIds);
+      }
+    }
+
+    if (inspectorDialog.open && state.activePostId === pid) inspectorDialog.close();
+    updateTelemetry();
+    renderActiveView();
+    return true;
+  }
+
+  async function restorePost(postId) {
+    const pid = String(postId).padStart(2, '0');
+    const post = getArchivedPostsRaw().find((p) => p.id === pid);
+    if (!post) return false;
+
+    try {
+      const res = await fetch(`/api/campaign/editions/${encodeURIComponent(EDITION_ID)}/posts/${encodeURIComponent(pid)}/restore`, { method: 'POST' });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) throw new Error('STATIC_FALLBACK');
+      const idx = DATA.archivedPosts.findIndex((p) => p.id === pid);
+      if (idx !== -1) {
+        const [restored] = DATA.archivedPosts.splice(idx, 1);
+        delete restored.archived;
+        delete restored.archivedAt;
+        DATA.posts = sortPostsById([...DATA.posts.filter((p) => p.id !== pid), restored]);
+      }
+    } catch {
+      // static fallback handled below
+    }
+    state.localArchivedIds = (state.localArchivedIds || []).filter((id) => id !== pid);
+    saveJson(ARCHIVED_KEY, state.localArchivedIds);
+
+    updateTelemetry();
+    renderActiveView();
+    return true;
+  }
+
+  async function deletePost(postId, { skipConfirm = false } = {}) {
+    const pid = String(postId).padStart(2, '0');
+    const post = [...getActivePostsRaw(), ...getArchivedPostsRaw()].find((p) => p.id === pid);
+    if (!post) return false;
+    if (!skipConfirm) {
+      const ok = confirm(`PERMANENTLY DELETE Post ${post.id} — "${post.title}"?\n\nThis completely deletes the post entry and removes its rendered files (.jpg, .png, .svg) from disk. This cannot be undone.`);
+      if (!ok) return false;
+    }
+
+    try {
+      const res = await fetch(`/api/campaign/editions/${encodeURIComponent(EDITION_ID)}/posts/${encodeURIComponent(pid)}`, { method: 'DELETE' });
+      const ct = res.headers.get('content-type') || '';
+      if (!res.ok || !ct.includes('application/json')) throw new Error('STATIC_FALLBACK');
+      DATA.posts = DATA.posts.filter((p) => p.id !== pid);
+      DATA.archivedPosts = DATA.archivedPosts.filter((p) => p.id !== pid);
+    } catch {
+      if (!state.localDeletedIds.includes(pid)) {
+        state.localDeletedIds.push(pid);
+        saveJson(DELETED_KEY, state.localDeletedIds);
+      }
+    }
+    state.localArchivedIds = (state.localArchivedIds || []).filter((id) => id !== pid);
+    saveJson(ARCHIVED_KEY, state.localArchivedIds);
+    delete state.edits[pid];
+    saveEdits();
+
+    if (inspectorDialog.open && state.activePostId === pid) inspectorDialog.close();
+    updateTelemetry();
+    renderActiveView();
+    return true;
   }
 
   /* ========================================================================
@@ -487,7 +612,7 @@
 
   function getFilteredPosts() {
     const q = state.search.trim().toLowerCase();
-    return DATA.posts
+    return getActivePostsRaw()
       .map((p) => getEffectivePost(p.id))
       .filter((p) => {
         if (state.phase !== 'ALL' && p.phase !== state.phase) return false;
@@ -503,6 +628,41 @@
       });
   }
 
+  function renderArchivedTray() {
+    const tray = document.getElementById('archived-tray');
+    if (!tray) return;
+    const archived = getArchivedPostsRaw();
+    if (!archived.length) {
+      tray.hidden = true;
+      tray.innerHTML = '';
+      return;
+    }
+    tray.hidden = false;
+    tray.innerHTML = `
+      <div class="archived-tray__head">
+        <h3>Archived Posts (${archived.length}) — Hidden From Active Feed</h3>
+        <span class="ig-controls__label">Restore anytime or delete permanently</span>
+      </div>
+      <div class="archived-grid">
+        ${archived.map((p) => `
+          <article class="archived-card">
+            <div class="archived-card__media">
+              <img src="${EDITION_POSTS_URL}/${esc(p.fileStem)}.jpg" alt="Archived Post ${esc(p.id)}" loading="lazy">
+            </div>
+            <div class="archived-card__body">
+              <div class="archived-card__meta">POST ${esc(p.id)} · ${esc(p.publishDate || '')}</div>
+              <h4 class="archived-card__title">${esc(p.title)}</h4>
+              <div class="archived-card__actions">
+                <button type="button" class="btn btn--primary btn--sm" data-restore-post="${esc(p.id)}">↩ Restore</button>
+                <button type="button" class="btn btn--danger btn--sm" data-delete-post="${esc(p.id)}">Delete</button>
+              </div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    `;
+  }
+
   function renderIgGrid() {
     const grid = document.getElementById('ig-grid');
     let list = getFilteredPosts();
@@ -511,6 +671,7 @@
 
     if (!list.length) {
       grid.innerHTML = '<div style="grid-column:1/-1;padding:3rem;text-align:center;color:#777;">No posts match your current filters.</div>';
+      renderArchivedTray();
       return;
     }
 
@@ -538,6 +699,7 @@
         </button>
       `;
     }).join('');
+    renderArchivedTray();
   }
 
   function renderTemplatesView() {
@@ -778,6 +940,8 @@
                     <div class="seq-card__actions">
                       <button type="button" class="btn btn--primary btn--sm" data-open-post="${esc(p.id)}">Customize SVG</button>
                       <button type="button" class="btn btn--sm" data-copy-post-caption="${esc(p.id)}">Copy Caption</button>
+                      <button type="button" class="btn btn--amber btn--sm" data-archive-post="${esc(p.id)}">Archive</button>
+                      <button type="button" class="btn btn--danger btn--sm" data-delete-post="${esc(p.id)}">Delete</button>
                     </div>
                   </div>
                 </article>
@@ -1187,6 +1351,8 @@
     document.getElementById('inspector-title').textContent = obj.title;
     document.getElementById('btn-prev-post').hidden = false;
     document.getElementById('btn-next-post').hidden = false;
+    document.getElementById('btn-archive-post').hidden = false;
+    document.getElementById('btn-delete-post').hidden = false;
     document.getElementById('mode-static-btn').hidden = false;
     document.getElementById('export-status').textContent = '';
     renderStagePreview();
@@ -1204,6 +1370,8 @@
     document.getElementById('inspector-title').textContent = tpl.name;
     document.getElementById('btn-prev-post').hidden = true;
     document.getElementById('btn-next-post').hidden = true;
+    document.getElementById('btn-archive-post').hidden = true;
+    document.getElementById('btn-delete-post').hidden = true;
     document.getElementById('mode-static-btn').hidden = true;
     document.getElementById('export-status').textContent = '';
     renderStagePreview();
@@ -1427,6 +1595,15 @@
 
     // Main content delegated clicks
     document.getElementById('main-content').addEventListener('click', (e) => {
+      const archBtn = e.target.closest('[data-archive-post]');
+      if (archBtn) { archivePost(archBtn.dataset.archivePost); return; }
+
+      const restoreBtn = e.target.closest('[data-restore-post]');
+      if (restoreBtn) { restorePost(restoreBtn.dataset.restorePost); return; }
+
+      const delBtn = e.target.closest('[data-delete-post]');
+      if (delBtn) { deletePost(delBtn.dataset.deletePost); return; }
+
       const openPost = e.target.closest('[data-open-post]');
       if (openPost) { openPostInspector(openPost.dataset.openPost); return; }
 
@@ -1499,13 +1676,23 @@
 
     document.getElementById('btn-prev-post').addEventListener('click', () => {
       if (!state.activePostId) return;
-      const idx = DATA.posts.findIndex((p) => p.id === state.activePostId);
-      openPostInspector(DATA.posts[(idx - 1 + DATA.posts.length) % DATA.posts.length].id);
+      const active = getActivePostsRaw();
+      if (!active.length) return;
+      const idx = active.findIndex((p) => p.id === state.activePostId);
+      openPostInspector(active[(idx - 1 + active.length) % active.length].id);
     });
     document.getElementById('btn-next-post').addEventListener('click', () => {
       if (!state.activePostId) return;
-      const idx = DATA.posts.findIndex((p) => p.id === state.activePostId);
-      openPostInspector(DATA.posts[(idx + 1) % DATA.posts.length].id);
+      const active = getActivePostsRaw();
+      if (!active.length) return;
+      const idx = active.findIndex((p) => p.id === state.activePostId);
+      openPostInspector(active[(idx + 1) % active.length].id);
+    });
+    document.getElementById('btn-archive-post').addEventListener('click', () => {
+      if (state.activePostId) archivePost(state.activePostId);
+    });
+    document.getElementById('btn-delete-post').addEventListener('click', () => {
+      if (state.activePostId) deletePost(state.activePostId);
     });
     document.getElementById('btn-reset-post').addEventListener('click', () => {
       if (state.activePostId) delete state.edits[state.activePostId];
@@ -1627,6 +1814,11 @@
       if (DATA.masterTemplates.some((t) => t.id === tid)) openTemplateInspector(tid);
     }
   }
+
+  // Expose archive / restore / delete functions globally for direct console/script usage
+  window.khaosArchivePost = archivePost;
+  window.khaosRestorePost = restorePost;
+  window.khaosDeletePost = deletePost;
 
   bindEvents();
   updateTelemetry();

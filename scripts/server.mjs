@@ -1165,6 +1165,274 @@ async function updateCampaignItem(editionId, kind, itemId, body = {}) {
   return { ok: true, editionId, kind, item: target, data: raw };
 }
 
+function normalizePostId(pid) {
+  const s = String(pid ?? '').trim();
+  return /^\d+$/.test(s) ? s.padStart(2, '0') : s;
+}
+
+function samePostId(a, b) {
+  return String(a) === String(b) || normalizePostId(a) === normalizePostId(b);
+}
+
+function sortPostsById(arr) {
+  return [...arr].sort((a, b) => {
+    const na = parseInt(a.id, 10);
+    const nb = parseInt(b.id, 10);
+    if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
+    return String(a.id).localeCompare(String(b.id));
+  });
+}
+
+async function updateEditionManifestPostCount(editionId, count) {
+  const manPath1 = path.join(ROOT, 'campaign/editions_manifest.json');
+  const manPath2 = path.join(ROOT, 'public/campaign/editions_manifest.json');
+  try {
+    const manifest = JSON.parse(await fs.readFile(manPath1, 'utf8'));
+    const ed = (manifest.editions || []).find((e) => e.id === editionId);
+    if (ed) {
+      ed.postCount = count;
+      const out = JSON.stringify(manifest, null, 2);
+      await fs.writeFile(manPath1, out, 'utf8');
+      if (existsSync(path.dirname(manPath2))) {
+        await fs.writeFile(manPath2, out, 'utf8');
+      }
+    }
+  } catch {
+    // non-fatal if manifest missing
+  }
+}
+
+async function syncTransmission01OverviewData(editionId, action, postId) {
+  if (editionId !== 'edition_khaos_transmission_01') return;
+  const cfgPath = path.join(ROOT, 'public/transmission01/data/campaign_config.json');
+  const dataJsPath = path.join(ROOT, 'public/transmission01/overview/campaign_data.js');
+  if (!existsSync(cfgPath)) return;
+  try {
+    const cfg = JSON.parse(await fs.readFile(cfgPath, 'utf8'));
+    cfg.posts = Array.isArray(cfg.posts) ? cfg.posts : [];
+    cfg.archivedPosts = Array.isArray(cfg.archivedPosts) ? cfg.archivedPosts : [];
+
+    if (action === 'archive') {
+      const idx = cfg.posts.findIndex((p) => samePostId(p.id, postId));
+      if (idx !== -1) {
+        const [moved] = cfg.posts.splice(idx, 1);
+        moved.archived = true;
+        moved.archivedAt = new Date().toISOString();
+        cfg.archivedPosts = sortPostsById([
+          ...cfg.archivedPosts.filter((p) => !samePostId(p.id, postId)),
+          moved
+        ]);
+      }
+    } else if (action === 'restore') {
+      const idx = cfg.archivedPosts.findIndex((p) => samePostId(p.id, postId));
+      if (idx !== -1) {
+        const [restored] = cfg.archivedPosts.splice(idx, 1);
+        delete restored.archived;
+        delete restored.archivedAt;
+        cfg.posts = sortPostsById([
+          ...cfg.posts.filter((p) => !samePostId(p.id, postId)),
+          restored
+        ]);
+      }
+    } else if (action === 'delete') {
+      cfg.posts = cfg.posts.filter((p) => !samePostId(p.id, postId));
+      cfg.archivedPosts = cfg.archivedPosts.filter((p) => !samePostId(p.id, postId));
+    }
+
+    const cfgJson = JSON.stringify(cfg, null, 2);
+    await fs.writeFile(cfgPath, cfgJson, 'utf8');
+    await fs.writeFile(
+      dataJsPath,
+      `/* Auto-synced by RUPTURE Studio server */\nwindow.KHAOS_T01_DATA = ${cfgJson};\n`,
+      'utf8'
+    );
+  } catch (err) {
+    console.error('Warning: failed to sync Transmission 01 overview data:', err.message);
+  }
+}
+
+async function readEditionAndArchive(editionId) {
+  const dataPath1 = path.join(ROOT, 'campaign/editions', editionId, 'edition_data.json');
+  const dataPath2 = path.join(ROOT, 'public/campaign/editions', editionId, 'edition_data.json');
+  const archPath1 = path.join(ROOT, 'campaign/editions', editionId, 'archived_posts.json');
+  const archPath2 = path.join(ROOT, 'public/campaign/editions', editionId, 'archived_posts.json');
+
+  let raw = null;
+  try {
+    raw = JSON.parse(await fs.readFile(dataPath1, 'utf8'));
+  } catch {
+    throw httpError(404, `Edition data for '${editionId}' not found`);
+  }
+
+  const isArray = Array.isArray(raw);
+  let archivedPosts = [];
+  if (isArray) {
+    try {
+      archivedPosts = JSON.parse(await fs.readFile(archPath1, 'utf8'));
+      if (!Array.isArray(archivedPosts)) archivedPosts = [];
+    } catch {
+      archivedPosts = [];
+    }
+  } else {
+    archivedPosts = Array.isArray(raw.archivedPosts) ? raw.archivedPosts : [];
+  }
+
+  return { raw, isArray, posts: isArray ? raw : (raw.posts || []), archivedPosts, dataPath1, dataPath2, archPath1, archPath2 };
+}
+
+async function writeEditionAndArchive(ctx, editionId) {
+  const serialized = JSON.stringify(ctx.raw, null, 2);
+  await fs.writeFile(ctx.dataPath1, serialized, 'utf8');
+  if (existsSync(path.dirname(ctx.dataPath2))) {
+    await fs.writeFile(ctx.dataPath2, serialized, 'utf8');
+  }
+  if (ctx.isArray) {
+    const archStr = JSON.stringify(ctx.archivedPosts, null, 2);
+    await fs.writeFile(ctx.archPath1, archStr, 'utf8');
+    if (existsSync(path.dirname(ctx.archPath2))) {
+      await fs.writeFile(ctx.archPath2, archStr, 'utf8');
+    }
+  }
+  const activeCount = ctx.isArray ? ctx.raw.length : (ctx.raw.posts || []).length;
+  await updateEditionManifestPostCount(editionId, activeCount);
+}
+
+async function getArchivedCampaignPosts(editionId) {
+  const ctx = await readEditionAndArchive(editionId);
+  return { ok: true, editionId, archivedPosts: ctx.archivedPosts };
+}
+
+async function archiveCampaignPost(editionId, postId) {
+  const ctx = await readEditionAndArchive(editionId);
+  const idx = ctx.posts.findIndex((p) => samePostId(p.id, postId));
+  if (idx === -1) {
+    throw httpError(404, `Active post '${postId}' not found in edition '${editionId}'`);
+  }
+
+  const [moved] = ctx.posts.splice(idx, 1);
+  moved.archived = true;
+  moved.archivedAt = new Date().toISOString();
+
+  ctx.archivedPosts = sortPostsById([
+    ...ctx.archivedPosts.filter((p) => !samePostId(p.id, postId)),
+    moved
+  ]);
+
+  if (ctx.isArray) {
+    ctx.raw = ctx.posts;
+  } else {
+    ctx.raw.posts = ctx.posts;
+    ctx.raw.archivedPosts = ctx.archivedPosts;
+  }
+
+  await writeEditionAndArchive(ctx, editionId);
+  await syncTransmission01OverviewData(editionId, 'archive', postId);
+
+  return {
+    ok: true,
+    editionId,
+    archivedPost: moved,
+    posts: ctx.posts,
+    archivedPosts: ctx.archivedPosts,
+    data: ctx.raw
+  };
+}
+
+async function restoreCampaignPost(editionId, postId) {
+  const ctx = await readEditionAndArchive(editionId);
+  const idx = ctx.archivedPosts.findIndex((p) => samePostId(p.id, postId));
+  if (idx === -1) {
+    throw httpError(404, `Archived post '${postId}' not found in edition '${editionId}'`);
+  }
+
+  const [restored] = ctx.archivedPosts.splice(idx, 1);
+  delete restored.archived;
+  delete restored.archivedAt;
+
+  const mergedPosts = sortPostsById([
+    ...ctx.posts.filter((p) => !samePostId(p.id, postId)),
+    restored
+  ]);
+
+  if (ctx.isArray) {
+    ctx.raw = mergedPosts;
+  } else {
+    ctx.raw.posts = mergedPosts;
+    ctx.raw.archivedPosts = ctx.archivedPosts;
+  }
+
+  await writeEditionAndArchive(ctx, editionId);
+  await syncTransmission01OverviewData(editionId, 'restore', postId);
+
+  return {
+    ok: true,
+    editionId,
+    restoredPost: restored,
+    posts: mergedPosts,
+    archivedPosts: ctx.archivedPosts,
+    data: ctx.raw
+  };
+}
+
+async function deleteCampaignPost(editionId, postId) {
+  const ctx = await readEditionAndArchive(editionId);
+  let removed = null;
+
+  const activeIdx = ctx.posts.findIndex((p) => samePostId(p.id, postId));
+  if (activeIdx !== -1) {
+    [removed] = ctx.posts.splice(activeIdx, 1);
+  }
+  const archIdx = ctx.archivedPosts.findIndex((p) => samePostId(p.id, postId));
+  if (archIdx !== -1) {
+    const [archRemoved] = ctx.archivedPosts.splice(archIdx, 1);
+    if (!removed) removed = archRemoved;
+  }
+
+  if (!removed) {
+    throw httpError(404, `Post '${postId}' not found in edition '${editionId}'`);
+  }
+
+  if (ctx.isArray) {
+    ctx.raw = ctx.posts;
+  } else {
+    ctx.raw.posts = ctx.posts;
+    ctx.raw.archivedPosts = ctx.archivedPosts;
+  }
+
+  // Delete rendered asset files for this post from both campaign/ and public/campaign/
+  const removedFiles = [];
+  const stem = String(removed.fileStem || '').trim();
+  if (stem && /^[A-Za-z0-9_-]+$/.test(stem)) {
+    const suffixes = ['.jpg', '.png', '.svg', '_sq.jpg', '_sq.png', '_reel.jpg', '_reel.png'];
+    const dirs = [
+      path.join(ROOT, 'campaign/editions', editionId, 'posts'),
+      path.join(ROOT, 'public/campaign/editions', editionId, 'posts')
+    ];
+    for (const d of dirs) {
+      for (const sfx of suffixes) {
+        const fp = path.join(d, `${stem}${sfx}`);
+        if (existsSync(fp)) {
+          await fs.rm(fp, { force: true }).catch(() => {});
+          removedFiles.push(path.relative(ROOT, fp));
+        }
+      }
+    }
+  }
+
+  await writeEditionAndArchive(ctx, editionId);
+  await syncTransmission01OverviewData(editionId, 'delete', postId);
+
+  return {
+    ok: true,
+    editionId,
+    deletedPost: removed,
+    removedFiles,
+    posts: ctx.posts,
+    archivedPosts: ctx.archivedPosts,
+    data: ctx.raw
+  };
+}
+
 // ---------- router ----------
 
 const routes = [
@@ -1173,6 +1441,10 @@ const routes = [
   ['POST', /^\/api\/campaign\/editions\/([\w-]+)\/regenerate-post-composition$/, async ([, id], body) => regeneratePostComposition(id, body)],
   ['POST', /^\/api\/campaign\/create-edition$/, async (_m, body) => createCampaignEdition(body)],
   ['DELETE', /^\/api\/campaign\/editions\/([\w-]+)$/, async ([, id]) => deleteCampaignEdition(id)],
+  ['GET', /^\/api\/campaign\/editions\/([\w-]+)\/archived-posts$/, async ([, id]) => getArchivedCampaignPosts(id)],
+  ['POST', /^\/api\/campaign\/editions\/([\w-]+)\/posts\/([\w-]+)\/archive$/, async ([, id, postId]) => archiveCampaignPost(id, postId)],
+  ['POST', /^\/api\/campaign\/editions\/([\w-]+)\/posts\/([\w-]+)\/restore$/, async ([, id, postId]) => restoreCampaignPost(id, postId)],
+  ['DELETE', /^\/api\/campaign\/editions\/([\w-]+)\/posts\/([\w-]+)$/, async ([, id, postId]) => deleteCampaignPost(id, postId)],
   ['PUT', /^\/api\/campaign\/editions\/([\w-]+)\/posts\/([\w-]+)$/, async ([, id, postId], body) => updateCampaignItem(id, 'post', postId, body)],
   ['PUT', /^\/api\/campaign\/editions\/([\w-]+)\/supporting\/([\w-]+)$/, async ([, id, supId], body) => updateCampaignItem(id, 'supporting', supId, body)],
   ['POST', /^\/api\/campaign\/editions\/([\w-]+)\/swap-post-artwork$/, async ([, id], body) => swapCampaignPostArtwork(id, body)],
