@@ -1394,6 +1394,15 @@ def generate_full_html():
             "format": p["format"]
         } for p in all_posts
     ])
+
+    td_bundle_path = os.path.join(ROOT, "public", "typeface-dev", "embed_bundle.json")
+    td_bundle = {"css": "", "html": "", "js": ""}
+    if os.path.exists(td_bundle_path):
+        with open(td_bundle_path, "r", encoding="utf-8") as bf:
+            td_bundle = json.load(bf)
+    td_css = td_bundle.get("css", "")
+    td_html = td_bundle.get("html", "")
+    td_js = td_bundle.get("js", "")
     foundry_json = json.dumps(FOUNDRY_FONTS)
     logos_manifest_path = os.path.join(ROOT, "public", "logos", "khaos_logos_manifest.json")
     logos_list = []
@@ -1435,6 +1444,15 @@ def generate_full_html():
             "img": "/logos/renders/khaos_logo_3d_04_liquid_dagger.jpg"
         }
     ])
+
+    td_bundle_path = os.path.join(ROOT, "public", "typeface-dev", "embed_bundle.json")
+    td_bundle = {"css": "", "html": "", "js": ""}
+    if os.path.exists(td_bundle_path):
+        with open(td_bundle_path, "r", encoding="utf-8") as bf:
+            td_bundle = json.load(bf)
+    td_css = td_bundle.get("css", "")
+    td_html = td_bundle.get("html", "")
+    td_js = td_bundle.get("js", "")
     
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -1918,6 +1936,7 @@ def generate_full_html():
     .logo-lock-img {{ width: 100%; height: auto; max-height: 116px; object-fit: contain; display: block; }}
     .logo-dl-row {{ display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); }}
     .logo-dl-row a {{ text-decoration: none; }}
+{td_css}
   </style>
 </head>
 <body>
@@ -1925,18 +1944,20 @@ def generate_full_html():
   <header class="board-header">
     <div class="brand-wrap">
       <span class="brand-mark">KHAOS // BRAND LAB</span>
-      <span class="brand-title">Logo Studio, Original Type Foundry &amp; Editorial Board</span>
-      <span class="brand-badge">6 LOGOS · 6 .TTF FONTS</span>
+      <span class="brand-title">Custom Typeface Development, Logo Studio &amp; Editorial Board</span>
+      <span class="brand-badge">3 TYPE CONCEPTS · 12 .TTF · 6 LOGOS</span>
     </div>
     
     <div class="nav-controls">
-      <button type="button" class="chip-btn cyan active" data-filter-dir="LOGOS">✦ LOGO LAB (6+4)</button>
-      <button type="button" class="chip-btn" data-filter-dir="FOUNDRY">★ FONT FOUNDRY (6)</button>
-      <button type="button" class="chip-btn" data-filter-dir="ALL">ALL POSTERS (24)</button>
+      <button type="button" class="chip-btn cyan active" data-filter-dir="TYPEDEV">◆ TYPEFACE DEV (A·B·C)</button>
+      <button type="button" class="chip-btn" data-filter-dir="LOGOS">✦ LOGO LAB (6+4)</button>
+      <button type="button" class="chip-btn" data-filter-dir="FOUNDRY">★ FOUNDRY (6)</button>
+      <button type="button" class="chip-btn" data-filter-dir="ALL">POSTERS (24)</button>
       <button type="button" class="chip-btn" data-filter-dir="A">DIR A</button>
       <button type="button" class="chip-btn" data-filter-dir="B">DIR B</button>
       <button type="button" class="chip-btn" data-filter-dir="C">DIR C</button>
       <button type="button" class="chip-btn" data-filter-view="matrix">MATRIX</button>
+      <a href="/typeface-dev/" target="_blank" class="home-link">Standalone Spec ↗</a>
       <a href="/transmission01/overview/" target="_blank" class="home-link" style="color:var(--cyan); border-color:rgba(122,231,255,0.4);">T01 Customizer ↗</a>
       <a href="/#campaign" class="home-link">← RUPTURE Studio</a>
     </div>
@@ -1945,37 +1966,42 @@ def generate_full_html():
   <main class="container">
     
     <!-- Intro Banner -->
-    <div class="intro-banner">
+    <div class="intro-banner" id="brand-lab-intro-banner" style="display:none;">
       <div>
-        <div class="intro-kicker">KHAOS Identity Foundry // Proprietary Logos &amp; Custom Typefaces</div>
-        <h1 class="intro-title">Original KHAOS Logos &amp; 6 Proprietary Typefaces</h1>
+        <div class="intro-kicker">KHAOS Identity Foundry // Proprietary Typefaces &amp; Logos</div>
+        <h1 class="intro-title">Original KHAOS Typefaces, Logos &amp; Editorial Systems</h1>
         <p class="intro-desc">
           Built exclusively for <strong>KHAOS (Mauritius Underground Techno Collective)</strong> — zero stock icons, zero generic EDM clichés.
-          Explore <strong>6 scalable production vector .SVG logo systems</strong> (Symbol + Full Wordmark Lockup) paired with <strong>4 sculptural 3D liquid-chrome renders</strong>, plus <strong>6 proprietary .TTF typefaces</strong> ready to download or apply live across Transmission 01.
+          Explore our <strong>3 Custom Typeface Concepts (Monolith, Displacement, Frequency — 6 Bold/Regular .TTF files)</strong>, <strong>6 scalable vector .SVG logo systems</strong> + <strong>4 3D liquid-chrome renders</strong>, and <strong>6 proprietary Foundry .TTF fonts</strong> wired live into Transmission 01.
         </p>
       </div>
       <div class="intro-stats">
         <div class="stat-box">
-          <span class="stat-label">LOGO SYSTEMS</span>
-          <span class="stat-val" style="color:var(--cyan);">6 SVG + 4 3D</span>
+          <span class="stat-label">TYPE CONCEPTS</span>
+          <span class="stat-val" style="color:var(--cyan);">A · B · C (6 .TTF)</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">OWNED .TTF FONTS</span>
-          <span class="stat-val">6 PROPRIETARY</span>
+          <span class="stat-label">WORDMARKS</span>
+          <span class="stat-val">30 PURE .SVG</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">LOGO SYSTEMS</span>
+          <span class="stat-val">6 SVG + 4 3D</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">LAB POSTERS</span>
           <span class="stat-val" id="lab-active-count">24 POSTERS</span>
         </div>
-        <div class="stat-box">
-          <span class="stat-label">TRANSMISSION 01</span>
-          <span class="stat-val">12.03.2027</span>
-        </div>
       </div>
     </div>
 
+    <!-- FLAGSHIP SECTION -1: KHAOS CUSTOM TYPEFACE DEVELOPMENT (CONCEPTS A, B, C) -->
+    <section class="dir-section" data-dir-section="TYPEDEV" id="typedev-section">
+{td_html}
+    </section>
+
     <!-- FLAGSHIP SECTION 0: KHAOS LOGO LAB (6 VECTOR SYSTEMS + 4 3D CHROME RENDERS) -->
-    <section class="dir-section" data-dir-section="LOGOS" id="logos-section">
+    <section class="dir-section" data-dir-section="LOGOS" id="logos-section" style="display:none;">
       <div class="section-header" style="margin-top:0;">
         <div>
           <h2 class="section-title">01 // SCULPTURAL 3D LIQUID-CHROME LOGO CONCEPTS (AVATAR &amp; HERO MOTION READY)</h2>
@@ -2768,13 +2794,15 @@ def generate_full_html():
         const dir = btn.dataset.filterDir;
         
         document.getElementById('matrix-container').style.display = 'none';
+        const introBanner = document.getElementById('brand-lab-intro-banner');
+        if (introBanner) introBanner.style.display = (dir === 'TYPEDEV') ? 'none' : 'grid';
         const refSummary = document.getElementById('ref-directions-summary');
-        if (refSummary) refSummary.style.display = (dir === 'FOUNDRY' || dir === 'LOGOS') ? 'none' : 'grid';
+        if (refSummary) refSummary.style.display = (dir === 'FOUNDRY' || dir === 'LOGOS' || dir === 'TYPEDEV') ? 'none' : 'grid';
         
         document.querySelectorAll('.dir-section').forEach(sec => {{
           const sName = sec.dataset.dirSection;
           if (dir === 'ALL') {{
-            sec.style.display = (sName === 'LOGOS') ? 'none' : 'block';
+            sec.style.display = (sName === 'LOGOS' || sName === 'TYPEDEV') ? 'none' : 'block';
           }} else if (sName === dir) {{
             sec.style.display = 'block';
           }} else {{
@@ -2799,6 +2827,9 @@ def generate_full_html():
     document.getElementById('inspect-modal').addEventListener('click', (e) => {{
       if (e.target === e.currentTarget) e.currentTarget.close();
     }});
+  </script>
+  <script>
+{td_js}
   </script>
 </body>
 </html>

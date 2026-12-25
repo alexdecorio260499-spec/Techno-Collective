@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1008 1070" role="img" aria-label="displacement glyph H anatomy">
+  <!-- Side-bearing zones -->
+  <rect x="150" y="156" width="44" height="768" fill="currentColor" opacity="0.06"/>
+  <rect x="814.0" y="156" width="44" height="768" fill="currentColor" opacity="0.06"/>
+  <!-- Metric Guide Lines -->
+  <line x1="20" y1="156" x2="988" y2="156" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6,6"/>
+  <line x1="20" y1="170" x2="988" y2="170" stroke="currentColor" stroke-opacity="0.38" stroke-width="2.5"/>
+  <line x1="20" y1="540.0" x2="988" y2="540.0" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="10,8"/>
+  <line x1="20" y1="910" x2="988" y2="910" stroke="currentColor" stroke-opacity="0.50" stroke-width="3"/>
+  <line x1="20" y1="924" x2="988" y2="924" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6,6"/>
+  <!-- Advance / Bearing verticals -->
+  <line x1="150" y1="36" x2="150" y2="1034" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="194" y1="140" x2="194" y2="940" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="814.0" y1="140" x2="814.0" y2="940" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="858" y1="36" x2="858" y2="1034" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5,5"/>
+  <!-- Compiled TrueType Glyph Outline -->
+  <path d="M194.0,910.0 L194.0,170.0 L314.0,170.0 L314.0,910.0 Z M694.0,910.0 L694.0,170.0 L814.0,170.0 L814.0,910.0 Z M312.0,528.0 L312.0,434.0 L624.0,434.0 L624.0,528.0 Z" fill="currentColor" fill-rule="nonzero"/>
+  <!-- Metric Callouts -->
+  <g font-family="'JetBrains Mono', monospace" font-size="28" fill="currentColor" opacity="0.58">
+    <text x="26" y="154">CAP 740u</text>
+    <text x="26" y="948">BASE 0u</text>
+    <text x="982" y="154" text-anchor="end">OVS ±14u</text>
+    <text x="982" y="948" text-anchor="end">V:120 / H:98</text>
+    <text x="504" y="1034" text-anchor="middle">ADV 708u · LSB 44 · RSB 44</text>
+    <text x="504" y="58" text-anchor="middle" font-weight="700" opacity="0.85">H // ELEVATED ASYMMETRIC BAR (58%)</text>
+  </g>
+</svg>

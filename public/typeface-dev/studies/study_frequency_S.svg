@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1212 1000" role="img" aria-label="frequency glyph S anatomy">
+  <!-- Side-bearing zones -->
+  <rect x="150" y="158" width="46" height="694" fill="currentColor" opacity="0.06"/>
+  <rect x="1016.0" y="158" width="46" height="694" fill="currentColor" opacity="0.06"/>
+  <!-- Metric Guide Lines -->
+  <line x1="20" y1="158" x2="1192" y2="158" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6,6"/>
+  <line x1="20" y1="170" x2="1192" y2="170" stroke="currentColor" stroke-opacity="0.38" stroke-width="2.5"/>
+  <line x1="20" y1="505.0" x2="1192" y2="505.0" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="10,8"/>
+  <line x1="20" y1="840" x2="1192" y2="840" stroke="currentColor" stroke-opacity="0.50" stroke-width="3"/>
+  <line x1="20" y1="852" x2="1192" y2="852" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6,6"/>
+  <!-- Advance / Bearing verticals -->
+  <line x1="150" y1="36" x2="150" y2="964" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="196" y1="140" x2="196" y2="870" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="1016.0" y1="140" x2="1016.0" y2="870" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="1062" y1="36" x2="1062" y2="964" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5,5"/>
+  <!-- Compiled TrueType Glyph Outline -->
+  <path d="M887.0,371.0 L887.0,324.0 Q887.0,277.0 874.0,268.0 Q860.0,260.0 785.0,260.0 L419.0,260.0 Q344.0,260.0 331.0,268.0 Q318.0,277.0 318.0,324.0 L318.0,395.0 Q318.0,435.0 331.0,442.0 Q344.0,449.0 419.0,449.0 L827.0,449.0 Q967.0,449.0 991.0,465.0 Q1016.0,480.0 1016.0,566.0 L1016.0,714.0 Q1016.0,816.0 991.0,834.0 Q967.0,852.0 827.0,852.0 L385.0,852.0 Q245.0,852.0 221.0,834.0 Q196.0,816.0 196.0,714.0 L196.0,626.0 L318.0,626.0 L318.0,686.0 Q318.0,733.0 331.0,742.0 Q344.0,750.0 419.0,750.0 L793.0,750.0 Q868.0,750.0 881.0,742.0 Q894.0,733.0 894.0,686.0 L894.0,602.0 Q894.0,561.0 881.0,554.0 Q868.0,547.0 793.0,547.0 L385.0,547.0 Q245.0,547.0 221.0,532.0 Q196.0,517.0 196.0,430.0 L196.0,296.0 Q196.0,194.0 221.0,176.0 Q245.0,158.0 385.0,158.0 L819.0,158.0 Q959.0,158.0 984.0,176.0 Q1009.0,194.0 1009.0,296.0 L1009.0,371.0 Z" fill="currentColor" fill-rule="nonzero"/>
+  <!-- Metric Callouts -->
+  <g font-family="'JetBrains Mono', monospace" font-size="28" fill="currentColor" opacity="0.58">
+    <text x="26" y="154">CAP 670u</text>
+    <text x="26" y="878">BASE 0u</text>
+    <text x="1186" y="154" text-anchor="end">OVS ±12u</text>
+    <text x="1186" y="878" text-anchor="end">V:122 / H:102</text>
+    <text x="606" y="964" text-anchor="middle">ADV 912u · LSB 46 · RSB 46</text>
+    <text x="606" y="58" text-anchor="middle" font-weight="700" opacity="0.85">S // EXTENDED HORIZONTAL FLOW</text>
+  </g>
+</svg>

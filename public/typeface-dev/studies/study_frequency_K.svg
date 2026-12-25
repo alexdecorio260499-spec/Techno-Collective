@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1212 1000" role="img" aria-label="frequency glyph K anatomy">
+  <!-- Side-bearing zones -->
+  <rect x="150" y="158" width="46" height="694" fill="currentColor" opacity="0.06"/>
+  <rect x="1016.0" y="158" width="46" height="694" fill="currentColor" opacity="0.06"/>
+  <!-- Metric Guide Lines -->
+  <line x1="20" y1="158" x2="1192" y2="158" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6,6"/>
+  <line x1="20" y1="170" x2="1192" y2="170" stroke="currentColor" stroke-opacity="0.38" stroke-width="2.5"/>
+  <line x1="20" y1="505.0" x2="1192" y2="505.0" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="10,8"/>
+  <line x1="20" y1="840" x2="1192" y2="840" stroke="currentColor" stroke-opacity="0.50" stroke-width="3"/>
+  <line x1="20" y1="852" x2="1192" y2="852" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6,6"/>
+  <!-- Advance / Bearing verticals -->
+  <line x1="150" y1="36" x2="150" y2="964" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5,5"/>
+  <line x1="196" y1="140" x2="196" y2="870" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="1016.0" y1="140" x2="1016.0" y2="870" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.5"/>
+  <line x1="1062" y1="36" x2="1062" y2="964" stroke="currentColor" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="5,5"/>
+  <!-- Compiled TrueType Glyph Outline -->
+  <path d="M196.0,840.0 L196.0,170.0 L318.0,170.0 L318.0,840.0 Z M316.0,506.0 L864.0,170.0 L1016.0,170.0 L316.0,592.0 Z M456.0,462.0 L596.0,431.0 L1016.0,840.0 L860.0,840.0 Z" fill="currentColor" fill-rule="nonzero"/>
+  <!-- Metric Callouts -->
+  <g font-family="'JetBrains Mono', monospace" font-size="28" fill="currentColor" opacity="0.58">
+    <text x="26" y="154">CAP 670u</text>
+    <text x="26" y="878">BASE 0u</text>
+    <text x="1186" y="154" text-anchor="end">OVS ±12u</text>
+    <text x="1186" y="878" text-anchor="end">V:122 / H:102</text>
+    <text x="606" y="964" text-anchor="middle">ADV 912u · LSB 46 · RSB 46</text>
+    <text x="606" y="58" text-anchor="middle" font-weight="700" opacity="0.85">K // WIDE MECHANICAL MITER</text>
+  </g>
+</svg>

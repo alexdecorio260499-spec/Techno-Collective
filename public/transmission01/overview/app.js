@@ -28,6 +28,12 @@
 
   const FONT_STYLES = {
     architectural: { label: '00 · KHAOS Architectural (Default)', family: 'KHAOS Display, sans-serif', weight: 400, scale: 1.0 },
+    displacement_bold: { label: '★ Concept B · KHAOS Displacement Bold', family: 'KHAOS Displacement, sans-serif', weight: 700, scale: 0.98 },
+    displacement_regular: { label: 'Concept B · KHAOS Displacement Regular', family: 'KHAOS Displacement, sans-serif', weight: 400, scale: 0.98 },
+    monolith_bold: { label: 'Concept A · KHAOS Monolith Grotesk Bold', family: 'KHAOS Monolith Grotesk, sans-serif', weight: 700, scale: 1.18 },
+    monolith_regular: { label: 'Concept A · KHAOS Monolith Grotesk Regular', family: 'KHAOS Monolith Grotesk, sans-serif', weight: 400, scale: 1.18 },
+    frequency_bold: { label: 'Concept C · KHAOS Frequency Bold', family: 'KHAOS Frequency, sans-serif', weight: 700, scale: 0.84 },
+    frequency_regular: { label: 'Concept C · KHAOS Frequency Regular', family: 'KHAOS Frequency, sans-serif', weight: 400, scale: 0.84 },
     monolith: { label: '01 · KHAOS Monolith (Ultra-Condensed)', family: 'KHAOS Monolith, sans-serif', weight: 400, scale: 1.14 },
     fracture: { label: '02 · KHAOS Fracture (Seismic Split)', family: 'KHAOS Fracture, sans-serif', weight: 400, scale: 0.94 },
     liquidblade: { label: '03 · KHAOS Liquid Blade (Couture)', family: 'KHAOS Liquid Blade, sans-serif', weight: 400, scale: 1.02 },
@@ -251,6 +257,12 @@
   function getFontCss(fontDataUrls = null) {
     const specs = [
       { fam: 'KHAOS Display', w: 400, file: 'KHAOS-Display.ttf' },
+      { fam: 'KHAOS Monolith Grotesk', w: 700, file: 'KHAOS-MonolithGrotesk-Bold.ttf' },
+      { fam: 'KHAOS Monolith Grotesk', w: 400, file: 'KHAOS-MonolithGrotesk-Regular.ttf' },
+      { fam: 'KHAOS Displacement', w: 700, file: 'KHAOS-Displacement-Bold.ttf' },
+      { fam: 'KHAOS Displacement', w: 400, file: 'KHAOS-Displacement-Regular.ttf' },
+      { fam: 'KHAOS Frequency', w: 700, file: 'KHAOS-Frequency-Bold.ttf' },
+      { fam: 'KHAOS Frequency', w: 400, file: 'KHAOS-Frequency-Regular.ttf' },
       { fam: 'KHAOS Monolith', w: 400, file: 'KHAOS-Monolith.ttf' },
       { fam: 'KHAOS Fracture', w: 400, file: 'KHAOS-Fracture.ttf' },
       { fam: 'KHAOS Liquid Blade', w: 400, file: 'KHAOS-LiquidBlade.ttf' },
@@ -1442,7 +1454,11 @@
 
   async function buildSelfContainedSvg(obj) {
     const fontFiles = [
-      'KHAOS-Display.ttf', 'KHAOS-Monolith.ttf', 'KHAOS-Fracture.ttf',
+      'KHAOS-Display.ttf',
+      'KHAOS-MonolithGrotesk-Bold.ttf', 'KHAOS-MonolithGrotesk-Regular.ttf',
+      'KHAOS-Displacement-Bold.ttf', 'KHAOS-Displacement-Regular.ttf',
+      'KHAOS-Frequency-Bold.ttf', 'KHAOS-Frequency-Regular.ttf',
+      'KHAOS-Monolith.ttf', 'KHAOS-Fracture.ttf',
       'KHAOS-LiquidBlade.ttf', 'KHAOS-Signal.ttf', 'KHAOS-Vortex.ttf',
       'Montserrat-300.ttf', 'Montserrat-400.ttf', 'Montserrat-500.ttf', 'Inter-800.ttf', 'Michroma-400.ttf'
     ];
