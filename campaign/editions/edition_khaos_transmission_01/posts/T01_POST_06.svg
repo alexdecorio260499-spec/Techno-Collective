@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="06" data-template="T1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="06" data-template="T3">
   <defs>
     <style type="text/css"><![CDATA[
 
@@ -54,44 +54,49 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="t01p06Scrim0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0.9"/><stop offset="56%" stop-color="#000" stop-opacity="0.85"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
-    <linearGradient id="t01p06Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.94"/><stop offset="70%" stop-color="#000" stop-opacity="0.88"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p06Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.92"/><stop offset="58%" stop-color="#000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../../artworks/khaos_replicated_16/khaos_repl_06.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMax slice"/></g>
-  <g id="layer-scrim"><rect x="0" y="0" width="1080" height="420" fill="url(#t01p06Scrim0)"/><rect x="0" y="740" width="1080" height="610" fill="url(#t01p06Scrim1)"/></g>
-  <g id="layer-hud"><line x1="64" y1="348" x2="420" y2="348" stroke="#DDE3EC" stroke-opacity="0.42" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="174" x2="72" y2="174"/><line x1="64" y1="166" x2="64" y2="182"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="174" x2="1024" y2="174"/><line x1="1016" y1="166" x2="1016" y2="182"/></g></g>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+    <g id="layer-chrome-symmetrical-frame">
+      <defs>
+        <clipPath id="t01p06LeftWing"><rect x="0" y="0" width="76" height="1350"/></clipPath>
+        <clipPath id="t01p06RightWing"><rect x="1004" y="0" width="76" height="1350"/></clipPath>
+      </defs>
+      
+        <image href="../../../../artworks/khaos_replicated_16/khaos_repl_15.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p06LeftWing)"/>
+        <g clip-path="url(#t01p06RightWing)">
+          <g transform="translate(1080, 0) scale(-1, 1)">
+            <image href="../../../../artworks/khaos_replicated_16/khaos_repl_15.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+        </g>
+      
+      <rect x="76" y="44" width="928" height="1262" fill="url(#t01p06PhotoStageGrad)"/>
+      <rect x="76" y="44" width="928" height="1262" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
+        <path d="M 120,188 h 20 M 120,188 v 20"/>
+        <path d="M 960,188 h -20 M 960,188 v 20"/>
+        <path d="M 120,768 h 20 M 120,768 v -20"/>
+        <path d="M 960,768 h -20 M 960,768 v -20"/>
+        <line x1="528" y1="474" x2="552" y2="474"/>
+        <line x1="540" y1="462" x2="540" y2="486"/>
+      </g>
+      <text x="540" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">9:16 REEL / ARTIST PHOTO STAGE</text>
+      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">MUTECELL b2b AL [X] · 15–25s AUTHENTIC FOOTAGE + AUDIO</text>
+    </g>
+  <g id="layer-scrim" clip-path="url(#t01p06InnerWinClip)"><defs><clipPath id="t01p06InnerWinClip"><rect x="76" y="44" width="928" height="1262"/></clipPath></defs><rect x="0" y="830" width="1080" height="520" fill="url(#t01p06Scrim0)"/></g>
+  <g id="layer-hud"><line x1="120" y1="1128" x2="960" y2="1128" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="804" x2="128" y2="804"/><line x1="120" y1="796" x2="120" y2="812"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="804" x2="968" y2="804"/><line x1="960" y1="796" x2="960" y2="812"/></g></g>
   <g id="layer-micro-corners">
-    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">PHASE 02 // CULTURE</text>
-    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">HOUSE PROTOCOL</text>
-    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">TRANSMISSION 01</text>
-    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">NON-NEGOTIABLE</text>
+    <text x="120" y="96" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
+    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 02 / 06</text>
+    <text x="960" y="96" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
+    <text x="960" y="117" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
   </g>
   
+  <text x="120" y="854" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">02 / 06  //  B2B SET</text>
+  <g id="layer-primary-display"><text x="120" y="922" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="50" letter-spacing="2.5">MUTECELL</text><text x="120" y="984" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="50" letter-spacing="2.5">B2B AL [X]</text></g>
+  <g id="layer-secondary-editorial"><text x="120" y="1052" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[COUNTRY TO CONFIRM] · B2B SET</text><text x="120" y="1077" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[MUSICAL DESCRIPTORS TO CONFIRM]</text></g>
   
-  <g id="layer-primary-display"><text x="64" y="238" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">THE DANCEFLOOR</text><text x="64" y="304" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">CODE.</text></g>
   
-  
-  <g id="layer-tech-rows">
-        <line x1="64" y1="801" x2="1016" y2="801" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="837" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01</text>
-        <text x="1016" y="837" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">RESPECT EVERYONE.</text>
-      
-        <line x1="64" y1="855" x2="1016" y2="855" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="891" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">02</text>
-        <text x="1016" y="891" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">NO HARASSMENT. NO EXCEPTIONS.</text>
-      
-        <line x1="64" y1="909" x2="1016" y2="909" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="945" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">03</text>
-        <text x="1016" y="945" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">LOOK OUT FOR ONE ANOTHER.</text>
-      
-        <line x1="64" y1="963" x2="1016" y2="963" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="999" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">04</text>
-        <text x="1016" y="999" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">EXPRESS YOURSELF FREELY.</text>
-      
-        <line x1="64" y1="1017" x2="1016" y2="1017" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="1053" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">05</text>
-        <text x="1016" y="1053" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">BE PRESENT. RESPECT THE SPACE.</text>
-      <line x1="64" y1="1075" x2="1016" y2="1075" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
-  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">THE DANCEFLOOR BELONGS TO EVERYONE.</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">SAFER SPACE</text></g>
+  <g id="layer-details"><text x="120" y="1198" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">COME EARLY. LEAVE LATE.</text><text x="120" y="1224" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">12.03.27  //  TRANSMISSION 01 · MAURITIUS</text></g>
   
 </svg>

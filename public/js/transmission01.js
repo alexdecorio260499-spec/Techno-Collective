@@ -65,7 +65,7 @@ export function renderEditorialDashboardBanner(data) {
         <div>
           <strong>KHAOS // ${esc(info.event || 'TRANSMISSION 01')} — ${esc((info.date || 'Friday, 12 March 2027').toUpperCase())}</strong>
           <div class="mono muted text-xs">
-            ${posts.length} rendered 4:5 posters · 8 live SVG templates · 16 unique chrome masters · Launch: ${esc(info.campaignLaunch || '3 January 2027')} ·
+            ${posts.length} rendered 4:5 posters (5×3 grid) · 6 performances (10 artists) · Edition G4 artworks · Launch: ${esc(info.campaignLaunch || '3 January 2027')} ·
             <span style="color:var(--cyan);">Planned ${counts['Planned']} · In Prod ${counts['In Production']} · Ready ${counts['Ready']} · Live ${counts['Published']}</span>
           </div>
         </div>
@@ -84,16 +84,16 @@ export function renderEditorialDashboardBanner(data) {
  */
 export function renderEditorialGridView(data, currentMeta = {}, aspectMode = 'portrait') {
   const posts = data.posts || [];
-  const profileSequence = [...posts].reverse(); // Post 19 down to Post 01 (live IG order)
+  const profileSequence = [...posts].reverse(); // Post 15 down to Post 01 (live IG order)
   const basePath = currentMeta.basePath || data.basePath || '/campaign/editions/edition_khaos_transmission_01';
   const hubUrl = currentMeta.lookbookUrl || data.lookbookUrl || '/transmission01/overview/';
-  const avatarSrc = `${basePath}/posts/T01_POST_02_sq.jpg`;
+  const avatarSrc = `${basePath}/posts/T01_POST_03_sq.jpg`;
   const highlights = [
-    { title: 'AWAKENING', img: `${basePath}/posts/T01_POST_01_sq.jpg` },
-    { title: 'THE CODE', img: `${basePath}/posts/T01_POST_06_sq.jpg` },
-    { title: 'LINEUP', img: `${basePath}/posts/T01_POST_14_sq.jpg` },
-    { title: 'WOLMAR', img: `${basePath}/posts/T01_POST_07_sq.jpg` },
-    { title: 'PASSES', img: `${basePath}/posts/T01_POST_18_sq.jpg` }
+    { title: 'SIGNAL', img: `${basePath}/posts/T01_POST_01_sq.jpg` },
+    { title: 'CODE', img: `${basePath}/posts/T01_POST_04_sq.jpg` },
+    { title: 'LINEUP', img: `${basePath}/posts/T01_POST_11_sq.jpg` },
+    { title: 'GUIDE', img: `${basePath}/posts/T01_POST_12_sq.jpg` },
+    { title: 'PASSES', img: `${basePath}/posts/T01_POST_14_sq.jpg` }
   ];
 
   return `
@@ -115,7 +115,7 @@ export function renderEditorialGridView(data, currentMeta = {}, aspectMode = 'po
           </div>
           <div class="ig-stats-row">
             <span><strong>${posts.length}</strong> posts</span>
-            <span><strong>5</strong> performances</span>
+            <span><strong>${data.eventInfo?.artistCount || 6}</strong> performances</span>
             <span><strong>8h</strong> sound</span>
             <span><strong>~150–200</strong> cap</span>
           </div>
@@ -248,7 +248,7 @@ export function renderEditorialMarketingView(data, currentMeta = {}) {
       ${mp.phases ? `
         <section class="t01-phase-section">
           <div class="phase-header">
-            <span class="mono phase-num">FUNNEL // 4 PHASES</span>
+            <span class="mono phase-num">FUNNEL // 3 PHASES</span>
             <h3 class="phase-title">CONVERSION STRATEGY &amp; TICKETING ROLLOUT (~150–200 CAP)</h3>
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:14px; margin-top:14px;">
@@ -306,10 +306,9 @@ export function renderEditorialPhasesView(data, { typeFilter = 'ALL', statusFilt
   const basePath = data.basePath || '/campaign/editions/edition_khaos_transmission_01';
 
   const phases = [
-    { prefix: 'PHASE 1', num: 'PHASE 01', title: 'AWAKENING & IDENTITY', sub: 'Campaign Launch · 3–15 January 2027' },
-    { prefix: 'PHASE 2', num: 'PHASE 02', title: 'CULTURE & ENVIRONMENT', sub: 'Proposed Period · 18–31 January 2027' },
-    { prefix: 'PHASE 3', num: 'PHASE 03', title: 'THE ARTISTS', sub: 'Proposed Period · 2–28 February 2027 · 5 Individual Reels + Full Lineup' },
-    { prefix: 'PHASE 4', num: 'PHASE 04', title: 'LOGISTICS & FINAL PUSH', sub: 'Proposed Period · 1–12 March 2027' }
+    { prefix: 'PHASE 1', num: 'PHASE 01', title: 'AWAKENING & IDENTITY', sub: 'Campaign Launch · 3–19 January 2027 · Posts 01–04' },
+    { prefix: 'PHASE 2', num: 'PHASE 02', title: 'THE 6 PERFORMANCES & LINEUP', sub: 'Collab Engine · 26 January–25 February 2027 · 6 DJ Reels + Full Lineup' },
+    { prefix: 'PHASE 3', num: 'PHASE 03', title: 'LOGISTICS, COUNTDOWN & SELL-OUT', sub: 'Final Push · 2–12 March 2027 · Posts 12–15' }
   ];
 
   const matches = (item) => {
@@ -325,7 +324,7 @@ export function renderEditorialPhasesView(data, { typeFilter = 'ALL', statusFilt
           <span class="mono muted text-xs">VISUAL TYPE:</span>
           <button type="button" class="chip ${typeFilter === 'ALL' ? 'active' : ''}" data-t01-type="ALL">ALL (${posts.length})</button>
           <button type="button" class="chip ${typeFilter === 'A' ? 'active' : ''}" data-t01-type="A">TYPE A · FULL CHROME</button>
-          <button type="button" class="chip ${typeFilter === 'B' ? 'active' : ''}" data-t01-type="B">TYPE B · PHOTO + ACCENT</button>
+          <button type="button" class="chip ${typeFilter === 'B' ? 'active' : ''}" data-t01-type="B">TYPE B · SYMMETRICAL FRAME</button>
           <button type="button" class="chip ${typeFilter === 'C' ? 'active' : ''}" data-t01-type="C">TYPE C · PURE EDITORIAL</button>
           <button type="button" class="chip ${typeFilter === 'D' ? 'active' : ''}" data-t01-type="D">TYPE D · REEL COVER</button>
         </div>
@@ -390,7 +389,7 @@ export function renderEditorialPhasesView(data, { typeFilter = 'ALL', statusFilt
       <section class="t01-phase-section t01-supporting-section">
         <div class="phase-header">
           <span class="mono phase-num">EXTRA // A–E</span>
-          <h3 class="phase-title">SUPPORTING CONTENT (OUTSIDE THE 19 MAIN POSTS)</h3>
+          <h3 class="phase-title">SUPPORTING CONTENT (OUTSIDE THE 15 MAIN POSTS)</h3>
           <span class="phase-count mono muted">${supporting.length} ITEMS</span>
         </div>
         <div class="t01-cal-table-wrap" style="margin-top:12px;">
@@ -495,7 +494,7 @@ export function renderEditorialRulesView(data) {
             <dt>Date</dt><dd>${esc(info.date)} (${esc(info.dateShort)})</dd>
             <dt>Location</dt><dd>${esc(info.location)}</dd>
             <dt>Capacity</dt><dd>${esc(info.capacity)}</dd>
-            <dt>Performances (5)</dt><dd>${esc((info.artists || []).join(', '))}</dd>
+            <dt>Performances (${info.artistCount || 6})</dt><dd>${esc((info.artists || []).join(', '))}</dd>
             <dt>Duration</dt><dd>${esc(info.duration)}</dd>
             <dt>Launch</dt><dd>${esc(info.campaignLaunch)}</dd>
             <dt>Doors</dt><dd>${formatCopyWithHighlights(info.doors)}</dd>

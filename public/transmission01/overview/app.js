@@ -8,13 +8,13 @@
     return;
   }
 
-  const STORAGE_KEY = 'khaos_t01_edits_v2';
+  const STORAGE_KEY = 'khaos_t01_edits_v3';
   const SPRINT_KEY = 'khaos_t01_sprint_checks_v1';
   const WORDMARK_PATHS = DATA.wordmarkPaths || [];
   const EDITION_POSTS_URL = `/campaign/editions/${DATA.campaign.id}/posts`;
 
   const STORY_PRESETS = [
-    { label: '72H TO GO', lines: ['72 HOURS', 'TO GO.'], ed: ['FIVE PERFORMANCES · EIGHT HOURS · ONE DANCEFLOOR', 'ADVANCE PASSES ONLY · NO DOOR SALES'] },
+    { label: '72H TO GO', lines: ['72 HOURS', 'TO GO.'], ed: ['SIX PERFORMANCES · EIGHT HOURS · ONE DANCEFLOOR', 'ADVANCE PASSES ONLY · NO DOOR SALES'] },
     { label: '48H TO GO', lines: ['48 HOURS', 'TO GO.'], ed: ['SECRET INDUSTRIAL VENUE · WOLMAR, MAURITIUS', 'FINAL ADVANCE PASSES AVAILABLE'] },
     { label: '24H TO GO', lines: ['24 HOURS', 'TO GO.'], ed: ['COORDINATES DISPATCHED TOMORROW TO TICKET HOLDERS', 'NO DOOR SALES · ADVANCE PASSES ONLY'] },
     { label: 'TONIGHT', lines: ['TONIGHT.'], ed: ['KHAOS — TRANSMISSION 01 · DOORS 22:00 [TO CONFIRM]', 'COME WITH OPEN MINDS. LEAVE WITH RESONANCE.'] },
@@ -278,13 +278,11 @@
         <defs>
           <clipPath id="${prefix}LeftWing"><rect x="0" y="0" width="${fw}" height="${H}"/></clipPath>
           <clipPath id="${prefix}RightWing"><rect x="${W - fw}" y="0" width="${fw}" height="${H}"/></clipPath>
-          <clipPath id="${prefix}TopBotFrame"><rect x="${fw}" y="0" width="${winW}" height="${H}"/></clipPath>
           <clipPath id="${prefix}MainPhotoClip"><rect x="${winX}" y="${fy}" width="${winW}" height="${winH}"/></clipPath>
         </defs>
         ${artHref ? `
           <image href="${esc(artHref)}" x="${-(W / 2 - fw / 2)}" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}LeftWing)"/>
           <g clip-path="url(#${prefix}RightWing)"><g transform="translate(${W}, 0) scale(-1, 1)"><image href="${esc(artHref)}" x="${-(W / 2 - fw / 2)}" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/></g></g>
-          <image href="${esc(artHref)}" x="0" y="0" width="${W}" height="${H}" opacity="0.45" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}TopBotFrame)"/>
         ` : ''}
         <rect x="${winX}" y="${fy}" width="${winW}" height="${winH}" fill="url(#${prefix}PhotoStageGrad)"/>
         ${post.customPhotoDataUrl ? `
@@ -407,17 +405,20 @@
 
     let lineupLayer = '';
     if (post.lineupList?.length) {
-      const baseY = post.lineupListY ?? 696;
-      const rowH = 92;
+      const isSix = post.lineupList.length >= 6;
+      const baseY = post.lineupListY ?? (isSix ? 604 : 696);
+      const rowH = isSix ? 84 : 92;
+      const rectH = isSix ? 72 : 78;
+      const textOff = isSix ? 44 : 49;
       lineupLayer = `<g id="layer-lineup-list">${post.lineupList.map((item, idx) => {
         const y = baseY + idx * rowH;
         const isLong = (item.name || '').length > 26;
-        const fSize = Math.round((isLong ? 22 : 27) * fontStyle.scale);
+        const fSize = Math.round((isLong ? (isSix ? 21 : 22) : (isSix ? 25 : 27)) * fontStyle.scale);
         return `
-          <rect x="64" y="${y}" width="952" height="78" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
-          <text x="88" y="${y + 47}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">${esc(item.index)}</text>
-          <text x="148" y="${y + 49}" text-anchor="start" fill="#FFFFFF" font-family="${fontStyle.family}" font-weight="${fontStyle.weight}" font-size="${fSize}" letter-spacing="1.5">${esc(item.name)}</text>
-          <text x="992" y="${y + 47}" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">${esc(item.tag || '')}</text>
+          <rect x="64" y="${y}" width="952" height="${rectH}" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+          <text x="88" y="${y + textOff - 2}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">${esc(item.index)}</text>
+          <text x="148" y="${y + textOff}" text-anchor="start" fill="#FFFFFF" font-family="${fontStyle.family}" font-weight="${fontStyle.weight}" font-size="${fSize}" letter-spacing="1.5">${esc(item.name)}</text>
+          <text x="992" y="${y + textOff - 2}" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="11.5" letter-spacing="4">${esc(item.tag || '')}</text>
         `;
       }).join('')}</g>`;
     }
@@ -627,8 +628,8 @@
 
         <section>
           <div class="mp-section-head">
-            <h3>02 // 4-Phase Funnel &amp; Rollout Architecture (3 Jan – 12 Mar 2027)</h3>
-            <span>Mystery → Trust → Lineup Momentum → Sell-Out</span>
+            <h3>02 // 3-Phase Funnel &amp; Rollout Architecture (3 Jan – 12 Mar 2027)</h3>
+            <span>Awakening &amp; Ethos → 6 DJ Collabs &amp; Lineup → Logistics &amp; Sell-Out</span>
           </div>
           <div class="phase-plan-grid">
             ${mp.phases.map((ph) => `
@@ -647,8 +648,8 @@
 
         <section>
           <div class="mp-section-head">
-            <h3>03 // Artist Co-Marketing &amp; Collab Reel Playbook (5 Performances)</h3>
-            <span>Instagram Collab Invites Across All 8 Artist Profiles</span>
+            <h3>03 // Artist Co-Marketing &amp; Collab Reel Playbook (6 Performances · 10 Artists)</h3>
+            <span>Instagram Collab Invites Across All 10 Artist Profiles</span>
           </div>
           <div class="mp-table-wrap">
             <table class="mp-table">
@@ -657,7 +658,7 @@
               </thead>
               <tbody>
                 ${mp.artistKitChecklist.map((a, idx) => {
-                  const postId = String(9 + idx).padStart(2, '0');
+                  const postId = String(a.postId || (5 + idx)).padStart(2, '0');
                   return `
                     <tr>
                       <td><strong>${esc(a.act)}</strong></td>
@@ -743,10 +744,9 @@
     const container = document.getElementById('sequence-container');
     const filtered = getFilteredPosts();
     const phases = [
-      { id: '01', label: 'PHASE 01 — AWAKENING & IDENTITY (3–15 JAN 2027)' },
-      { id: '02', label: 'PHASE 02 — CULTURE & ENVIRONMENT (18–31 JAN 2027)' },
-      { id: '03', label: 'PHASE 03 — THE ARTISTS (2–28 FEB 2027)' },
-      { id: '04', label: 'PHASE 04 — LOGISTICS & FINAL PUSH (1–12 MAR 2027)' }
+      { id: '01', label: 'PHASE 01 — AWAKENING & IDENTITY (3–19 JAN 2027 · POSTS 01–04)' },
+      { id: '02', label: 'PHASE 02 — THE 6 PERFORMANCES & LINEUP (26 JAN–25 FEB 2027 · POSTS 05–11)' },
+      { id: '03', label: 'PHASE 03 — LOGISTICS, COUNTDOWN & SELL-OUT (2–12 MAR 2027 · POSTS 12–15)' }
     ];
 
     const phaseBlocks = phases.map((ph) => {
@@ -791,7 +791,7 @@
     const supBlock = `
       <section class="seq-phase">
         <div class="mp-section-head">
-          <h3>SUPPORTING CONTENT (A–E · OUTSIDE THE 19 MAIN POSTS)</h3>
+          <h3>SUPPORTING CONTENT (A–E · OUTSIDE THE 15 MAIN POSTS)</h3>
           <span>Reels &amp; Reusable 9:16 Stories</span>
         </div>
         <div class="mp-table-wrap">
@@ -825,12 +825,12 @@
     ];
     const palette = Object.entries(DATA.campaign.palette || {});
     const rules = [
-      'Do not put the KHAOS logo on every post — reserved for Brand Anchor (02), Event Concept (05), Full Lineup (14) & Final Call (18).',
-      'Never reuse the same chrome artwork twice as a main visual — all 16 chrome masters across Transmission 01 are 100% unique.',
-      'Keep Artist Spotlights & Venue/Sound posts (Type B) footage-led with only a razor 56–64px KHAOS chrome accent edge strip.',
-      'Keep Logistics, Essential Guide & Event Day (Type C) 100% zero-chrome Swiss/Berlin editorial typography.',
+      'Do not put the KHAOS logo on every post — reserved for The Signal (01), Brand & Date Flyer (03), Full Lineup (11) & Final Call (14).',
+      'Never reuse the same chrome artwork twice as a main visual — all 13 Edition G4 sculptures across the 15-post grid are 100% unique.',
+      'All 6 DJ Announcements (Posts 05–10) use the locked Symmetrical Dual-Side Chrome Frame (76px mirrored G4 wings) — or toggle cleanly to Zero-Chrome standardized covers.',
+      'Keep Essential Guide & Location Dispatch (12) and Event Day (15) 100% zero-chrome Swiss/Berlin editorial typography.',
       'Keep captions short, confident and intentional — zero generic hype or exaggerated claims.',
-      'Never invent audio specs, venue history, artist descriptors, or unverified ticket scarcity figures — preserve [TO CONFIRM] until verified.'
+      'Never invent audio specs, venue history, artist descriptors, or unverified ticket scarcity figures — only use "LAST 50 TICKETS" once verified.'
     ];
 
     container.innerHTML = `
@@ -995,7 +995,7 @@
         ` : `
           <div class="field-grid-2">
             <div class="field-row">
-              <label class="field-label" for="inp-art">Liquid Chrome Sculpture (${isPhotoMode ? 'Edge Accent Strip' : 'Main Canvas'})</label>
+              <label class="field-label" for="inp-art">Edition G4 Sculpture (${isPhotoMode ? 'Symmetrical Frame Wings' : 'Main Canvas'})</label>
               <select class="field-select" id="inp-art" data-bind="artwork">
                 <option value="">[ None ]</option>
                 ${DATA.artworks.map((a) => `<option value="${esc(a.path)}" ${obj.artwork === a.path ? 'selected' : ''}>${esc(a.label)}</option>`).join('')}
@@ -1059,7 +1059,7 @@
     if (Array.isArray(obj.lineupList) && obj.lineupList.length) {
       blocks.push(`
         <div class="form-group">
-          <h3 class="form-group__title">03 // 5-Performance Lineup Matrix</h3>
+          <h3 class="form-group__title">03 // ${obj.lineupList.length}-Performance Lineup Matrix</h3>
           ${obj.lineupList.map((row, idx) => `
             <div class="field-grid-3">
               <input class="field-input" data-bind="lineupList.${idx}.index" value="${esc(row.index)}" aria-label="Index ${idx + 1}">
@@ -1581,11 +1581,12 @@
       ].filter(([, v]) => Boolean(v));
 
       const artistOverrides = {
-        '09': { c: val('a1_country'), d: val('a1_desc') },
-        '10': { c: val('a2_country'), d: val('a2_desc') },
-        '11': { c: val('a3_country'), d: val('a3_desc') },
-        '12': { c: val('a4_country'), d: val('a4_desc') },
-        '13': { c: val('a5_country'), d: val('a5_desc') }
+        '05': { c: val('a1_country'), d: val('a1_desc') },
+        '06': { c: val('a2_country'), d: val('a2_desc') },
+        '07': { c: val('a3_country'), d: val('a3_desc') },
+        '08': { c: val('a4_country'), d: val('a4_desc') },
+        '09': { c: val('a5_country'), d: val('a5_desc') },
+        '10': { c: val('a6_country'), d: val('a6_desc') }
       };
 
       let updated = 0;

@@ -56,12 +56,12 @@
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork">
-      <image href="../../../artworks/khaos_replicated_16/khaos_repl_19.jpg" x="64" y="284" width="952" height="358" preserveAspectRatio="xMidYMid slice"/>
-      <rect x="64" y="284" width="952" height="44" fill="url(#t01pT4LetterTopFeather)"/>
-      <rect x="64" y="598" width="952" height="44" fill="url(#t01pT4LetterBotFeather)"/>
+      <image href="../../../artworks/khaos_replicated_16/khaos_repl_19.jpg" x="64" y="256" width="952" height="312" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="64" y="256" width="952" height="44" fill="url(#t01pT4LetterTopFeather)"/>
+      <rect x="64" y="524" width="952" height="44" fill="url(#t01pT4LetterBotFeather)"/>
     </g>
   
-  <g id="layer-hud"><line x1="64" y1="274" x2="1016" y2="274" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><line x1="64" y1="652" x2="1016" y2="652" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="274" x2="72" y2="274"/><line x1="64" y1="266" x2="64" y2="282"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="274" x2="1024" y2="274"/><line x1="1016" y1="266" x2="1016" y2="282"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="652" x2="72" y2="652"/><line x1="64" y1="644" x2="64" y2="660"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="652" x2="1024" y2="652"/><line x1="1016" y1="644" x2="1016" y2="660"/></g></g>
+  <g id="layer-hud"><line x1="64" y1="256" x2="1016" y2="256" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><line x1="64" y1="568" x2="1016" y2="568" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="256" x2="72" y2="256"/><line x1="64" y1="248" x2="64" y2="264"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="256" x2="1024" y2="256"/><line x1="1016" y1="248" x2="1016" y2="264"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="568" x2="72" y2="568"/><line x1="64" y1="560" x2="64" y2="576"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="568" x2="1024" y2="568"/><line x1="1016" y1="560" x2="1016" y2="576"/></g></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">TRANSMISSION 01</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">THE LINEUP</text>
@@ -69,7 +69,7 @@
     <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">WOLMAR · MAURITIUS</text>
   </g>
   
-    <g id="layer-wordmark" opacity="1" transform="translate(760.00, 162.00) scale(0.263374)">
+    <g id="layer-wordmark" opacity="1" transform="translate(760.00, 152.00) scale(0.263374)">
       <g fill="url(#t01pT4ChromeMain)" stroke="url(#t01pT4ChromeSheen)" stroke-width="1.1" stroke-linejoin="miter">
         <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
         <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
@@ -81,35 +81,40 @@
     </g>
   
   
-  <g id="layer-primary-display"><text x="64" y="204" text-anchor="start" fill="url(#t01pT4DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="60" letter-spacing="3">LINEUP.</text></g>
-  <g id="layer-secondary-editorial"><text x="64" y="244" text-anchor="start" fill="#9BA5B5" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="5">TRANSMISSION 01  //  FIVE PERFORMANCES · EIGHT HOURS</text></g>
+  <g id="layer-primary-display"><text x="64" y="194" text-anchor="start" fill="url(#t01pT4DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="58" letter-spacing="3">LINEUP.</text></g>
+  <g id="layer-secondary-editorial"><text x="64" y="230" text-anchor="start" fill="#9BA5B5" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="5">TRANSMISSION 01  //  SIX PERFORMANCES · EIGHT HOURS</text></g>
   <g id="layer-lineup-list">
-        <rect x="64" y="696" width="952" height="78" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
-        <text x="88" y="743" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">01</text>
-        <text x="148" y="745" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="22" letter-spacing="1.5">ANNOYING PROPHET b2b ACCENT AIGU</text>
-        <text x="992" y="743" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">B2B SET</text>
+        <rect x="64" y="604" width="952" height="72" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+        <text x="88" y="646" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">01</text>
+        <text x="148" y="648" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="21" letter-spacing="1.5">ANNOYING PROPHET b2b ACCENT AIGU</text>
+        <text x="992" y="646" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="11.5" letter-spacing="4">B2B SET</text>
       
-        <rect x="64" y="788" width="952" height="78" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
-        <text x="88" y="835" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">02</text>
-        <text x="148" y="837" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="27" letter-spacing="1.5">MUTECELL b2b AL [X]</text>
-        <text x="992" y="835" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">B2B SET</text>
+        <rect x="64" y="688" width="952" height="72" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+        <text x="88" y="730" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">02</text>
+        <text x="148" y="732" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="25" letter-spacing="1.5">MUTECELL b2b AL [X]</text>
+        <text x="992" y="730" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="11.5" letter-spacing="4">B2B SET</text>
       
-        <rect x="64" y="880" width="952" height="78" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
-        <text x="88" y="927" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">03</text>
-        <text x="148" y="929" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="27" letter-spacing="1.5">LUCCA</text>
-        <text x="992" y="927" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">SOLO SET</text>
+        <rect x="64" y="772" width="952" height="72" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+        <text x="88" y="814" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">03</text>
+        <text x="148" y="816" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="25" letter-spacing="1.5">LUCCA b2b DOKUS</text>
+        <text x="992" y="814" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="11.5" letter-spacing="4">B2B SET</text>
       
-        <rect x="64" y="972" width="952" height="78" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
-        <text x="88" y="1019" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">04</text>
-        <text x="148" y="1021" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="27" letter-spacing="1.5">FRAKTAL</text>
-        <text x="992" y="1019" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">SOLO SET</text>
+        <rect x="64" y="856" width="952" height="72" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+        <text x="88" y="898" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">04</text>
+        <text x="148" y="900" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="25" letter-spacing="1.5">FRAKTAL</text>
+        <text x="992" y="898" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="11.5" letter-spacing="4">SOLO SET</text>
       
-        <rect x="64" y="1064" width="952" height="78" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
-        <text x="88" y="1111" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">05</text>
-        <text x="148" y="1113" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="27" letter-spacing="1.5">DAKATZ b2b MATTÉO</text>
-        <text x="992" y="1111" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">HARDWARE SET</text>
+        <rect x="64" y="940" width="952" height="72" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+        <text x="88" y="982" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">05</text>
+        <text x="148" y="984" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="25" letter-spacing="1.5">BLINDED MIRROR</text>
+        <text x="992" y="982" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="11.5" letter-spacing="4">SOLO SET</text>
+      
+        <rect x="64" y="1024" width="952" height="72" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+        <text x="88" y="1066" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">06</text>
+        <text x="148" y="1068" text-anchor="start" fill="#FFFFFF" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="25" letter-spacing="1.5">DAKATZ b2b MATTÉO</text>
+        <text x="992" y="1066" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="11.5" letter-spacing="4">HARDWARE SET</text>
       </g>
   
-  <g id="layer-details"><text x="64" y="1222" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">ONE DANCEFLOOR · ~150–200 CAPACITY · ADVANCE PASSES ONLY</text><text x="64" y="1248" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">COME EARLY. LEAVE LATE.  //  FRIDAY 12 MARCH 2027</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">12.03.27</text></g>
+  <g id="layer-details"><text x="64" y="1218" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">ONE DANCEFLOOR · ~150–200 CAPACITY · ADVANCE PASSES ONLY</text><text x="64" y="1244" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">COME EARLY. LEAVE LATE.  //  FRIDAY 12 MARCH 2027</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">12.03.27</text></g>
   
 </svg>

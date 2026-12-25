@@ -61,24 +61,17 @@
       <defs>
         <clipPath id="t01pT3LeftWing"><rect x="0" y="0" width="76" height="1350"/></clipPath>
         <clipPath id="t01pT3RightWing"><rect x="1004" y="0" width="76" height="1350"/></clipPath>
-        <clipPath id="t01pT3TopBotFrame"><rect x="76" y="0" width="928" height="1350"/></clipPath>
       </defs>
       
-        <!-- Left chrome wing (centered focal crop of G4 sculpture so sculptural highlights stay rich) -->
         <image href="../../../artworks/khaos_replicated_16/khaos_repl_01.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01pT3LeftWing)"/>
-        <!-- Right chrome wing (exact horizontal mirror for perfect architectural symmetry!) -->
         <g clip-path="url(#t01pT3RightWing)">
           <g transform="translate(1080, 0) scale(-1, 1)">
             <image href="../../../artworks/khaos_replicated_16/khaos_repl_01.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
           </g>
         </g>
-        <!-- Subtle chrome top & bottom bars connecting the left/right frame -->
-        <image href="../../../artworks/khaos_replicated_16/khaos_repl_01.jpg" x="0" y="0" width="1080" height="1350" opacity="0.45" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01pT3TopBotFrame)"/>
       
-      <!-- Centered matte video/photo window -->
       <rect x="76" y="44" width="928" height="1262" fill="url(#t01pT3PhotoStageGrad)"/>
       <rect x="76" y="44" width="928" height="1262" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
-      <!-- Clean viewfinder registration marks inside centered window -->
       <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
         <path d="M 120,188 h 20 M 120,188 v 20"/>
         <path d="M 960,188 h -20 M 960,188 v 20"/>
@@ -88,18 +81,18 @@
         <line x1="540" y1="462" x2="540" y2="486"/>
       </g>
       <text x="540" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">9:16 REEL / ARTIST PHOTO STAGE</text>
-      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">UPLOAD REAL ARTIST PHOTO OR TOGGLE CLEAN FULL-BLEED (ZERO CHROME)</text>
+      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">UPLOAD REAL ARTIST PHOTO IN LIVE CUSTOMIZER → EXPORT PNG</text>
     </g>
   <g id="layer-scrim" clip-path="url(#t01pT3InnerWinClip)"><defs><clipPath id="t01pT3InnerWinClip"><rect x="76" y="44" width="928" height="1262"/></clipPath></defs><rect x="0" y="830" width="1080" height="520" fill="url(#t01pT3Scrim0)"/></g>
-  <g id="layer-hud"><line x1="120" y1="1128" x2="960" y2="1128" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="826" x2="128" y2="826"/><line x1="120" y1="818" x2="120" y2="834"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="826" x2="968" y2="826"/><line x1="960" y1="818" x2="960" y2="834"/></g></g>
+  <g id="layer-hud"><line x1="120" y1="1128" x2="960" y2="1128" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="804" x2="128" y2="804"/><line x1="120" y1="796" x2="120" y2="812"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="804" x2="968" y2="804"/><line x1="960" y1="796" x2="960" y2="812"/></g></g>
   <g id="layer-micro-corners">
     <text x="120" y="96" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
-    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 01 / 05</text>
+    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 01 / 06</text>
     <text x="960" y="96" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
     <text x="960" y="117" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
   </g>
   
-  <text x="120" y="864" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">01 / 05  //  B2B SET</text>
+  <text x="120" y="864" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">01 / 06  //  B2B SET</text>
   <g id="layer-primary-display"><text x="120" y="922" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="39" letter-spacing="2">ANNOYING PROPHET</text><text x="120" y="974" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="39" letter-spacing="2">B2B ACCENT AIGU</text></g>
   <g id="layer-secondary-editorial"><text x="120" y="1044" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[COUNTRY TO CONFIRM] · B2B SET</text><text x="120" y="1069" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[MUSICAL DESCRIPTORS TO CONFIRM]</text></g>
   

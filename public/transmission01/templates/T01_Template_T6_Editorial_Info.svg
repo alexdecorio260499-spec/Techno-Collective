@@ -66,13 +66,13 @@
   </g>
   
   
-  <g id="layer-primary-display"><text x="64" y="278" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="68" letter-spacing="2">ESSENTIAL</text><text x="64" y="360" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="68" letter-spacing="2">BRIEFING.</text></g>
-  <g id="layer-secondary-editorial"><text x="64" y="422" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="17" letter-spacing="6">KHAOS — TRANSMISSION 01 · PRACTICAL INFORMATION</text></g>
+  <g id="layer-primary-display"><text x="64" y="278" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="64" letter-spacing="2">ESSENTIAL</text><text x="64" y="356" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="64" letter-spacing="2">GUIDE &amp; GPS.</text></g>
+  <g id="layer-secondary-editorial"><text x="64" y="422" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="16" letter-spacing="5.5">KHAOS — TRANSMISSION 01 · PRACTICAL INFORMATION</text></g>
   
   <g id="layer-tech-rows">
         <line x1="64" y1="616" x2="1016" y2="616" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="652" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01 // DATE</text>
-        <text x="1016" y="652" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="18" letter-spacing="3">FRIDAY, 12 MARCH 2027</text>
+        <text x="64" y="652" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01 // LOCATION</text>
+        <text x="1016" y="652" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="18" letter-spacing="3">EXACT GPS VIA SMS / WHATSAPP</text>
       
         <line x1="64" y1="704" x2="1016" y2="704" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
         <text x="64" y="740" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">02 // DOORS</text>
@@ -83,8 +83,8 @@
         <text x="1016" y="828" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="18" letter-spacing="3">ADVANCE PASSES ONLY · NO DOOR</text>
       
         <line x1="64" y1="880" x2="1016" y2="880" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="916" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">04 // LOCATION</text>
-        <text x="1016" y="916" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="18" letter-spacing="3">GPS DISPATCHED VIA SMS / WHATSAPP</text>
+        <text x="64" y="916" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">04 // LINEUP</text>
+        <text x="1016" y="916" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="18" letter-spacing="3">6 PERFORMANCES · ONE FLOOR</text>
       <line x1="64" y1="938" x2="1016" y2="938" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
   <g id="layer-details"><text x="64" y="1220" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">PURE TYPOGRAPHIC SYSTEM — ZERO DECORATIVE CHROME</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">TEMPLATE T6</text></g>
   

@@ -54,13 +54,13 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="t01pT7Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000" stop-opacity="0.65"/><stop offset="64%" stop-color="#000" stop-opacity="0.34"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="t01pT7Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000" stop-opacity="0.7"/><stop offset="64%" stop-color="#000" stop-opacity="0.36"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
     <linearGradient id="t01pT7Scrim1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0.65"/><stop offset="60%" stop-color="#000" stop-opacity="0.40"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
     <linearGradient id="t01pT7Scrim2" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.8"/><stop offset="60%" stop-color="#000" stop-opacity="0.50"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="0" y="0" width="1080" height="1920" fill="#000000"/><g id="layer-artwork"><image href="../../../artworks/khaos_replicated_16/khaos_repl_03.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/></g>
   <g id="layer-scrim"><circle cx="485" cy="960" r="340" fill="url(#t01pT7Scrim0)"/><rect x="0" y="0" width="1080" height="260" fill="url(#t01pT7Scrim1)"/><rect x="0" y="1600" width="1080" height="320" fill="url(#t01pT7Scrim2)"/></g>
-  <g id="layer-hud"><line x1="360" y1="1022" x2="610" y2="1022" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="790" x2="493" y2="790"/><line x1="485" y1="782" x2="485" y2="798"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="1134" x2="493" y2="1134"/><line x1="485" y1="1126" x2="485" y2="1142"/></g></g>
+  <g id="layer-hud"><line x1="360" y1="980" x2="610" y2="980" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="790" x2="493" y2="790"/><line x1="485" y1="782" x2="485" y2="798"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="1134" x2="493" y2="1134"/><line x1="485" y1="1126" x2="485" y2="1142"/></g></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS // REEL</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">TRANSMISSION 01</text>
@@ -68,20 +68,20 @@
     <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
   </g>
   
-    <g id="layer-wordmark" opacity="1" transform="translate(435.00, 1742.00) scale(0.216049)">
-      <g fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="miter">
+    <g id="layer-wordmark" opacity="1" transform="translate(280.00, 866.00) scale(0.421811)">
+      <g fill="url(#t01pT7ChromeMain)" stroke="url(#t01pT7ChromeSheen)" stroke-width="1.1" stroke-linejoin="miter">
         <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
         <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
         <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
         <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
         <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
       </g>
-      
+      <text x="486" y="176" text-anchor="middle" fill="#C9D0DA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="35.5609756097561" letter-spacing="23.70731707317073">THE RITUAL STARTS HERE.</text>
     </g>
   
   
-  <g id="layer-primary-display"><text x="485" y="928" text-anchor="middle" fill="url(#t01pT7DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="58" letter-spacing="4">A NEW</text><text x="485" y="1002" text-anchor="middle" fill="url(#t01pT7DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="58" letter-spacing="4">FREQUENCY.</text></g>
-  <g id="layer-secondary-editorial"><text x="485" y="1068" text-anchor="middle" fill="#DCE3ED" font-family="Montserrat, sans-serif" font-weight="300" font-size="19" letter-spacing="10">MAURITIUS · 2027 · STAND BY</text></g>
+  
+  <g id="layer-secondary-editorial"><text x="485" y="1024" text-anchor="middle" fill="#DCE3ED" font-family="Montserrat, sans-serif" font-weight="300" font-size="15" letter-spacing="6">SOMETHING IS SHIFTING.</text><text x="485" y="1052" text-anchor="middle" fill="#DCE3ED" font-family="Montserrat, sans-serif" font-weight="300" font-size="15" letter-spacing="6">NOT EVERYTHING NEEDS TO FOLLOW THE SAME PATTERN.</text></g>
   
   
   <g id="layer-details"><text x="540" y="1524" text-anchor="middle" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">CENTER 1080×1350 SAFE ZONE PRESERVES IG FEED CROP</text></g>

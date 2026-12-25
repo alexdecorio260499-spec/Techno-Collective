@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="05" data-template="T7">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="05" data-template="T3">
   <defs>
     <style type="text/css"><![CDATA[
 
@@ -54,53 +54,49 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
+    <linearGradient id="t01p05Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.92"/><stop offset="58%" stop-color="#000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork">
-      <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_10.jpg" x="0" y="410" width="1080" height="540" preserveAspectRatio="xMidYMid meet"/>
-      <rect x="0" y="410" width="1080" height="44" fill="url(#t01p05LetterTopFeather)"/>
-      <rect x="0" y="906" width="1080" height="44" fill="url(#t01p05LetterBotFeather)"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+    <g id="layer-chrome-symmetrical-frame">
+      <defs>
+        <clipPath id="t01p05LeftWing"><rect x="0" y="0" width="76" height="1350"/></clipPath>
+        <clipPath id="t01p05RightWing"><rect x="1004" y="0" width="76" height="1350"/></clipPath>
+      </defs>
+      
+        <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_01.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p05LeftWing)"/>
+        <g clip-path="url(#t01p05RightWing)">
+          <g transform="translate(1080, 0) scale(-1, 1)">
+            <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_01.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+        </g>
+      
+      <rect x="76" y="44" width="928" height="1262" fill="url(#t01p05PhotoStageGrad)"/>
+      <rect x="76" y="44" width="928" height="1262" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
+        <path d="M 120,188 h 20 M 120,188 v 20"/>
+        <path d="M 960,188 h -20 M 960,188 v 20"/>
+        <path d="M 120,768 h 20 M 120,768 v -20"/>
+        <path d="M 960,768 h -20 M 960,768 v -20"/>
+        <line x1="528" y1="474" x2="552" y2="474"/>
+        <line x1="540" y1="462" x2="540" y2="486"/>
+      </g>
+      <text x="540" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">9:16 REEL / ARTIST PHOTO STAGE</text>
+      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">ANNOYING PROPHET b2b ACCENT AIGU · 15–25s AUTHENTIC FOOTAGE + AUDIO</text>
     </g>
-  
-  <g id="layer-hud"><line x1="64" y1="386" x2="1016" y2="386" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><line x1="64" y1="976" x2="1016" y2="976" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="386" x2="72" y2="386"/><line x1="64" y1="378" x2="64" y2="394"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="386" x2="1024" y2="386"/><line x1="1016" y1="378" x2="1016" y2="394"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="976" x2="72" y2="976"/><line x1="64" y1="968" x2="64" y2="984"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="976" x2="1024" y2="976"/><line x1="1016" y1="968" x2="1016" y2="984"/></g></g>
+  <g id="layer-scrim" clip-path="url(#t01p05InnerWinClip)"><defs><clipPath id="t01p05InnerWinClip"><rect x="76" y="44" width="928" height="1262"/></clipPath></defs><rect x="0" y="830" width="1080" height="520" fill="url(#t01p05Scrim0)"/></g>
+  <g id="layer-hud"><line x1="120" y1="1128" x2="960" y2="1128" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="804" x2="128" y2="804"/><line x1="120" y1="796" x2="120" y2="812"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="804" x2="968" y2="804"/><line x1="960" y1="796" x2="960" y2="812"/></g></g>
   <g id="layer-micro-corners">
-    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
-    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">FIRST GATHERING</text>
-    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
-    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
+    <text x="120" y="96" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
+    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 01 / 06</text>
+    <text x="960" y="96" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
+    <text x="960" y="117" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
   </g>
   
-    <g id="layer-wordmark" opacity="1" transform="translate(820.00, 214.00) scale(0.201646)">
-      <g fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="miter">
-        <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
-        <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
-        <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
-        <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
-        <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
-      </g>
-      
-    </g>
+  <text x="120" y="864" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">01 / 06  //  B2B SET</text>
+  <g id="layer-primary-display"><text x="120" y="922" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="39" letter-spacing="2">ANNOYING PROPHET</text><text x="120" y="974" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="39" letter-spacing="2">B2B ACCENT AIGU</text></g>
+  <g id="layer-secondary-editorial"><text x="120" y="1044" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[COUNTRY TO CONFIRM] · B2B SET</text><text x="120" y="1069" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[MUSICAL DESCRIPTORS TO CONFIRM]</text></g>
   
   
-  <g id="layer-primary-display"><text x="64" y="248" text-anchor="start" fill="url(#t01p05DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="46" letter-spacing="3">TRANSMISSION 01</text></g>
-  <g id="layer-secondary-editorial"><text x="64" y="294" text-anchor="start" fill="#A8B2C2" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.5">FIVE PERFORMANCES · EIGHT HOURS OF SOUND · ONE DANCEFLOOR</text></g>
-  
-  <g id="layer-tech-rows">
-        <line x1="64" y1="1012" x2="1016" y2="1012" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="1048" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01 // SCALE</text>
-        <text x="1016" y="1048" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">5 PERFORMANCES · 8 HOURS CONTINUOUS</text>
-      
-        <line x1="64" y1="1066" x2="1016" y2="1066" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="1102" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">02 // ROOM</text>
-        <text x="1016" y="1102" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">ONE DANCEFLOOR · ~150–200 CAPACITY</text>
-      
-        <line x1="64" y1="1120" x2="1016" y2="1120" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="1156" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">03 // DATE</text>
-        <text x="1016" y="1156" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">FRIDAY 12 MARCH 2027 · WOLMAR</text>
-      
-        <line x1="64" y1="1174" x2="1016" y2="1174" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
-        <text x="64" y="1210" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">04 // ACCESS</text>
-        <text x="1016" y="1210" text-anchor="end" fill="#E7C88B" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">ADVANCE PASSES ONLY [TO CONFIRM]</text>
-      <line x1="64" y1="1232" x2="1016" y2="1232" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
-  <g id="layer-details"><text x="64" y="1266" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">AUDIOVISUAL IDENTITY FILM // 9:16 REEL</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">▶ 00:20</text></g>
+  <g id="layer-details"><text x="120" y="1198" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">COME EARLY. LEAVE LATE.</text><text x="120" y="1224" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">12.03.27  //  TRANSMISSION 01 · MAURITIUS</text></g>
   
 </svg>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="02" data-template="T1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="02" data-template="T2">
   <defs>
     <style type="text/css"><![CDATA[
 
@@ -54,35 +54,24 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="t01p02Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000" stop-opacity="0.72"/><stop offset="64%" stop-color="#000" stop-opacity="0.37"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t01p02Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.78"/><stop offset="60%" stop-color="#000" stop-opacity="0.48"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p02Scrim0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.82"/><stop offset="50%" stop-color="#000" stop-opacity="0.77"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p02Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.74"/><stop offset="60%" stop-color="#000" stop-opacity="0.46"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../../artworks/khaos_replicated_16/khaos_repl_12.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMax slice"/></g>
-  <g id="layer-scrim"><circle cx="510" cy="645" r="300" fill="url(#t01p02Scrim0)"/><rect x="0" y="1130" width="1080" height="220" fill="url(#t01p02Scrim1)"/></g>
-  <g id="layer-hud"><line x1="350" y1="696" x2="670" y2="696" stroke="#DDE3EC" stroke-opacity="0.38" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="502" y1="476" x2="518" y2="476"/><line x1="510" y1="468" x2="510" y2="484"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="502" y1="804" x2="518" y2="804"/><line x1="510" y1="796" x2="510" y2="812"/></g></g>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../../artworks/khaos_replicated_16/khaos_repl_07.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/></g>
+  <g id="layer-scrim"><rect x="0" y="0" width="520" height="1350" fill="url(#t01p02Scrim0)"/><rect x="0" y="1110" width="1080" height="240" fill="url(#t01p02Scrim1)"/></g>
+  <g id="layer-hud"><line x1="64" y1="724" x2="350" y2="724" stroke="#DDE3EC" stroke-opacity="0.45" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="434" x2="72" y2="434"/><line x1="64" y1="426" x2="64" y2="442"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="1244" x2="1024" y2="1244"/><line x1="1016" y1="1236" x2="1016" y2="1252"/></g></g>
   <g id="layer-micro-corners">
-    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">02 // IDENTITY</text>
-    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ESTABLISHED 2026</text>
-    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">MAURITIUS</text>
-    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">UNDERGROUND</text>
+    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">THE MANIFESTO</text>
+    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">SLIDE 01 / 04</text>
+    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS ETHOS</text>
+    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">SWIPE →</text>
   </g>
   
-    <g id="layer-wordmark" opacity="1" transform="translate(250.00, 562.00) scale(0.534979)">
-      <g fill="url(#t01p02ChromeMain)" stroke="url(#t01p02ChromeSheen)" stroke-width="1.1" stroke-linejoin="miter">
-        <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
-        <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
-        <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
-        <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
-        <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
-      </g>
-      <text x="486" y="176" text-anchor="middle" fill="#C9D0DA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="26.16923076923077" letter-spacing="18.692307692307693">UNDERGROUND TECHNO COLLECTIVE</text>
-    </g>
+  
+  <g id="layer-primary-display"><text x="64" y="508" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">WE DO NOT</text><text x="64" y="566" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">REPEAT.</text><text x="64" y="624" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">WE DO NOT</text><text x="64" y="682" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">CONFORM.</text></g>
+  <g id="layer-secondary-editorial"><text x="64" y="766" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="19" letter-spacing="8.5">01 // SONIC INTEGRITY</text></g>
   
   
-  
-  <g id="layer-secondary-editorial"><text x="510" y="742" text-anchor="middle" fill="#DCE3ED" font-family="Montserrat, sans-serif" font-weight="400" font-size="17" letter-spacing="11">MAURITIUS · EST. 2026</text></g>
-  
-  
-  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">INDEPENDENT · UNDERGROUND · OPEN-MINDED</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">KHAOS // 02</text></g>
+  <g id="layer-details"><text x="64" y="1236" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">NO FORMULAS. NO BOXES. NO COMPROMISES.</text><text x="64" y="1262" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">KHAOS COLLECTIVE // MAURITIUS</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01 / 04 →</text></g>
   
 </svg>

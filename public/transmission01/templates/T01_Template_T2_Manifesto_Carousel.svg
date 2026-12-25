@@ -54,24 +54,24 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="t01pT2Scrim0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.58"/><stop offset="40%" stop-color="#000" stop-opacity="0.55"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
-    <linearGradient id="t01pT2Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.72"/><stop offset="60%" stop-color="#000" stop-opacity="0.45"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01pT2Scrim0" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.82"/><stop offset="50%" stop-color="#000" stop-opacity="0.77"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01pT2Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.74"/><stop offset="60%" stop-color="#000" stop-opacity="0.46"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../artworks/khaos_replicated_16/khaos_repl_07.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/></g>
   <g id="layer-scrim"><rect x="0" y="0" width="520" height="1350" fill="url(#t01pT2Scrim0)"/><rect x="0" y="1110" width="1080" height="240" fill="url(#t01pT2Scrim1)"/></g>
-  <g id="layer-hud"><line x1="64" y1="696" x2="380" y2="696" stroke="#DDE3EC" stroke-opacity="0.45" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="498" x2="72" y2="498"/><line x1="64" y1="490" x2="64" y2="506"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="1244" x2="1024" y2="1244"/><line x1="1016" y1="1236" x2="1016" y2="1252"/></g></g>
+  <g id="layer-hud"><line x1="64" y1="724" x2="350" y2="724" stroke="#DDE3EC" stroke-opacity="0.45" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="434" x2="72" y2="434"/><line x1="64" y1="426" x2="64" y2="442"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="1244" x2="1024" y2="1244"/><line x1="1016" y1="1236" x2="1016" y2="1252"/></g></g>
   <g id="layer-micro-corners">
-    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">CORE ETHOS</text>
+    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">THE MANIFESTO</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">SLIDE 01 / 04</text>
-    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">MANIFESTO</text>
+    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS ETHOS</text>
     <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">SWIPE →</text>
   </g>
   
   
-  <g id="layer-primary-display"><text x="64" y="585" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="64" letter-spacing="3">WE DO NOT</text><text x="64" y="663" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="64" letter-spacing="3">CONFORM.</text></g>
-  <g id="layer-secondary-editorial"><text x="64" y="742" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="20" letter-spacing="9">02 // FREEDOM OF EXPRESSION</text></g>
+  <g id="layer-primary-display"><text x="64" y="508" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">WE DO NOT</text><text x="64" y="566" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">REPEAT.</text><text x="64" y="624" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">WE DO NOT</text><text x="64" y="682" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="44" letter-spacing="2">CONFORM.</text></g>
+  <g id="layer-secondary-editorial"><text x="64" y="766" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="19" letter-spacing="8.5">01 // SONIC INTEGRITY</text></g>
   
   
-  <g id="layer-details"><text x="64" y="1236" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">NO FORMULAS. NO BOXES. NO COMPROMISES.</text><text x="64" y="1262" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">KHAOS COLLECTIVE // MAURITIUS</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">02 / 04 →</text></g>
+  <g id="layer-details"><text x="64" y="1236" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">NO FORMULAS. NO BOXES. NO COMPROMISES.</text><text x="64" y="1262" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">KHAOS COLLECTIVE // MAURITIUS</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01 / 04 →</text></g>
   
 </svg>

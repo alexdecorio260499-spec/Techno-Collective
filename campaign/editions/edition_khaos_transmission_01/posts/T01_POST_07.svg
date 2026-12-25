@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="07" data-template="T5">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="07" data-template="T3">
   <defs>
     <style type="text/css"><![CDATA[
 
@@ -54,31 +54,24 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="t01p07Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.9"/><stop offset="56%" stop-color="#000" stop-opacity="0.85"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p07Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.92"/><stop offset="58%" stop-color="#000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
     <g id="layer-chrome-symmetrical-frame">
       <defs>
         <clipPath id="t01p07LeftWing"><rect x="0" y="0" width="76" height="1350"/></clipPath>
         <clipPath id="t01p07RightWing"><rect x="1004" y="0" width="76" height="1350"/></clipPath>
-        <clipPath id="t01p07TopBotFrame"><rect x="76" y="0" width="928" height="1350"/></clipPath>
       </defs>
       
-        <!-- Left chrome wing (centered focal crop of G4 sculpture so sculptural highlights stay rich) -->
-        <image href="../../../../artworks/khaos_replicated_16/khaos_repl_14.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p07LeftWing)"/>
-        <!-- Right chrome wing (exact horizontal mirror for perfect architectural symmetry!) -->
+        <image href="../../../../artworks/khaos_replicated_16/khaos_repl_11.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p07LeftWing)"/>
         <g clip-path="url(#t01p07RightWing)">
           <g transform="translate(1080, 0) scale(-1, 1)">
-            <image href="../../../../artworks/khaos_replicated_16/khaos_repl_14.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+            <image href="../../../../artworks/khaos_replicated_16/khaos_repl_11.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
           </g>
         </g>
-        <!-- Subtle chrome top & bottom bars connecting the left/right frame -->
-        <image href="../../../../artworks/khaos_replicated_16/khaos_repl_14.jpg" x="0" y="0" width="1080" height="1350" opacity="0.45" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p07TopBotFrame)"/>
       
-      <!-- Centered matte video/photo window -->
       <rect x="76" y="44" width="928" height="1262" fill="url(#t01p07PhotoStageGrad)"/>
       <rect x="76" y="44" width="928" height="1262" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
-      <!-- Clean viewfinder registration marks inside centered window -->
       <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
         <path d="M 120,188 h 20 M 120,188 v 20"/>
         <path d="M 960,188 h -20 M 960,188 v 20"/>
@@ -87,23 +80,23 @@
         <line x1="528" y1="474" x2="552" y2="474"/>
         <line x1="540" y1="462" x2="540" y2="486"/>
       </g>
-      <text x="540" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">DROP REAL WOLMAR VENUE PHOTO / CLIP</text>
-      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">RAW CONCRETE · CYLINDRICAL WALLS · BANYAN ROOTS · DEEP SHADOWS</text>
+      <text x="540" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">9:16 REEL / ARTIST PHOTO STAGE</text>
+      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">LUCCA b2b DOKUS · 15–25s AUTHENTIC FOOTAGE + AUDIO</text>
     </g>
-  <g id="layer-scrim" clip-path="url(#t01p07InnerWinClip)"><defs><clipPath id="t01p07InnerWinClip"><rect x="76" y="44" width="928" height="1262"/></clipPath></defs><rect x="0" y="850" width="1080" height="500" fill="url(#t01p07Scrim0)"/></g>
-  <g id="layer-hud"><line x1="120" y1="1126" x2="960" y2="1126" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="824" x2="128" y2="824"/><line x1="120" y1="816" x2="120" y2="832"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="824" x2="968" y2="824"/><line x1="960" y1="816" x2="960" y2="832"/></g></g>
+  <g id="layer-scrim" clip-path="url(#t01p07InnerWinClip)"><defs><clipPath id="t01p07InnerWinClip"><rect x="76" y="44" width="928" height="1262"/></clipPath></defs><rect x="0" y="830" width="1080" height="520" fill="url(#t01p07Scrim0)"/></g>
+  <g id="layer-hud"><line x1="120" y1="1128" x2="960" y2="1128" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="804" x2="128" y2="804"/><line x1="120" y1="796" x2="120" y2="812"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="804" x2="968" y2="804"/><line x1="960" y1="796" x2="960" y2="812"/></g></g>
   <g id="layer-micro-corners">
-    <text x="120" y="96" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">ENVIRONMENT // 07</text>
-    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">WOLMAR · MAURITIUS</text>
-    <text x="960" y="96" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">COORDINATES</text>
-    <text x="960" y="117" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">WITHHELD</text>
+    <text x="120" y="96" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
+    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 03 / 06</text>
+    <text x="960" y="96" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
+    <text x="960" y="117" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
   </g>
   
+  <text x="120" y="850" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">03 / 06  //  B2B SET</text>
+  <g id="layer-primary-display"><text x="120" y="922" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="54" letter-spacing="2.5">LUCCA</text><text x="120" y="986" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="54" letter-spacing="2.5">B2B DOKUS</text></g>
+  <g id="layer-secondary-editorial"><text x="120" y="1052" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[COUNTRY TO CONFIRM] · B2B SET</text><text x="120" y="1077" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[MUSICAL DESCRIPTORS TO CONFIRM]</text></g>
   
-  <g id="layer-primary-display"><text x="120" y="892" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="42" letter-spacing="2.5">NOT EVERY SPACE</text><text x="120" y="946" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="42" letter-spacing="2.5">IS MEANT TO</text><text x="120" y="1000" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="42" letter-spacing="2.5">BE FOUND.</text></g>
-  <g id="layer-secondary-editorial"><text x="120" y="1072" text-anchor="start" fill="#B8C2D0" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="5.5">A HIDDEN STRUCTURE · A DIFFERENT FREQUENCY</text></g>
   
-  
-  <g id="layer-details"><text x="120" y="1204" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">LOCATION: WOLMAR · MAURITIUS</text><text x="120" y="1230" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">EXACT GPS DISPATCHED TO TICKET HOLDERS</text></g>
+  <g id="layer-details"><text x="120" y="1198" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">COME EARLY. LEAVE LATE.</text><text x="120" y="1224" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">12.03.27  //  TRANSMISSION 01 · MAURITIUS</text></g>
   
 </svg>
