@@ -1,48 +1,73 @@
 {
-  "activeEditionId": "edition_khaos_01_system_fracture",
+  "activeEditionId": "edition_khaos_transmission_01",
   "editions": [
     {
-      "id": "edition_khaos_01_system_fracture",
-      "editionNumber": "KH01",
-      "title": "KHAOS // EDITION 01: SYSTEM FRACTURE",
-      "chapter": "KHAOS Collective — Transmission 01: System Fracture & Glitch Architecture",
-      "tagline": "The debut campaign for KHAOS Mauritius. Reference-led sculptural liquid chrome, folded tectonic surfaces, custom fractured typography, and glitch architecture.",
+      "id": "edition_khaos_transmission_01",
+      "editionNumber": "T01",
+      "title": "KHAOS — TRANSMISSION 01 // 12 MARCH 2027 · MAURITIUS",
+      "chapter": "Transmission 01 · Secret Industrial Venue, Wolmar · Launch 3 Jan 2027",
+      "tagline": "First gathering by KHAOS: Annoying Prophet b2b Accent Aigu, MUTECELL b2b AL [X], Lucca, Fraktal, Dakatz b2b Mattéo (Hardware set) — 19 rendered posters, 8 live SVG templates & full January launch marketing plan.",
+      "conceptSummary": "Clean 19-post Instagram feed mockup + Live SVG Customizer & Marketing Hub balancing Three Visual Worlds (KHAOS Universe, Human Experience, Information System), 16 unique chrome masters, and 8 export-ready templates.",
       "status": "ready",
-      "basePath": "/campaign/editions/edition_khaos_01_system_fracture",
-      "primaryFamily": {
-        "id": "sculptural-chrome",
-        "name": "Sculptural Liquid Chrome"
+      "brand": "KHAOS",
+      "isTransmission01": true,
+      "isRevampedKhaos": false,
+      "isDynamicGroup": false,
+      "campaignKind": "editorial-planner",
+      "basePath": "/campaign/editions/edition_khaos_transmission_01",
+      "lookbookUrl": "/transmission01/overview/",
+      "postCount": 19,
+      "supportingCount": 5,
+      "templateCount": 8,
+      "createdAt": "2026-12-25T07:45:00.000Z"
+    },
+    {
+      "id": "edition_grp_04_khaos_16_replicated_refe_mwagv2fz",
+      "editionNumber": "G4",
+      "title": "EDITION G4: KHAOS COLLECTIVE // 20-POST MONOCHROME REVAMP",
+      "chapter": "KHAOS Collective — Underground Techno Identity & 20-Post Campaign",
+      "tagline": "20 unique monochrome 3D liquid-chrome artworks integrated with custom geometric KHAOS wordmark, KHAOS Display headlines, Montserrat editorial hierarchy, and 5 editable master templates (A–E).",
+      "status": "ready",
+      "brand": "KHAOS",
+      "isRevampedKhaos": true,
+      "isDynamicGroup": true,
+      "lookbookUrl": "/khaos_campaign/overview/",
+      "groupId": "group_khaos_16_replicated",
+      "groupName": "KHAOS 16 Replicated References",
+      "groupColor": "#E6EBF3",
+      "group": {
+        "id": "group_khaos_16_replicated",
+        "name": "KHAOS 16 Replicated References",
+        "description": "The 16 reference-replicated 3D liquid chrome master artworks for KHAOS Mauritius, faithful to the user-uploaded posters with zero typography, zero logos, and zero red scribbles.",
+        "color": "#E6EBF3",
+        "artworkIds": [
+          "RUPTURE_M156",
+          "RUPTURE_M157",
+          "RUPTURE_M158",
+          "RUPTURE_M160",
+          "RUPTURE_M161",
+          "RUPTURE_M162",
+          "RUPTURE_M163",
+          "RUPTURE_M164",
+          "RUPTURE_M165",
+          "RUPTURE_M166",
+          "RUPTURE_M167",
+          "RUPTURE_M168",
+          "RUPTURE_M170",
+          "RUPTURE_M171"
+        ],
+        "updatedAt": "2026-11-10T14:05:45.602Z"
       },
-      "secondaryFamilies": [
-        {
-          "id": "folded-surfaces",
-          "name": "Folded Liquid Surfaces"
-        }
-      ],
-      "inactiveFamilies": [
-        "pearlescent-silver",
-        "translucent-glass",
-        "reflective-globes"
-      ],
-      "conceptSummary": "Reference-Led Debut Campaign for KHAOS Collective. Strictly monochromatic chrome, silver, graphite, and pure obsidian void with subtle icy blue accents. Developed from 20 uploaded poster explorations with 15 completely original artworks, custom System Fracture and Glitch Architecture typography, diverse layout archetypes (Full Artworks, Fragments, Typography-Led, Mixed-Media, and Cinematic Video), 1:1 safe crops, and 9:16 motion reels.",
-      "postCount": 15,
-      "colorSystem": "Strict Monochromatic (Liquid Chrome, Silver, Obsidian Black, Subtle Icy Blue)",
-      "archetypes": [
-        "Signal Anomaly / Glitch Interference",
-        "Typography-Led Composition",
-        "Signature Brand Monolith",
-        "Sculptural Loop & Fractured Display",
-        "Full Artwork Hero Event Poster",
-        "Artwork Fragments & Lineup Hierarchy",
-        "Cinematic DJ Video Integration",
-        "Acoustic Visualization & Macro Chrome",
-        "Cultural Code / Community Manifesto",
-        "Mixed-Media Architectural Blueprint",
-        "Giant Fractured Countdown & Glitch",
-        "Editorial Information Architecture",
-        "Atmospheric Cinematic Climax"
-      ],
-      "createdAt": "2026-11-09T14:00:00.000Z"
+      "basePath": "/campaign/editions/edition_grp_04_khaos_16_replicated_refe_mwagv2fz",
+      "primaryFamily": {
+        "id": "group_khaos_16_replicated",
+        "name": "KHAOS 16 Replicated References (14 Collection Works)"
+      },
+      "secondaryFamilies": [],
+      "inactiveFamilies": [],
+      "conceptSummary": "Revamped 20-post KHAOS Collective campaign built exclusively from the KHAOS 16 Replicated References collection: custom vector KHAOS wordmark, KHAOS Display headlines, Montserrat Light/Medium wide-tracked editorial system, 5 master composition templates (A–E), and editable .SVG + .PNG exports.",
+      "postCount": 20,
+      "createdAt": "2026-11-10T14:05:45.602Z"
     },
     {
       "id": "edition_grp_03_campaign_1_waves_fractur_mw6lx9no",
@@ -112,175 +137,6 @@
       "createdAt": "2026-11-07T16:17:46.021Z"
     },
     {
-      "id": "edition_grp_02_sculptural_liquid_chrome_mw6k3le1",
-      "editionNumber": "G2",
-      "title": "EDITION G2: SCULPTURAL LIQUID CHROME // RANDOM #1",
-      "chapter": "Curated Style Chapter G2 — Sculptural Liquid Chrome",
-      "tagline": "Dense fluid mercury spires, hydraulic crowns, tension necks, and chiseled metallic pillars with mirror specular highlights in deep obsidian void.",
-      "status": "ready",
-      "isDynamicGroup": true,
-      "groupId": "group_sculptural_chrome",
-      "groupName": "Sculptural Liquid Chrome",
-      "groupColor": "#7AE7FF",
-      "group": {
-        "id": "group_sculptural_chrome",
-        "name": "Sculptural Liquid Chrome",
-        "description": "Dense fluid mercury spires, hydraulic crowns, tension necks, and chiseled metallic pillars with mirror specular highlights in deep obsidian void.",
-        "color": "#7AE7FF",
-        "artworkIds": [
-          "RUPTURE_M17",
-          "RUPTURE_M28",
-          "RUPTURE_M45",
-          "RUPTURE_M52",
-          "RUPTURE_M53",
-          "RUPTURE_M54",
-          "RUPTURE_M64",
-          "RUPTURE_M74",
-          "RUPTURE_M130",
-          "RUPTURE_M133",
-          "RUPTURE_M137",
-          "RUPTURE_M142",
-          "RUPTURE_M18",
-          "RUPTURE_M58",
-          "RUPTURE_M78",
-          "RUPTURE_M86",
-          "RUPTURE_M83",
-          "RUPTURE_M84",
-          "RUPTURE_M115",
-          "RUPTURE_M116",
-          "RUPTURE_M37",
-          "RUPTURE_M49",
-          "RUPTURE_M55"
-        ],
-        "createdAt": "2026-11-02T08:00:00.000Z",
-        "updatedAt": "2026-11-05T08:42:02.095Z"
-      },
-      "basePath": "/campaign/editions/edition_grp_02_sculptural_liquid_chrome_mw6k3le1",
-      "primaryFamily": {
-        "id": "group_sculptural_chrome",
-        "name": "Sculptural Liquid Chrome"
-      },
-      "secondaryFamilies": [],
-      "inactiveFamilies": [],
-      "conceptSummary": "Dynamic underground techno campaign randomised entirely from curated artwork group \"Sculptural Liquid Chrome\". All 15 posts mapped across the 4-phase rollout using 23 approved style-matched artworks.",
-      "postCount": 15,
-      "createdAt": "2026-11-07T15:26:41.929Z"
-    },
-    {
-      "id": "edition_grp_01_group_test_1",
-      "editionNumber": "G1",
-      "title": "EDITION G1: GROUP TEST 1 // TRANSMISSION 01",
-      "chapter": "Curated Style Chapter — Liquid Chrome & Tectonic Strata",
-      "status": "ready",
-      "primaryFamily": {
-        "id": "sculptural-chrome",
-        "name": "Sculptural Liquid Chrome"
-      },
-      "secondaryFamilies": [
-        {
-          "id": "folded-surfaces",
-          "name": "Folded Liquid Surfaces"
-        },
-        {
-          "id": "tectonic-faults",
-          "name": "Tectonic Faults & Strata"
-        }
-      ],
-      "inactiveFamilies": [
-        "pearlescent-silver",
-        "translucent-glass"
-      ],
-      "conceptSummary": "Complete 15-post event announcement campaign curated exclusively from the user's Group 1 (39 style-matched artworks). High-tension liquid mercury spires, horizontal razor-sheared chrome strata, and molten crimson acoustic accents configured as an authentic underground techno party rollout.",
-      "postCount": 15,
-      "basePath": "/campaign/editions/edition_grp_01_group_test_1",
-      "groupId": "group_mvz0v9jc_xll4",
-      "groupName": "Group Test 1",
-      "groupColor": "#7AE7FF"
-    },
-    {
-      "id": "edition_01_hydraulic_void",
-      "editionNumber": "01",
-      "title": "EDITION 01: HYDRAULIC VOID",
-      "chapter": "Chapter I — Chrome & Folded Surfaces",
-      "status": "ready",
-      "primaryFamily": {
-        "id": "sculptural-chrome",
-        "name": "Sculptural Liquid Chrome"
-      },
-      "secondaryFamilies": [
-        {
-          "id": "folded-surfaces",
-          "name": "Folded Liquid Surfaces"
-        }
-      ],
-      "inactiveFamilies": [
-        "pearlescent-silver",
-        "translucent-glass",
-        "reflective-globes"
-      ],
-      "conceptSummary": "Complete Visual Reset Campaign. Strictly two families: Sculptural Liquid Chrome + Folded Liquid Surfaces. Pure silver, chrome, graphite, charcoal, black, and restrained icy blue. Zero red, zero warm tones. Art-directed underground electronic music brand campaign across 6 imaginative archetypes: Full Artwork Compositions, Typography-Led Compositions, Asymmetric Artwork Framing, Cinematic DJ Videos, Cropped Macro Artwork, and Mixed-Media Practical Guides. Includes 4:5 feed, 1:1 profile crop, and 9:16 vertical reel concepts.",
-      "postCount": 15,
-      "basePath": "/campaign/editions/edition_01_hydraulic_void",
-      "archetypes": [
-        "Full Artwork Composition",
-        "Typography-Led Composition",
-        "Artwork Fragments & Framing",
-        "Cinematic DJ Video",
-        "Cropped Macro Artwork",
-        "Mixed-Media Composition"
-      ],
-      "colorSystem": "Strict Monochromatic (Silver, Chrome, Graphite, Black, Subtle Icy Blue)"
-    },
-    {
-      "id": "edition_02_vitreous_resonance",
-      "editionNumber": "02",
-      "title": "EDITION 02: VITREOUS RESONANCE",
-      "chapter": "Chapter II — Nacreous Silk & Optical Glass",
-      "status": "ready",
-      "primaryFamily": {
-        "id": "pearlescent-silver",
-        "name": "Pearlescent Silver Fluid"
-      },
-      "secondaryFamilies": [
-        {
-          "id": "translucent-glass",
-          "name": "Translucent Glass Membrane"
-        }
-      ],
-      "inactiveFamilies": [
-        "sculptural-chrome",
-        "folded-surfaces",
-        "reflective-globes"
-      ],
-      "conceptSummary": "Velvety nacreous pearlescent fluid swells interwoven with gossamer-thin optical glass membranes and delicate cyan/lavender caustic refractions. A lighter, hypnotic, ethereal techno chapter.",
-      "postCount": 15,
-      "basePath": "/campaign/editions/edition_02_vitreous_resonance"
-    },
-    {
-      "id": "edition_15_inverted_monolith",
-      "editionNumber": "15",
-      "title": "EDITION 15: INVERTED PLATINUM",
-      "chapter": "Chapter XV — Inverted High-Contrast Platinum Mercury",
-      "status": "ready",
-      "primaryFamily": {
-        "id": "sculptural-chrome",
-        "name": "Sculptural Liquid Chrome"
-      },
-      "secondaryFamilies": [
-        {
-          "id": "reflective-globes",
-          "name": "Reflective Globes & Rings"
-        }
-      ],
-      "inactiveFamilies": [
-        "pearlescent-silver",
-        "translucent-glass"
-      ],
-      "conceptSummary": "High-contrast inverted platinum liquid mercury alternating with pitch-black void monoliths and precision laser red/cyan telemetry stamps for stark, brutalist underground techno.",
-      "postCount": 15,
-      "basePath": "/campaign/editions/edition_15_inverted_monolith"
-    },
-    {
       "id": "edition_17_nacreous_strata",
       "editionNumber": "17",
       "title": "EDITION 17: NACREOUS STRATA",
@@ -304,22 +160,6 @@
       "conceptSummary": "Brutalist planar fluid shelves and stepped tectonic fault terraces rendered in soft diffuse nacreous silver luster and velvety fluid silk.",
       "postCount": 15,
       "basePath": "/campaign/editions/edition_17_nacreous_strata"
-    },
-    {
-      "id": "edition_00_omni",
-      "editionNumber": "00",
-      "title": "ARCHIVE: OMNI-SPECTRUM (ORIGINAL)",
-      "chapter": "Exploratory Prototype — Full Spectrum Survey",
-      "status": "archived",
-      "primaryFamily": {
-        "id": "all-families",
-        "name": "Multi-Family Exploratory Survey"
-      },
-      "secondaryFamilies": [],
-      "inactiveFamilies": [],
-      "conceptSummary": "The initial exploratory campaign generation sampling across all 77 approved masters indiscriminately prior to artwork-family partitioning.",
-      "postCount": 15,
-      "basePath": "/campaign/editions/edition_00_omni"
     }
   ]
 }

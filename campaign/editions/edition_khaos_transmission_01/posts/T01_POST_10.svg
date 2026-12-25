@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="10" data-template="T3">
+  <defs>
+    <style type="text/css"><![CDATA[
+
+    @font-face { font-family: 'KHAOS Display'; font-style: normal; font-weight: 400; src: url('../../../../public/fonts/KHAOS-Display.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 300; src: url('../../../../public/fonts/Montserrat-300.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; src: url('../../../../public/fonts/Montserrat-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 500; src: url('../../../../public/fonts/Montserrat-500.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; src: url('../../../../public/fonts/Montserrat-600.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('../../../../public/fonts/Inter-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('../../../../public/fonts/Inter-700.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('../../../../public/fonts/Inter-800.ttf') format('truetype'); }
+    @font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; src: url('../../../../public/fonts/Michroma-400.ttf') format('truetype'); }
+  
+    ]]></style>
+    
+    <linearGradient id="t01p10ChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#DCE2EB"/>
+      <stop offset="44%" stop-color="#767E8B"/>
+      <stop offset="56%" stop-color="#F8FAFC"/>
+      <stop offset="76%" stop-color="#9CA4B2"/>
+      <stop offset="100%" stop-color="#E7ECF3"/>
+    </linearGradient>
+    <linearGradient id="t01p10ChromeSheen" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8C0CE" stop-opacity="0.72"/>
+    </linearGradient>
+  
+    <linearGradient id="t01p10DisplayChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E2E8F0"/>
+      <stop offset="68%" stop-color="#8F98A8"/>
+      <stop offset="100%" stop-color="#F2F6FC"/>
+    </linearGradient>
+    <linearGradient id="t01p10DisplaySilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B0B8C6"/>
+    </linearGradient>
+    <linearGradient id="t01p10PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13161D"/>
+      <stop offset="52%" stop-color="#0A0C10"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="t01p10LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="t01p10LetterBotFeather" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="t01p10Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.92"/><stop offset="58%" stop-color="#000000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+    <g id="layer-photo-stage">
+      <rect x="0" y="0" width="1016" height="1350" fill="url(#t01p10PhotoStageGrad)"/>
+      <!-- Subtle photographic viewfinder ticks (non-intrusive gallery framing) -->
+      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
+        <path d="M 64,168 h 22 M 64,168 v 22"/>
+        <path d="M 952,168 h -22 M 952,168 v 22"/>
+        <path d="M 64,792 h 22 M 64,792 v -22"/>
+        <path d="M 952,792 h -22 M 952,792 v -22"/>
+        <line x1="494" y1="480" x2="522" y2="480"/>
+        <line x1="508" y1="466" x2="508" y2="494"/>
+      </g>
+      <text x="508" y="534" text-anchor="middle" fill="#6F7889" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">DROP ARTIST PHOTO / 9:16 REEL FRAME</text>
+      <text x="508" y="562" text-anchor="middle" fill="#464E5C" font-family="Montserrat, sans-serif" font-weight="400" font-size="11" letter-spacing="3">MUTECELL b2b AL [X] · 15–25s AUTHENTIC FOOTAGE + AUDIO STEM</text>
+    </g>
+    <g id="layer-chrome-accent-strip">
+      <defs>
+        <clipPath id="t01p10StripClip"><rect x="1016" y="0" width="64" height="1350"/></clipPath>
+      </defs>
+      <rect x="1016" y="0" width="64" height="1350" fill="#000000"/>
+      <image href="../../../../artworks/masters/RUPTURE_M175_v1.jpg" x="876" y="0" width="344" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p10StripClip)"/>
+      <line x1="1016" y1="0" x2="1016" y2="1350" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+      <text transform="translate(1052, 1286) rotate(-90)" text-anchor="start" fill="#FFFFFF" fill-opacity="0.72" font-family="Montserrat, sans-serif" font-weight="500" font-size="10" letter-spacing="5">KHAOS // IDENTITY ACCENT</text>
+    </g>
+  <g id="layer-scrim"><rect x="0" y="810" width="1080" height="540" fill="url(#t01p10Scrim0)"/></g>
+  <g id="layer-hud"><line x1="64" y1="1152" x2="924" y2="1152" stroke="#DDE3EC" stroke-opacity="0.28" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="840" x2="72" y2="840"/><line x1="64" y1="832" x2="64" y2="848"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="924" y1="840" x2="940" y2="840"/><line x1="932" y1="832" x2="932" y2="848"/></g></g>
+  <g id="layer-micro-corners">
+    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
+    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 02 / 05</text>
+    <text x="956" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
+    <text x="956" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
+  </g>
+  
+  <g id="layer-artist-badge">
+        <text x="64" y="888" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">02 / 05  //  B2B SET</text>
+      </g>
+  <g id="layer-primary-display"><text x="64" y="942" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="2.5">MUTECELL</text><text x="64" y="1006" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="2.5">B2B AL [X]</text></g>
+  <g id="layer-secondary-editorial"><text x="64" y="1076" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="5">[COUNTRY TO CONFIRM] · B2B SET</text><text x="64" y="1102" text-anchor="start" fill="#B4BFCE" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="5">[MUSICAL DESCRIPTORS TO CONFIRM]</text></g>
+  
+  
+  <g id="layer-details"><text x="64" y="1226" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">COME EARLY. LEAVE LATE.</text><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">12.03.27  //  TRANSMISSION 01 · MAURITIUS</text></g>
+  
+</svg>

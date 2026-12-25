@@ -6,6 +6,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/api/state", "destination": "/data/state.json" },
+    { "source": "/api/groups", "destination": "/data/artwork_groups.json" },
     { "source": "/download/:match*", "destination": "/exports/:match*" }
   ]
 }

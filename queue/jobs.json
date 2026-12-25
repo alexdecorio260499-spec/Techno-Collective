@@ -1,3 +1,67 @@
 {
-  "jobs": []
+  "jobs": [
+    {
+      "jobId": "job_rupture_m188",
+      "id": "RUPTURE_M188",
+      "prompt": "Standalone 3D render: Minimalist single razor-sharp vertical crescent blade of ultra-polished mirror titanium slicing gracefully down the right third against 65% undisturbed #000000 pitch-black space. Crisp white edge reflection, zero typography.",
+      "aspectRatio": "3:4",
+      "references": [
+        "artworks/masters/RUPTURE_M161_v1.jpg",
+        "artworks/masters/RUPTURE_M167_v1.jpg"
+      ],
+      "spec": {
+        "pillars": [
+          "liquid-geometry"
+        ],
+        "accent": "chrome",
+        "secondary": "icy-steel",
+        "treatment": "sculptural-chrome",
+        "brief": "KHAOS Series II-17 [QUEUED]: Ultra-clean single vertical crescent blade of mirror titanium slicing down the right margin amidst vast architectural darkness."
+      },
+      "note": "Blocked by gemini-3.1-flash-image 429 quota exhaustion; retry after 2026-11-16T11:14:24Z (Minimalist Crescent Blade)",
+      "createdAt": "2026-11-10T21:34:23.271Z"
+    },
+    {
+      "jobId": "job_rupture_m189",
+      "id": "RUPTURE_M189",
+      "prompt": "Standalone 16:9 panoramic 3D render: Brutalist cantilevering architectural liquid-chrome truss and intersecting mirror-titanium struts suspended horizontally in pitch #000000 void, crisp specular bevels, zero typography.",
+      "aspectRatio": "16:9",
+      "references": [
+        "artworks/masters/RUPTURE_M163_v1.jpg",
+        "artworks/masters/RUPTURE_M171_v1.jpg"
+      ],
+      "spec": {
+        "pillars": [
+          "liquid-geometry"
+        ],
+        "accent": "chrome",
+        "secondary": "icy-steel",
+        "treatment": "sculptural-chrome",
+        "brief": "KHAOS Series II-18 [QUEUED]: Panoramic 16:9 cantilevering architectural liquid-chrome truss and angular mirror struts spanning horizon-to-horizon."
+      },
+      "note": "Blocked by gemini-3.1-flash-image 429 quota exhaustion; retry after 2026-11-16T11:14:24Z (Panoramic Brutalist Chrome Truss)",
+      "createdAt": "2026-11-10T21:34:23.271Z"
+    },
+    {
+      "jobId": "job_rupture_m191",
+      "id": "RUPTURE_M191",
+      "prompt": "Standalone 16:9 panoramic 3D render: Heavy undulating liquid-chrome horizon sheet bisected laterally by crisp monochrome pixel-displacement scanlines and fractured silver glass splinters against pure #000000 void. Zero typography.",
+      "aspectRatio": "16:9",
+      "references": [
+        "artworks/masters/RUPTURE_M162_v1.jpg",
+        "artworks/masters/RUPTURE_M168_v1.jpg"
+      ],
+      "spec": {
+        "pillars": [
+          "liquid-geometry"
+        ],
+        "accent": "chrome",
+        "secondary": "icy-steel",
+        "treatment": "sculptural-chrome",
+        "brief": "KHAOS Series II-20 [QUEUED]: Horizontal 16:9 chrome horizon sheet cleaved cleanly by monochrome digital displacement streaks and mirrored fractures."
+      },
+      "note": "Blocked by gemini-3.1-flash-image 429 quota exhaustion; retry after 2026-11-16T11:14:24Z (Panoramic Glitch Horizon Fracture)",
+      "createdAt": "2026-11-10T21:34:23.492Z"
+    }
+  ]
 }

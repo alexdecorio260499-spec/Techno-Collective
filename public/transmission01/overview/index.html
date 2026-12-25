@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHAOS — TRANSMISSION 01 // Live SVG Customizer, Templates &amp; Marketing Hub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M7 6h3v8l9-8h5L13 16l11 10h-5l-9-8v8H7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./campaign_data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead__brand">
+        <div class="masthead__eyebrow">
+          <span>TRANSMISSION 01</span>
+          <span>//</span>
+          <span>12 MARCH 2027</span>
+          <span>//</span>
+          <span>WOLMAR · MAURITIUS</span>
+          <span>//</span>
+          <span class="eyebrow-accent">LAUNCH: 3 JAN 2027</span>
+        </div>
+        <div class="masthead__logo-row">
+          <svg class="masthead__wordmark" viewBox="-2 -2 976 134" width="220" height="30" aria-label="KHAOS">
+            <defs>
+              <linearGradient id="t01HdrChrome" x1="12%" y1="0%" x2="88%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="22%" stop-color="#DCE2EB"/>
+                <stop offset="46%" stop-color="#767E8B"/>
+                <stop offset="58%" stop-color="#F8FAFC"/>
+                <stop offset="78%" stop-color="#9CA4B2"/>
+                <stop offset="100%" stop-color="#E7ECF3"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#t01HdrChrome)">
+              <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
+              <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
+              <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
+              <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
+              <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
+            </g>
+          </svg>
+          <p class="masthead__subtitle">Transmission 01 — Live SVG Customizer, Template Library &amp; Launch Marketing Hub</p>
+        </div>
+      </div>
+
+      <div class="masthead__actions">
+        <a href="/#campaign" class="btn">← RUPTURE Studio</a>
+        <a href="/transmission01/brief/" target="_blank" class="btn">Static Brief (AI/Print) ↗</a>
+        <button type="button" class="btn btn--primary" id="btn-open-batch-fill">
+          Batch Fill [TO CONFIRM]
+        </button>
+        <button type="button" class="btn btn--ghost" id="btn-reset-all" hidden>
+          Reset All Edits
+        </button>
+      </div>
+    </header>
+
+    <section class="telemetry-bar" aria-label="Campaign metrics">
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Campaign Scope</span>
+        <span class="telemetry-cell__value" id="stat-posts">19 MAIN + 5 SUPPORTING</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Template System</span>
+        <span class="telemetry-cell__value">8 LIVE TEMPLATES · 4:5 &amp; 9:16</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Lineup (5 Acts · 8h)</span>
+        <span class="telemetry-cell__value">~150–200 CAP · WOLMAR</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Local Edits</span>
+        <span class="telemetry-cell__value" id="stat-edited">0 MODIFIED</span>
+      </div>
+    </section>
+
+    <section class="command-bar" aria-label="View and filter controls">
+      <div class="command-row">
+        <div class="tab-group" role="tablist" aria-label="Campaign views">
+          <button type="button" class="btn tab-btn" role="tab" id="tab-ig" aria-selected="true" data-view="ig">
+            01 IG Feed Grid (19)
+          </button>
+          <button type="button" class="btn tab-btn" role="tab" id="tab-templates" aria-selected="false" data-view="templates">
+            02 Post Templates (8)
+          </button>
+          <button type="button" class="btn tab-btn" role="tab" id="tab-marketing" aria-selected="false" data-view="marketing">
+            03 Marketing Plan
+          </button>
+          <button type="button" class="btn tab-btn" role="tab" id="tab-sequence" aria-selected="false" data-view="sequence">
+            04 Sequence (19+5)
+          </button>
+          <button type="button" class="btn tab-btn" role="tab" id="tab-specs" aria-selected="false" data-view="specs">
+            05 Identity &amp; Wordmarks
+          </button>
+        </div>
+
+        <div class="search-box" id="search-wrapper">
+          <label class="sr-only" for="post-search">Filter posts by title, artist, template, or [TO CONFIRM]</label>
+          <input
+            type="search"
+            id="post-search"
+            class="field-input"
+            placeholder="Filter posts, artist, [TO CONFIRM], template…"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div class="command-row" id="phase-filter-row">
+        <div class="pill-group" role="group" aria-label="Phase filter">
+          <button type="button" class="btn btn--sm" data-phase="ALL" aria-pressed="true">All (19)</button>
+          <button type="button" class="btn btn--sm" data-phase="01" aria-pressed="false">01 Awakening</button>
+          <button type="button" class="btn btn--sm" data-phase="02" aria-pressed="false">02 Culture</button>
+          <button type="button" class="btn btn--sm" data-phase="03" aria-pressed="false">03 Artists</button>
+          <button type="button" class="btn btn--sm" data-phase="04" aria-pressed="false">04 Logistics</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Visual type filter">
+          <button type="button" class="btn btn--sm" data-vtype="ALL" aria-pressed="true">All Types</button>
+          <button type="button" class="btn btn--sm" data-vtype="A" aria-pressed="false">Type A · Chrome</button>
+          <button type="button" class="btn btn--sm" data-vtype="B" aria-pressed="false">Type B · Photo+Accent</button>
+          <button type="button" class="btn btn--sm" data-vtype="C" aria-pressed="false">Type C · Editorial</button>
+          <button type="button" class="btn btn--sm" data-vtype="D" aria-pressed="false">Type D · Reel</button>
+        </div>
+      </div>
+
+      <div class="ig-controls" id="ig-controls-row">
+        <div class="pill-group" role="group" aria-label="Instagram crop check">
+          <span class="ig-controls__label">Ratio</span>
+          <button type="button" class="btn btn--sm" data-crop-btn="4:5" aria-pressed="true">4:5 Native</button>
+          <button type="button" class="btn btn--sm" data-crop-btn="3:4" aria-pressed="false">3:4 IG Profile</button>
+          <button type="button" class="btn btn--sm" data-crop-btn="1:1" aria-pressed="false">1:1 Square</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="Feed sequence options">
+          <span class="ig-controls__label">Order</span>
+          <button type="button" class="btn btn--sm" data-order-btn="desc" aria-pressed="true">Live IG Order (19→01)</button>
+          <button type="button" class="btn btn--sm" data-order-btn="asc" aria-pressed="false">Launch Order (01→19)</button>
+          <button type="button" class="btn btn--sm" id="btn-toggle-labels" aria-pressed="false">Always Show Labels</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-content">
+      <!-- VIEW 1: IG FEED GRID -->
+      <section class="view-panel" id="panel-ig" aria-labelledby="tab-ig">
+        <div class="ig-shell" id="ig-shell" data-crop="4:5" data-ig-labels="false">
+          <div class="ig-profile-card">
+            <div class="ig-avatar" aria-hidden="true">
+              <img src="/artworks/masters/RUPTURE_M176_v1.jpg" alt="KHAOS">
+            </div>
+            <div class="ig-profile-meta">
+              <div class="ig-profile-top">
+                <h1 class="ig-handle">@khaos.collective</h1>
+                <span class="ig-badge">TRANSMISSION 01 · LIVE PREVIEW</span>
+              </div>
+              <div class="ig-stats">
+                <span><strong id="ig-visible-count">19</strong> Posts</span>
+                <span><strong>5</strong> Performances</span>
+                <span><strong>8h</strong> Sound</span>
+                <span><strong>12.03.27</strong> Mauritius</span>
+              </div>
+              <p class="ig-bio">
+                <strong>KHAOS COLLECTIVE</strong> — Underground Electronic Techno · Mauritius<br>
+                TRANSMISSION 01 · Friday 12 March 2027 · Secret Industrial Venue, Wolmar (~150–200 Cap)<br>
+                Annoying Prophet b2b Accent Aigu · MUTECELL b2b AL [X] · Lucca · Fraktal · Dakatz b2b Mattéo (Hardware set)
+              </p>
+            </div>
+          </div>
+
+          <div class="ig-highlights-bar" aria-label="Story highlights preview">
+            <div class="ig-hl"><div class="ig-hl__ring"><img src="/artworks/masters/RUPTURE_M165_v1.jpg" alt=""></div><span>AWAKENING</span></div>
+            <div class="ig-hl"><div class="ig-hl__ring"><img src="/artworks/masters/RUPTURE_M180_v1.jpg" alt=""></div><span>THE CODE</span></div>
+            <div class="ig-hl"><div class="ig-hl__ring"><img src="/artworks/masters/RUPTURE_M184_v1.jpg" alt=""></div><span>LINEUP</span></div>
+            <div class="ig-hl"><div class="ig-hl__ring"><img src="/artworks/masters/RUPTURE_M185_v1.jpg" alt=""></div><span>WOLMAR</span></div>
+            <div class="ig-hl"><div class="ig-hl__ring"><img src="/artworks/masters/RUPTURE_M186_v1.jpg" alt=""></div><span>PASSES</span></div>
+          </div>
+
+          <div class="feed-grid--ig" id="ig-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: MASTER TEMPLATES (8) -->
+      <section class="view-panel" id="panel-templates" aria-labelledby="tab-templates" hidden>
+        <div class="section-intro">
+          <div>
+            <span class="section-intro__eyebrow">MODULAR PRODUCTION SYSTEM // 8 LIVE TEMPLATES</span>
+            <h2>Transmission 01 Reusable Post &amp; Story Templates</h2>
+          </div>
+          <p>Click <strong>Customize Live SVG</strong> on any template to edit headlines, swap any of the 24 chrome sculptures, upload real artist/venue photos directly into Type B frames, switch typography style, or export print-ready 1080×1350 / 1080×1920 PNGs.</p>
+        </div>
+        <div class="templates-grid" id="templates-grid"></div>
+      </section>
+
+      <!-- VIEW 3: MARKETING PLAN -->
+      <section class="view-panel" id="panel-marketing" aria-labelledby="tab-marketing" hidden>
+        <div id="marketing-container"></div>
+      </section>
+
+      <!-- VIEW 4: CAMPAIGN SEQUENCE (19 + 5) -->
+      <section class="view-panel" id="panel-sequence" aria-labelledby="tab-sequence" hidden>
+        <div id="sequence-container"></div>
+      </section>
+
+      <!-- VIEW 5: IDENTITY & WORDMARKS -->
+      <section class="view-panel" id="panel-specs" aria-labelledby="tab-specs" hidden>
+        <div class="specs-layout" id="specs-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: LIVE SVG POST & TEMPLATE INSPECTOR -->
+  <dialog id="post-inspector" class="modal-dialog" aria-labelledby="inspector-title">
+    <div class="dialog-header">
+      <div class="dialog-header__meta">
+        <span class="dialog-header__eyebrow" id="inspector-eyebrow">POST 01 // PHASE 01</span>
+        <h2 class="dialog-header__title" id="inspector-title">T01_POST_01</h2>
+      </div>
+      <div class="dialog-header__actions">
+        <button type="button" class="btn btn--sm" id="btn-prev-post">← Prev</button>
+        <button type="button" class="btn btn--sm" id="btn-next-post">Next →</button>
+        <button type="button" class="btn btn--sm btn--ghost" id="btn-reset-post">Reset</button>
+        <button type="button" class="btn btn--sm" id="btn-close-inspector">Close ×</button>
+      </div>
+    </div>
+
+    <div class="inspector-body">
+      <div class="inspector-stage">
+        <div class="stage-toolbar">
+          <div class="pill-group" role="group" aria-label="Stage render mode">
+            <button type="button" class="btn btn--sm" id="mode-static-btn" aria-pressed="false">Static PNG</button>
+            <button type="button" class="btn btn--sm" id="mode-svg-btn" aria-pressed="true">Live Editable SVG</button>
+          </div>
+          <span class="dialog-header__eyebrow" id="stage-dims">1080 × 1350 PX · 4:5</span>
+        </div>
+
+        <div class="stage-subbar" id="stage-slide-bar" hidden></div>
+        <div class="stage-frame" id="stage-frame"></div>
+      </div>
+
+      <div class="inspector-controls">
+        <div class="export-bar">
+          <div class="export-bar__buttons">
+            <button type="button" class="btn btn--primary btn--sm" id="btn-download-png">Export .PNG ↓</button>
+            <button type="button" class="btn btn--sm" id="btn-download-svg">Download .SVG</button>
+            <button type="button" class="btn btn--sm" id="btn-copy-caption">Copy Caption</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="btn-copy-json">Copy JSON</button>
+          </div>
+          <p class="status-note" id="export-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <form class="form-sections" id="inspector-form" novalidate></form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: BATCH FILL [TO CONFIRM] PLACEHOLDERS -->
+  <dialog id="batch-fill-dialog" class="modal-dialog modal-dialog--compact" aria-labelledby="batch-fill-title">
+    <div class="dialog-header">
+      <div class="dialog-header__meta">
+        <span class="dialog-header__eyebrow">CAMPAIGN-WIDE VARIABLE INJECTOR</span>
+        <h2 class="dialog-header__title" id="batch-fill-title">Batch Fill [TO CONFIRM] Event &amp; Artist Details</h2>
+      </div>
+      <div class="dialog-header__actions">
+        <button type="button" class="btn btn--sm" id="btn-close-batch">Close ×</button>
+      </div>
+    </div>
+
+    <form class="dialog-scroll-body" id="batch-fill-form" novalidate>
+      <p class="muted-note">
+        Fill confirmed details once to update ALL 19 Transmission 01 posts &amp; templates in live SVG preview simultaneously. Leave any unconfirmed field blank to keep its <code>[TO CONFIRM]</code> tag safely intact.
+      </p>
+
+      <div class="form-group">
+        <h3 class="form-group__title">Event Logistics</h3>
+        <div class="field-grid-2">
+          <div class="field-row">
+            <label class="field-label" for="bf-doors">Doors Time (replaces <code>22:00 [TO CONFIRM]</code>)</label>
+            <input class="field-input" id="bf-doors" name="doors" placeholder="e.g. 22:00 – 06:00">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-age">Age Requirement</label>
+            <input class="field-input" id="bf-age" name="age" placeholder="e.g. 21+ ONLY · ID REQUIRED">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-dispatch">GPS Dispatch Hour</label>
+            <input class="field-input" id="bf-dispatch" name="dispatch" placeholder="e.g. 18:00 MUT VIA WHATSAPP">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-tickets">Ticketing Status / Link</label>
+            <input class="field-input" id="bf-tickets" name="tickets" placeholder="e.g. ADVANCE PASSES VIA LINK IN BIO">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-bar">Bar &amp; Payment Info</label>
+            <input class="field-input" id="bf-bar" name="bar" placeholder="e.g. ON-SITE BAR · CASH &amp; JUICE">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-parking">Parking &amp; Shuttles</label>
+            <input class="field-input" id="bf-parking" name="parking" placeholder="e.g. ON-SITE PARKING · CARPOOL ENCOURAGED">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <h3 class="form-group__title">Artist Countries &amp; Descriptors (Posts 09–13)</h3>
+        <div class="field-grid-2">
+          <div class="field-row">
+            <label class="field-label" for="bf-a1-c">01 Annoying Prophet b2b Accent Aigu — Country</label>
+            <input class="field-input" id="bf-a1-c" name="a1_country" placeholder="e.g. MAURITIUS / FRANCE">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a1-d">01 — Musical Descriptors</label>
+            <input class="field-input" id="bf-a1-d" name="a1_desc" placeholder="e.g. FAST. HYPNOTIC. DRIVING.">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a2-c">02 MUTECELL b2b AL [X] — Country</label>
+            <input class="field-input" id="bf-a2-c" name="a2_country" placeholder="e.g. MAURITIUS">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a2-d">02 — Musical Descriptors</label>
+            <input class="field-input" id="bf-a2-d" name="a2_desc" placeholder="e.g. RAW. GROOVY. RELENTLESS.">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a3-c">03 Lucca — Country</label>
+            <input class="field-input" id="bf-a3-c" name="a3_country" placeholder="e.g. MAURITIUS">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a3-d">03 — Musical Descriptors</label>
+            <input class="field-input" id="bf-a3-d" name="a3_desc" placeholder="e.g. DEEP. MENTAL. HYPNOTIC.">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a4-c">04 Fraktal — Country</label>
+            <input class="field-input" id="bf-a4-c" name="a4_country" placeholder="e.g. MAURITIUS">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a4-d">04 — Musical Descriptors</label>
+            <input class="field-input" id="bf-a4-d" name="a4_desc" placeholder="e.g. DARK. INDUSTRIAL. PERCUSSIVE.">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a5-c">05 Dakatz b2b Mattéo — Country</label>
+            <input class="field-input" id="bf-a5-c" name="a5_country" placeholder="e.g. MAURITIUS">
+          </div>
+          <div class="field-row">
+            <label class="field-label" for="bf-a5-d">05 — Musical Descriptors</label>
+            <input class="field-input" id="bf-a5-d" name="a5_desc" placeholder="e.g. ANALOG. MODULAR. LIVE HARDWARE.">
+          </div>
+        </div>
+      </div>
+
+      <div class="batch-actions">
+        <button type="submit" class="btn btn--primary">Apply Across Campaign</button>
+        <span class="status-note" id="batch-fill-status" role="status" aria-live="polite"></span>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -83,6 +83,12 @@ async function build() {
     console.log('✓ Copied campaign directory');
   }
 
+  // 9. Copy khaos_campaign (Edition G4 lookbook, wordmarks & assets)
+  if (existsSync(path.join(ROOT, 'khaos_campaign'))) {
+    cpSync(path.join(ROOT, 'khaos_campaign'), path.join(DIST, 'khaos_campaign'), { recursive: true });
+    console.log('✓ Copied khaos_campaign directory');
+  }
+
   console.log('✨ Build complete! Static site ready in dist/ directory.');
 }
 

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="06" data-template="T1">
+  <defs>
+    <style type="text/css"><![CDATA[
+
+    @font-face { font-family: 'KHAOS Display'; font-style: normal; font-weight: 400; src: url('../../../../fonts/KHAOS-Display.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 300; src: url('../../../../fonts/Montserrat-300.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Montserrat-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 500; src: url('../../../../fonts/Montserrat-500.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; src: url('../../../../fonts/Montserrat-600.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Inter-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('../../../../fonts/Inter-700.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('../../../../fonts/Inter-800.ttf') format('truetype'); }
+    @font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Michroma-400.ttf') format('truetype'); }
+  
+    ]]></style>
+    
+    <linearGradient id="t01p06ChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#DCE2EB"/>
+      <stop offset="44%" stop-color="#767E8B"/>
+      <stop offset="56%" stop-color="#F8FAFC"/>
+      <stop offset="76%" stop-color="#9CA4B2"/>
+      <stop offset="100%" stop-color="#E7ECF3"/>
+    </linearGradient>
+    <linearGradient id="t01p06ChromeSheen" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8C0CE" stop-opacity="0.72"/>
+    </linearGradient>
+  
+    <linearGradient id="t01p06DisplayChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E2E8F0"/>
+      <stop offset="68%" stop-color="#8F98A8"/>
+      <stop offset="100%" stop-color="#F2F6FC"/>
+    </linearGradient>
+    <linearGradient id="t01p06DisplaySilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B0B8C6"/>
+    </linearGradient>
+    <linearGradient id="t01p06PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13161D"/>
+      <stop offset="52%" stop-color="#0A0C10"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="t01p06LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="t01p06LetterBotFeather" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="t01p06Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000000" stop-opacity="0.45"/><stop offset="64%" stop-color="#000000" stop-opacity="0.23"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t01p06Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.92"/><stop offset="68%" stop-color="#000000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M180_v1.jpg">
+      <image href="../../../../../artworks/masters/RUPTURE_M180_v1.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  <g id="layer-scrim"><circle cx="540" cy="640" r="340" fill="url(#t01p06Scrim0)"/><rect x="0" y="740" width="1080" height="610" fill="url(#t01p06Scrim1)"/></g>
+  <g id="layer-hud"><line x1="64" y1="355" x2="420" y2="355" stroke="#DDE3EC" stroke-opacity="0.42" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="180" x2="72" y2="180"/><line x1="64" y1="172" x2="64" y2="188"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="180" x2="1024" y2="180"/><line x1="1016" y1="172" x2="1016" y2="188"/></g></g>
+  <g id="layer-micro-corners">
+    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">PHASE 02 // CULTURE</text>
+    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">HOUSE PROTOCOL</text>
+    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">TRANSMISSION 01</text>
+    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">NON-NEGOTIABLE</text>
+  </g>
+  
+  
+  <g id="layer-primary-display"><text x="64" y="245" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">THE DANCEFLOOR</text><text x="64" y="311" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">CODE.</text></g>
+  
+  
+  <g id="layer-tech-rows">
+        <line x1="64" y1="801" x2="1016" y2="801" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="837" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01</text>
+        <text x="1016" y="837" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">RESPECT EVERYONE.</text>
+      
+        <line x1="64" y1="855" x2="1016" y2="855" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="891" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">02</text>
+        <text x="1016" y="891" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">NO HARASSMENT. NO EXCEPTIONS.</text>
+      
+        <line x1="64" y1="909" x2="1016" y2="909" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="945" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">03</text>
+        <text x="1016" y="945" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">LOOK OUT FOR ONE ANOTHER.</text>
+      
+        <line x1="64" y1="963" x2="1016" y2="963" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="999" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">04</text>
+        <text x="1016" y="999" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">EXPRESS YOURSELF FREELY.</text>
+      
+        <line x1="64" y1="1017" x2="1016" y2="1017" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1053" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">05</text>
+        <text x="1016" y="1053" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">BE PRESENT. RESPECT THE SPACE.</text>
+      <line x1="64" y1="1075" x2="1016" y2="1075" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
+  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">THE DANCEFLOOR BELONGS TO EVERYONE.</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">SAFER SPACE</text></g>
+  
+</svg>

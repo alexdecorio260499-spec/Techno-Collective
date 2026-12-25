@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="04" data-template="E">
+  <defs>
+    <style type="text/css"><![CDATA[
+
+    @font-face {
+      font-family: 'KHAOS Display';
+      font-style: normal;
+      font-weight: 400;
+      src: url('../../../../public/fonts/KHAOS-Display.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 300;
+      src: url('../../../../public/fonts/Montserrat-300.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 400;
+      src: url('../../../../public/fonts/Montserrat-400.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 500;
+      src: url('../../../../public/fonts/Montserrat-500.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 600;
+      src: url('../../../../public/fonts/Montserrat-600.ttf') format('truetype');
+    }
+  
+    ]]></style>
+
+    <linearGradient id="p04ChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#DCE2EB"/>
+      <stop offset="44%" stop-color="#767E8B"/>
+      <stop offset="56%" stop-color="#F8FAFC"/>
+      <stop offset="76%" stop-color="#9CA4B2"/>
+      <stop offset="100%" stop-color="#E7ECF3"/>
+    </linearGradient>
+    <linearGradient id="p04ChromeSheen" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8C0CE" stop-opacity="0.72"/>
+    </linearGradient>
+  
+
+    <linearGradient id="p04DisplayChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#DDE3EC"/>
+      <stop offset="68%" stop-color="#8B93A2"/>
+      <stop offset="100%" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="p04DisplaySilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#AEB6C4"/>
+    </linearGradient>
+    
+
+    <linearGradient id="p04LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p04LetterBotFeather" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+  
+  </defs>
+  
+      <g id="layer-artwork" data-artwork="artworks/khaos_replicated_16/khaos_repl_10.jpg">
+        <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+        <image href="../../../../artworks/khaos_replicated_16/khaos_repl_10.jpg" x="0" y="374" width="1080" height="603" preserveAspectRatio="xMidYMid meet"/>
+        <rect x="0" y="374" width="1080" height="44" fill="url(#p04LetterTopFeather)"/>
+        <rect x="0" y="933" width="1080" height="44" fill="url(#p04LetterBotFeather)"/>
+      </g>
+    
+  
+  <g id="layer-frame-hud"><line x1="64" y1="374" x2="1016" y2="374" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/>
+        <line x1="64" y1="977" x2="1016" y2="977" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/>
+        <g stroke="#A8B0BE" stroke-opacity="0.65" stroke-width="1">
+        <line x1="55" y1="374" x2="73" y2="374"/>
+        <line x1="64" y1="365" x2="64" y2="383"/>
+      </g>
+        <g stroke="#A8B0BE" stroke-opacity="0.65" stroke-width="1">
+        <line x1="1007" y1="374" x2="1025" y2="374"/>
+        <line x1="1016" y1="365" x2="1016" y2="383"/>
+      </g>
+        <g stroke="#A8B0BE" stroke-opacity="0.65" stroke-width="1">
+        <line x1="55" y1="977" x2="73" y2="977"/>
+        <line x1="64" y1="968" x2="64" y2="986"/>
+      </g>
+        <g stroke="#A8B0BE" stroke-opacity="0.65" stroke-width="1">
+        <line x1="1007" y1="977" x2="1025" y2="977"/>
+        <line x1="1016" y1="968" x2="1016" y2="986"/>
+      </g>
+        <g opacity="0.72">
+        <rect x="850" y="230" width="166" height="2" fill="#FFFFFF"/>
+        <rect x="868" y="234" width="96" height="1.5" fill="#7D8594"/>
+      </g>
+        <g opacity="0.72">
+        <rect x="890" y="236" width="126" height="1" fill="#FFFFFF"/>
+        <rect x="908" y="240" width="73" height="1" fill="#7D8594"/>
+      </g></g>
+  <g id="layer-micro-corners" data-editable-group="corners"><text x="64" y="64" text-anchor="start" fill="#E6EBF3" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="500" font-size="14" letter-spacing="5">KHAOS</text>
+        <text x="64" y="85" text-anchor="start" fill="#E6EBF3" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="14" letter-spacing="5">COLLECTIVE</text>
+        <text x="1016" y="64" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="14" letter-spacing="5">TRANSMISSION 01</text>
+        <text x="1016" y="85" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="14" letter-spacing="5">MAURITIUS</text></g>
+  
+  <g id="layer-primary-display"><text data-field="display-line-1" x="64" y="248" text-anchor="start" fill="url(#p04DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="2">TRANSMISSION 01</text></g>
+  <g id="layer-secondary-editorial"><text data-field="editorial-line-1" x="64" y="304" text-anchor="start" fill="#A2AAB8" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="17" letter-spacing="6">STILLNESS INTERRUPTED BY ARCHITECTURAL SOUND.</text></g>
+  <g id="layer-editable-details" data-editable-group="event-details"><line x1="64" y1="1052" x2="1016" y2="1052" stroke="#313640" stroke-width="1"/>
+        <text data-field="tech-label-1" x="64" y="1076" text-anchor="start" fill="#8C95A4" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="14" letter-spacing="4.5">STATUS</text>
+        <text data-field="tech-value-1" x="1016" y="1076" text-anchor="end" fill="#F2F5FA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="15" letter-spacing="4">SIGNAL ACTIVE // UNDERGROUND ARCHIVE</text>
+        <line x1="64" y1="1090" x2="1016" y2="1090" stroke="#313640" stroke-width="1"/>
+        <text data-field="tech-label-2" x="64" y="1114" text-anchor="start" fill="#8C95A4" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="14" letter-spacing="4.5">LOCATION</text>
+        <text data-field="tech-value-2" x="1016" y="1114" text-anchor="end" fill="#F2F5FA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="15" letter-spacing="4">[VENUE TBC] — MAURITIUS</text>
+        <line x1="64" y1="1128" x2="1016" y2="1128" stroke="#313640" stroke-width="1"/>
+        <text data-field="tech-label-3" x="64" y="1152" text-anchor="start" fill="#8C95A4" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="14" letter-spacing="4.5">DATE</text>
+        <text data-field="tech-value-3" x="1016" y="1152" text-anchor="end" fill="#F2F5FA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="15" letter-spacing="4">[DATE TBC]</text>
+        <line x1="64" y1="1168" x2="1016" y2="1168" stroke="#313640" stroke-width="1"/>
+        <text data-field="footer-right" x="1016" y="1268" text-anchor="end" fill="#8B93A1" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="13" letter-spacing="4.5">TECH-SPEC // K04</text></g>
+</svg>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 980 196" width="980" height="196">
+  <defs>
+    
+    <linearGradient id="standaloneChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#DCE2EB"/>
+      <stop offset="44%" stop-color="#767E8B"/>
+      <stop offset="56%" stop-color="#F8FAFC"/>
+      <stop offset="76%" stop-color="#9CA4B2"/>
+      <stop offset="100%" stop-color="#E7ECF3"/>
+    </linearGradient>
+    <linearGradient id="standaloneChromeSheen" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8C0CE" stop-opacity="0.72"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <g id="layer-wordmark" opacity="1" transform="translate(0.00, 0.00) scale(1.000000)">
+      <g fill="none" stroke="#DCE2EB" stroke-width="2.6" stroke-linejoin="miter">
+        <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
+        <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
+        <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
+        <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
+        <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
+      </g>
+      <text x="486" y="176" text-anchor="middle" fill="#C9D0DA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="18" letter-spacing="16">TECHNO COLLECTIVE</text>
+    </g>
+  
+</svg>

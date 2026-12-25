@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="01" data-template="T7">
+  <defs>
+    <style type="text/css"><![CDATA[
+
+    @font-face { font-family: 'KHAOS Display'; font-style: normal; font-weight: 400; src: url('../../../../fonts/KHAOS-Display.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 300; src: url('../../../../fonts/Montserrat-300.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Montserrat-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 500; src: url('../../../../fonts/Montserrat-500.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; src: url('../../../../fonts/Montserrat-600.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Inter-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('../../../../fonts/Inter-700.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('../../../../fonts/Inter-800.ttf') format('truetype'); }
+    @font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Michroma-400.ttf') format('truetype'); }
+  
+    ]]></style>
+    
+    <linearGradient id="t01p01ChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#DCE2EB"/>
+      <stop offset="44%" stop-color="#767E8B"/>
+      <stop offset="56%" stop-color="#F8FAFC"/>
+      <stop offset="76%" stop-color="#9CA4B2"/>
+      <stop offset="100%" stop-color="#E7ECF3"/>
+    </linearGradient>
+    <linearGradient id="t01p01ChromeSheen" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8C0CE" stop-opacity="0.72"/>
+    </linearGradient>
+  
+    <linearGradient id="t01p01DisplayChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E2E8F0"/>
+      <stop offset="68%" stop-color="#8F98A8"/>
+      <stop offset="100%" stop-color="#F2F6FC"/>
+    </linearGradient>
+    <linearGradient id="t01p01DisplaySilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B0B8C6"/>
+    </linearGradient>
+    <linearGradient id="t01p01PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13161D"/>
+      <stop offset="52%" stop-color="#0A0C10"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="t01p01LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="t01p01LetterBotFeather" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="t01p01Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000000" stop-opacity="0.72"/><stop offset="64%" stop-color="#000000" stop-opacity="0.37"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t01p01Scrim1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000000" stop-opacity="0.55"/><stop offset="60%" stop-color="#000000" stop-opacity="0.34"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p01Scrim2" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.72"/><stop offset="60%" stop-color="#000000" stop-opacity="0.45"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M165_v1.jpg">
+      <image href="../../../../../artworks/masters/RUPTURE_M165_v1.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  <g id="layer-scrim"><circle cx="540" cy="675" r="340" fill="url(#t01p01Scrim0)"/><rect x="0" y="0" width="1080" height="220" fill="url(#t01p01Scrim1)"/><rect x="0" y="1090" width="1080" height="260" fill="url(#t01p01Scrim2)"/></g>
+  <g id="layer-hud"><line x1="420" y1="744" x2="660" y2="744" stroke="#DDE3EC" stroke-opacity="0.45" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="532" y1="520" x2="548" y2="520"/><line x1="540" y1="512" x2="540" y2="528"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="532" y1="868" x2="548" y2="868"/><line x1="540" y1="860" x2="540" y2="876"/></g></g>
+  <g id="layer-micro-corners">
+    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">SIGNAL // 01</text>
+    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">MAURITIUS · 2027</text>
+    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:10</text>
+    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">STAND BY</text>
+  </g>
+  
+  
+  <g id="layer-primary-display"><text x="540" y="642" text-anchor="middle" fill="url(#t01p01DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="58" letter-spacing="4">A NEW</text><text x="540" y="716" text-anchor="middle" fill="url(#t01p01DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="58" letter-spacing="4">FREQUENCY.</text></g>
+  <g id="layer-secondary-editorial"><text x="540" y="785" text-anchor="middle" fill="#D6DCE6" font-family="Montserrat, sans-serif" font-weight="300" font-size="19" letter-spacing="11">MAURITIUS · 2027</text><text x="540" y="817" text-anchor="middle" fill="#D6DCE6" font-family="Montserrat, sans-serif" font-weight="300" font-size="19" letter-spacing="11">STAND BY.</text></g>
+  
+  
+  <g id="layer-details"><text x="64" y="1258" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">03.01.27  //  INITIAL TRANSMISSION</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">▶ 9:16 MOTION</text></g>
+  
+</svg>

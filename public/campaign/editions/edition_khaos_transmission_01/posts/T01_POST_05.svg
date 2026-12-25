@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="05" data-template="T7">
+  <defs>
+    <style type="text/css"><![CDATA[
+
+    @font-face { font-family: 'KHAOS Display'; font-style: normal; font-weight: 400; src: url('../../../../fonts/KHAOS-Display.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 300; src: url('../../../../fonts/Montserrat-300.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Montserrat-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 500; src: url('../../../../fonts/Montserrat-500.ttf') format('truetype'); }
+    @font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 600; src: url('../../../../fonts/Montserrat-600.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Inter-400.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('../../../../fonts/Inter-700.ttf') format('truetype'); }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('../../../../fonts/Inter-800.ttf') format('truetype'); }
+    @font-face { font-family: 'Michroma'; font-style: normal; font-weight: 400; src: url('../../../../fonts/Michroma-400.ttf') format('truetype'); }
+  
+    ]]></style>
+    
+    <linearGradient id="t01p05ChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#DCE2EB"/>
+      <stop offset="44%" stop-color="#767E8B"/>
+      <stop offset="56%" stop-color="#F8FAFC"/>
+      <stop offset="76%" stop-color="#9CA4B2"/>
+      <stop offset="100%" stop-color="#E7ECF3"/>
+    </linearGradient>
+    <linearGradient id="t01p05ChromeSheen" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8C0CE" stop-opacity="0.72"/>
+    </linearGradient>
+  
+    <linearGradient id="t01p05DisplayChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#E2E8F0"/>
+      <stop offset="68%" stop-color="#8F98A8"/>
+      <stop offset="100%" stop-color="#F2F6FC"/>
+    </linearGradient>
+    <linearGradient id="t01p05DisplaySilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#B0B8C6"/>
+    </linearGradient>
+    <linearGradient id="t01p05PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#13161D"/>
+      <stop offset="52%" stop-color="#0A0C10"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="t01p05LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="t01p05LetterBotFeather" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M183_v1.jpg">
+      <image href="../../../../../artworks/masters/RUPTURE_M183_v1.jpg" x="0" y="428" width="1080" height="520" preserveAspectRatio="xMidYMid meet"/>
+      <rect x="0" y="428" width="1080" height="44" fill="url(#t01p05LetterTopFeather)"/>
+      <rect x="0" y="904" width="1080" height="44" fill="url(#t01p05LetterBotFeather)"/>
+    </g>
+  
+  <g id="layer-hud"><line x1="64" y1="386" x2="1016" y2="386" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><line x1="64" y1="976" x2="1016" y2="976" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="386" x2="72" y2="386"/><line x1="64" y1="378" x2="64" y2="394"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="386" x2="1024" y2="386"/><line x1="1016" y1="378" x2="1016" y2="394"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="976" x2="72" y2="976"/><line x1="64" y1="968" x2="64" y2="984"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="976" x2="1024" y2="976"/><line x1="1016" y1="968" x2="1016" y2="984"/></g></g>
+  <g id="layer-micro-corners">
+    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
+    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">FIRST GATHERING</text>
+    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
+    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">12.03.27</text>
+  </g>
+  
+    <g id="layer-wordmark" opacity="1" transform="translate(820.00, 214.00) scale(0.201646)">
+      <g fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="miter">
+        <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
+        <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
+        <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
+        <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
+        <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
+      </g>
+      
+    </g>
+  
+  
+  <g id="layer-primary-display"><text x="64" y="248" text-anchor="start" fill="url(#t01p05DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="46" letter-spacing="3">TRANSMISSION 01</text></g>
+  <g id="layer-secondary-editorial"><text x="64" y="294" text-anchor="start" fill="#A8B2C2" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.5">FIVE PERFORMANCES · EIGHT HOURS OF SOUND · ONE DANCEFLOOR</text></g>
+  
+  <g id="layer-tech-rows">
+        <line x1="64" y1="1012" x2="1016" y2="1012" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1048" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">01 // SCALE</text>
+        <text x="1016" y="1048" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">5 PERFORMANCES · 8 HOURS CONTINUOUS</text>
+      
+        <line x1="64" y1="1066" x2="1016" y2="1066" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1102" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">02 // ROOM</text>
+        <text x="1016" y="1102" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">ONE DANCEFLOOR · ~150–200 CAPACITY</text>
+      
+        <line x1="64" y1="1120" x2="1016" y2="1120" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1156" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">03 // DATE</text>
+        <text x="1016" y="1156" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">FRIDAY 12 MARCH 2027 · WOLMAR</text>
+      
+        <line x1="64" y1="1174" x2="1016" y2="1174" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1210" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">04 // ACCESS</text>
+        <text x="1016" y="1210" text-anchor="end" fill="#E7C88B" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">ADVANCE PASSES ONLY [TO CONFIRM]</text>
+      <line x1="64" y1="1232" x2="1016" y2="1232" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
+  <g id="layer-details"><text x="64" y="1266" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">AUDIOVISUAL IDENTITY FILM // 9:16 REEL</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">▶ 00:20</text></g>
+  
+</svg>

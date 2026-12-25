@@ -30,7 +30,8 @@ const mode = () => (provider ? 'api' : 'queue');
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf',
+  '.mp4': 'video/mp4', '.webm': 'video/webm',
 };
 
 const json = (res, code, body) => {
@@ -54,13 +55,37 @@ function safeJoin(base, urlPath) {
   return p;
 }
 
-async function serveFile(res, file, extraHeaders = {}) {
+async function serveFile(res, file, extraHeaders = {}, req = null) {
   try {
     const st = await fs.stat(file);
     if (!st.isFile()) throw new Error('not a file');
+    const contentType = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    const range = req?.headers?.range;
+    if (range) {
+      const m = /^bytes=(\d*)-(\d*)$/.exec(String(range).trim());
+      if (m) {
+        const start = m[1] ? Number(m[1]) : Math.max(0, st.size - Number(m[2] || 0));
+        const end = m[2] && m[1] ? Math.min(st.size - 1, Number(m[2])) : st.size - 1;
+        if (start >= st.size || start > end) {
+          res.writeHead(416, { 'Content-Range': `bytes */${st.size}` });
+          return res.end();
+        }
+        res.writeHead(206, {
+          'Content-Type': contentType,
+          'Content-Length': end - start + 1,
+          'Content-Range': `bytes ${start}-${end}/${st.size}`,
+          'Accept-Ranges': 'bytes',
+          'Cache-Control': 'no-cache',
+          ...extraHeaders,
+        });
+        createReadStream(file, { start, end }).pipe(res);
+        return;
+      }
+    }
     res.writeHead(200, {
-      'Content-Type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
+      'Content-Type': contentType,
       'Content-Length': st.size,
+      'Accept-Ranges': 'bytes',
       'Cache-Control': 'no-cache',
       ...extraHeaders,
     });
@@ -402,6 +427,35 @@ async function createCampaignEdition(body = {}) {
     const editionChapter = userChapter || `Curated Style Chapter ${nextGStr} — ${grp.name}`;
     const slug = grp.name.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24);
     const editionId = `edition_grp_${String(nextGNum).padStart(2, '0')}_${slug}_${Date.now().toString(36)}`;
+
+    if (grp.id === 'group_khaos_16_replicated' || grp.id.startsWith('group_khaos_')) {
+      const edDir1 = path.join(ROOT, 'campaign/editions', editionId);
+      const edDir2 = path.join(ROOT, 'public/campaign/editions', editionId);
+      const { buildRandomisedKhaosEdition } = await import('../khaos_campaign/scripts/sync_edition_g4.mjs');
+      const { posts: khaosPosts, edition: khaosEdition } = buildRandomisedKhaosEdition({
+        editionId,
+        editionNumber: nextGStr,
+        title: editionTitle,
+        chapter: editionChapter,
+        grp,
+        edDir1,
+        edDir2
+      });
+      manifest.editions = [khaosEdition, ...(manifest.editions || [])];
+      manifest.activeEditionId = editionId;
+      const manStr = JSON.stringify(manifest, null, 2);
+      await fs.writeFile(manPath1, manStr, 'utf8');
+      if (existsSync(path.dirname(manPath2))) {
+        await fs.writeFile(manPath2, manStr, 'utf8');
+      }
+      return {
+        ok: true,
+        editionId,
+        edition: khaosEdition,
+        posts: khaosPosts,
+        activeEditionId: editionId
+      };
+    }
 
     // Shuffle artwork IDs with genuine randomness
     const shuffled = [...grp.artworkIds].sort(() => Math.random() - 0.5);
@@ -1046,6 +1100,71 @@ async function swapCampaignPostArtwork(editionId, body = {}) {
   };
 }
 
+const VISUAL_TYPE_LABELS = {
+  A: 'FULL KHAOS ARTWORK',
+  B: 'MINIMAL KHAOS ARTWORK ACCENT',
+  C: 'NO CHROME ARTWORK — CONTENT LED',
+  D: 'VIDEO REEL PLACEHOLDER'
+};
+
+async function updateCampaignItem(editionId, kind, itemId, body = {}) {
+  const dataPath1 = path.join(ROOT, 'campaign/editions', editionId, 'edition_data.json');
+  const dataPath2 = path.join(ROOT, 'public/campaign/editions', editionId, 'edition_data.json');
+  let raw = null;
+  try {
+    raw = JSON.parse(await fs.readFile(dataPath1, 'utf8'));
+  } catch {
+    throw httpError(404, `Edition data for '${editionId}' not found`);
+  }
+
+  const list = kind === 'supporting'
+    ? (Array.isArray(raw) ? null : raw.supportingContent)
+    : (Array.isArray(raw) ? raw : raw.posts);
+  if (!Array.isArray(list)) {
+    throw httpError(404, `Section '${kind}' not found in edition '${editionId}'`);
+  }
+
+  const idx = list.findIndex((item) => item.id === itemId || String(item.id).padStart(2, '0') === String(itemId).padStart(2, '0'));
+  if (idx === -1) {
+    throw httpError(404, `Item '${itemId}' not found in edition '${editionId}'`);
+  }
+
+  const target = list[idx];
+  const editableFields = [
+    'title', 'publishDate', 'timing', 'format', 'visualType', 'visualWorld',
+    'status', 'artistName', 'artistCountry', 'artistDescriptors',
+    'creativeDirection', 'concept', 'onScreenCopy', 'caption',
+    'productionNotes', 'artwork', 'artworkTitle'
+  ];
+  for (const key of editableFields) {
+    if (body[key] !== undefined) target[key] = body[key];
+  }
+  if (body.publishDate !== undefined && body.timing === undefined) {
+    target.timing = body.publishDate;
+  }
+  if (body.visualType && VISUAL_TYPE_LABELS[body.visualType]) {
+    target.visualTypeLabel = VISUAL_TYPE_LABELS[body.visualType];
+    target.placeholderSpec = target.placeholderSpec || {};
+    target.placeholderSpec.kind = ({ A: 'full-artwork', B: 'minimal-accent', C: 'no-artwork', D: 'video-reel' })[body.visualType];
+    if (body.visualType === 'C' && body.artwork === undefined) {
+      target.artwork = '';
+      target.artworkTitle = 'Minimal Information Typography System (No Chrome)';
+    }
+  }
+  if (body.placeholderSpec && typeof body.placeholderSpec === 'object') {
+    target.placeholderSpec = { ...(target.placeholderSpec || {}), ...body.placeholderSpec };
+  }
+  target.updatedAt = new Date().toISOString();
+
+  const serialized = JSON.stringify(raw, null, 2);
+  await fs.writeFile(dataPath1, serialized, 'utf8');
+  if (existsSync(path.dirname(dataPath2))) {
+    await fs.writeFile(dataPath2, serialized, 'utf8');
+  }
+
+  return { ok: true, editionId, kind, item: target, data: raw };
+}
+
 // ---------- router ----------
 
 const routes = [
@@ -1054,6 +1173,8 @@ const routes = [
   ['POST', /^\/api\/campaign\/editions\/([\w-]+)\/regenerate-post-composition$/, async ([, id], body) => regeneratePostComposition(id, body)],
   ['POST', /^\/api\/campaign\/create-edition$/, async (_m, body) => createCampaignEdition(body)],
   ['DELETE', /^\/api\/campaign\/editions\/([\w-]+)$/, async ([, id]) => deleteCampaignEdition(id)],
+  ['PUT', /^\/api\/campaign\/editions\/([\w-]+)\/posts\/([\w-]+)$/, async ([, id, postId], body) => updateCampaignItem(id, 'post', postId, body)],
+  ['PUT', /^\/api\/campaign\/editions\/([\w-]+)\/supporting\/([\w-]+)$/, async ([, id, supId], body) => updateCampaignItem(id, 'supporting', supId, body)],
   ['POST', /^\/api\/campaign\/editions\/([\w-]+)\/swap-post-artwork$/, async ([, id], body) => swapCampaignPostArtwork(id, body)],
   ['GET', /^\/api\/campaign$/, async () => JSON.parse(await fs.readFile(path.join(ROOT, 'campaign/campaign_data.json'), 'utf8'))],
   ['GET', /^\/api\/state$/, async () => ({
@@ -1085,6 +1206,8 @@ const routes = [
     return store.updateGroup(id, body);
   }],
   ['POST', /^\/api\/upload$/, async (_m, body) => handleUpload(body)],
+  ['DELETE', /^\/api\/artworks\/([\w-]+)$/, async ([, id]) => store.deleteArtwork(id)],
+  ['POST', /^\/api\/artworks\/batch-delete$/, async (_m, body) => store.deleteArtworks(body.artworkIds || [])],
   ['DELETE', /^\/api\/references\/([\w-]+)$/, async ([, id]) => store.deleteReference(id)],
   ['POST', /^\/api\/prompt$/, async (_m, body) => resolveRequest(body, body.target)],
   ['POST', /^\/api\/generate$/, async (_m, body) => generate(body.target || null, body)],
@@ -1122,16 +1245,25 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/download/')) {
       const file = safeJoin(path.join(ROOT, 'exports'), p.slice('/download/'.length));
       if (!file || !existsSync(file)) return json(res, 404, { error: 'Export not found — export it first' });
-      return serveFile(res, file, { 'Content-Disposition': `attachment; filename="${path.basename(file)}"` });
+      return serveFile(res, file, { 'Content-Disposition': `attachment; filename="${path.basename(file)}"` }, req);
     }
-    for (const dir of ['artworks', 'exports', 'data', 'references', 'campaign']) {
+    if (p === '/khaos_campaign' || p === '/khaos_campaign/overview') {
+      res.writeHead(302, { Location: '/khaos_campaign/overview/' });
+      return res.end();
+    }
+    for (const dir of ['artworks', 'exports', 'data', 'references', 'campaign', 'khaos_campaign', 'public']) {
       if (p.startsWith(`/${dir}/`)) {
-        const file = safeJoin(path.join(ROOT, dir), p.slice(dir.length + 2));
-        return file ? serveFile(res, file) : json(res, 403, { error: 'Forbidden' });
+        let file = safeJoin(path.join(ROOT, dir), p.slice(dir.length + 2));
+        if (file && p.endsWith('/')) file = path.join(file, 'index.html');
+        return file ? serveFile(res, file, {}, req) : json(res, 403, { error: 'Forbidden' });
       }
     }
-    const file = safeJoin(path.join(ROOT, 'public'), p === '/' ? 'index.html' : p.slice(1));
-    return file ? serveFile(res, file) : json(res, 403, { error: 'Forbidden' });
+    let file = safeJoin(path.join(ROOT, 'public'), p === '/' ? 'index.html' : p.slice(1));
+    if (file && existsSync(file) && !path.extname(file)) {
+      const idx = path.join(file, 'index.html');
+      if (existsSync(idx)) file = idx;
+    }
+    return file ? serveFile(res, file, {}, req) : json(res, 403, { error: 'Forbidden' });
   } catch (err) {
     console.error(err);
     json(res, err.status || 500, { error: err.message });

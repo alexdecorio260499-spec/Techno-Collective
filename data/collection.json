@@ -1717,6 +1717,682 @@
       "treatment": "sculptural-chrome",
       "brief": "Tensile Rayleigh-Plateau catenoid pinch of mirror chrome with cold icy-blue caustics (inspired by approved M97)",
       "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M143",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 01: Tectonic Pressure — Massive compressed metallic structures, sharp fractures, deep creases",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M144",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 02: Liquid Architecture — Fluid structural columns, suspended arches, cantilevering molten chrome",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M145",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 03: Fractured Monolith — Sheared brutalist monolith, crystalline facets, brushed steel",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M146",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 04: Chrome Entanglement — Interconnected network of twisted liquid-metal ribbons and fluid tendrils",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M147",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 05: Fluid Collapse — Buckling sheet of liquid chrome, accordion pleats, cascading drapes",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M148",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 06: Abyssal Structure — Dark titanium and graphite mass emerging from infinite black void",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M149",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 07: Metallic Displacement — Heavy chrome slabs shifted along geometric fault lines",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M150",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 08: Organic Fracture — Biomorphic mercury curves ruptured by razor-sharp crystalline tears",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M151",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 09: Reflective Depth — Parabolic chrome sheets, recursive specular optical reflections",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M152",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 10: Liquid Tension — Taut chrome sinews and stretched fluid ligaments under extreme pull",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M153",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 11: Chrome Erosion — Pitted honeycomb crystalline erosion and macro corroded edges",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M154",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 12: Structural Collision — Kinetic collision arrest of chrome slabs, suspended shards",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M155",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "chrome",
+      "secondary": "icy-blue",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS 15: Unknown Material — Non-Newtonian liquid mirror chrome, ferrofluid crystal spikes, dark titanium",
+      "space": "full bleed portrait"
+    },
+    {
+      "id": "RUPTURE_M156",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 01: Symmetrical hourglass liquid chrome sculpture with twisting central constriction, sweeping flaring horns, and hyper-reflective specular silver highlights.",
+      "space": "upper third",
+      "referencePanel": "01",
+      "referenceImage": "references/khaos/sheet1_r1_c1.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M157",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 03: Circular portal ring of flowing liquid chrome with smooth curved loops, bulbous mercury nodules, and deep cavernous central opening.",
+      "space": "upper third",
+      "referencePanel": "03",
+      "referenceImage": "references/khaos/sheet1_r1_c3.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M158",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 04: Explosive crystalline liquid chrome sculpture with intersecting angular planes, sharp blade extensions, and translucent glass-metal edges.",
+      "space": "upper third",
+      "referencePanel": "04",
+      "referenceImage": "references/khaos/sheet1_r1_c4.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M159",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 05: Complex organic chrome cavern tunnel with ribbed cylindrical ridges, seeping molten folds, and deep hollow vortex.",
+      "space": "upper third",
+      "referencePanel": "05",
+      "referenceImage": "references/khaos/sheet1_r2_c1.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M160",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 06: Cascading sheets and intertwined ribbons of flowing liquid chrome stretching diagonally across deep obsidian void.",
+      "space": "upper third",
+      "referencePanel": "06",
+      "referenceImage": "references/khaos/sheet1_r2_c2.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M161",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 07: Minimalist sweeping chrome tendril arching diagonally through vast negative space with razor-thin tapered tip.",
+      "space": "upper third",
+      "referencePanel": "07",
+      "referenceImage": "references/khaos/sheet1_r2_c3.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M162",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 09: Monumental panoramic 16:9 liquid-chrome wave ribbons sweeping horizontally across deep obsidian space.",
+      "space": "upper third",
+      "referencePanel": "09",
+      "referenceImage": "references/khaos/sheet1_r3_c1_wide.jpg",
+      "aspectRatio": "16:9"
+    },
+    {
+      "id": "RUPTURE_M163",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 10: Panoramic 16:9 sculptural intersection of massive chrome arches, architectural bridges, and fluid metallic folds.",
+      "space": "upper third",
+      "referencePanel": "10",
+      "referenceImage": "references/khaos/sheet1_r3_c2_wide.jpg",
+      "aspectRatio": "16:9"
+    },
+    {
+      "id": "RUPTURE_M164",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 11: Broad diagonal liquid-chrome membrane with smooth fluid surface, sharp perimeter ridges, and subtle icy-blue caustics.",
+      "space": "upper third",
+      "referencePanel": "11",
+      "referenceImage": "references/khaos/sheet2_r1_c1.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M165",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 12: Imperfect circular liquid-chrome ring floating above flowing molten metallic foundation in zero gravity.",
+      "space": "upper third",
+      "referencePanel": "12",
+      "referenceImage": "references/khaos/sheet2_r1_c2.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M166",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 14: Vertical architectural chrome column of stacked fluid pods, molten discs, and vertical liquid spires.",
+      "space": "upper third",
+      "referencePanel": "14",
+      "referenceImage": "references/khaos/sheet2_r1_c4.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M167",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 15: Elongated liquid-chrome ribbon twisting in high-velocity helical motion from upper-left to lower-right.",
+      "space": "upper third",
+      "referencePanel": "15",
+      "referenceImage": "references/khaos/sheet2_r2_c1.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M168",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 16: Dynamic constellation of sharp metallic shards, fractured chrome planes, and levitating debris.",
+      "space": "upper third",
+      "referencePanel": "16",
+      "referenceImage": "references/khaos/sheet2_r2_c2.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M169",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 17: Constellation of perfect and warped liquid mercury spheres suspended weightlessly in obsidian black space.",
+      "space": "upper third",
+      "referencePanel": "17",
+      "referenceImage": "references/khaos/sheet2_r2_c3.jpg",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M170",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 19: Panoramic 16:9 wave formation of stratified liquid-chrome ribbons undulating horizontally.",
+      "space": "upper third",
+      "referencePanel": "19",
+      "referenceImage": "references/khaos/sheet2_r3_c1_wide.jpg",
+      "aspectRatio": "16:9"
+    },
+    {
+      "id": "RUPTURE_M171",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "Artwork 20: Monumental panoramic 16:9 composition of massive intersecting chrome membranes and architectural folds.",
+      "space": "upper third",
+      "referencePanel": "20",
+      "referenceImage": "references/khaos/sheet2_r3_c2_wide.jpg",
+      "aspectRatio": "16:9"
+    },
+    {
+      "id": "RUPTURE_M172",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-01: Triple-stranded molten liquid-chrome corkscrew helix spiraling steeply along the right diagonal against generous pitch-black left negative space.",
+      "space": "upper-left & lower-left",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M173",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-02: Asymmetric fractured liquid-chrome eclipse ring cleaved into two counter-balanced crescents framing an undisturbed pitch-black central void.",
+      "space": "center portal & outer margins",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M174",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-03: Vertical brushed-titanium and mirror-chrome column aligned right-of-center, shattered horizontally by clean monochromatic scanline slices and floating shards.",
+      "space": "left column",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M175",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-04: Vertical chain of five elongated tear-shaped liquid mercury droplets suspended in tension along thin silver threads down the right-of-center axis.",
+      "space": "left half",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M176",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-05: Stepped architectural louver stack of seven razor-thin brushed titanium and mirror chrome fins receding diagonally upper-right.",
+      "space": "left & bottom-left",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M177",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-06: Seamless continuous liquid-metal Mobius ribbon floating mid-frame with sweeping flat mirror bands against pure obsidian top and bottom bands.",
+      "space": "upper & lower thirds",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M178",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-07: Explosive angular collision of triangular mirror-chrome prism facets and smoked quartz-metal blades surging lower-right with suspended splinters.",
+      "space": "upper-left quadrant",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M179",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-08: Suspended vertical sheet of heavy liquid-mercury silk draped downward in deep sculptural chiaroscuro ripples along the right half.",
+      "space": "left half",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M180",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-09: Levitating dark obsidian-chrome sphere ringed symmetrically by a razor-thin 28-degree tilted fluid mercury halo in deep blackness.",
+      "space": "upper & lower thirds",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M181",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-10: Monochrome datamoshed liquid-chrome horizontal shear band slicing across the mid-frame between spacious pure-black upper and lower margins.",
+      "space": "top & bottom quarters",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M182",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-11: Dual sculpted molten chrome masses anchored upper-right and lower-left, pulling taut viscoelastic liquid-silver filaments diagonally across the void.",
+      "space": "upper-left & lower-right corners",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M183",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-12: Panoramic 16:9 ray-traced liquid-chrome acoustic standing wavecrest billowing from left before attenuating into taut silver filaments.",
+      "space": "widescreen top & bottom letterbox bands",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "16:9"
+    },
+    {
+      "id": "RUPTURE_M184",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-13: Two cantilevered diagonal slabs of heavy mirror chrome hovering millimeters apart across a razor-thin diagonal void fault line.",
+      "space": "upper-left & lower-right",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M185",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-14: Articulated vertical totem of fluid liquid-titanium vertebrae ribs rising gently down the right third with hollow black intervals.",
+      "space": "left half",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M186",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-15: Minimalist chevron pinnacle of heavy molten chrome converging sharply below center, leaving pure undisturbed upper black space.",
+      "space": "upper 45% canvas",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M187",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-16: Spiraling turbine blades of smoked silica glass and liquid mirror chrome curving inward around a deep pitch-black eye.",
+      "space": "upper & lower margins",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M188",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-17 [QUEUED]: Ultra-clean single vertical crescent blade of mirror titanium slicing down the right margin amidst vast architectural darkness.",
+      "space": "left 65% canvas",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "3:4"
+    },
+    {
+      "id": "RUPTURE_M189",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-18 [QUEUED]: Panoramic 16:9 cantilevering architectural liquid-chrome truss and angular mirror struts spanning horizon-to-horizon.",
+      "space": "widescreen top & bottom letterbox bands",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "16:9"
+    },
+    {
+      "id": "RUPTURE_M190",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-19: Dual interlocking horizontal liquid-chrome whirlpool eddies linked by taut filaments across a 16:9 obsidian stage.",
+      "space": "widescreen top & bottom letterbox bands",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "16:9"
+    },
+    {
+      "id": "RUPTURE_M191",
+      "collection": "00",
+      "pillars": [
+        "liquid-geometry"
+      ],
+      "accent": "pale-cyan",
+      "secondary": "lavender",
+      "treatment": "sculptural-chrome",
+      "brief": "KHAOS Series II-20 [QUEUED]: Horizontal 16:9 chrome horizon sheet cleaved cleanly by monochrome digital displacement streaks and mirrored fractures.",
+      "space": "widescreen top & bottom letterbox bands",
+      "series": "KHAOS Series 02",
+      "aspectRatio": "16:9"
     }
   ]
 }

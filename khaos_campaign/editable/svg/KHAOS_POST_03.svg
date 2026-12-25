@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 1350" width="1080" height="1350" data-post-id="03" data-template="D">
+  <defs>
+    <style type="text/css"><![CDATA[
+
+    @font-face {
+      font-family: 'KHAOS Display';
+      font-style: normal;
+      font-weight: 400;
+      src: url('../../../public/fonts/KHAOS-Display.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 300;
+      src: url('../../../public/fonts/Montserrat-300.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 400;
+      src: url('../../../public/fonts/Montserrat-400.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 500;
+      src: url('../../../public/fonts/Montserrat-500.ttf') format('truetype');
+    }
+    @font-face {
+      font-family: 'Montserrat';
+      font-style: normal;
+      font-weight: 600;
+      src: url('../../../public/fonts/Montserrat-600.ttf') format('truetype');
+    }
+  
+    ]]></style>
+
+    <linearGradient id="p03ChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="20%" stop-color="#DCE2EB"/>
+      <stop offset="44%" stop-color="#767E8B"/>
+      <stop offset="56%" stop-color="#F8FAFC"/>
+      <stop offset="76%" stop-color="#9CA4B2"/>
+      <stop offset="100%" stop-color="#E7ECF3"/>
+    </linearGradient>
+    <linearGradient id="p03ChromeSheen" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#B8C0CE" stop-opacity="0.72"/>
+    </linearGradient>
+  
+
+    <linearGradient id="p03DisplayChrome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="35%" stop-color="#DDE3EC"/>
+      <stop offset="68%" stop-color="#8B93A2"/>
+      <stop offset="100%" stop-color="#EEF2F7"/>
+    </linearGradient>
+    <linearGradient id="p03DisplaySilver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#AEB6C4"/>
+    </linearGradient>
+    
+
+      <radialGradient id="p03Scrim0" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.58"/>
+        <stop offset="68%" stop-color="#000000" stop-opacity="0.26"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+
+    <linearGradient id="p03LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="p03LetterBotFeather" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+  
+  </defs>
+  
+    <g id="layer-artwork" data-artwork="artworks/khaos_replicated_16/khaos_repl_03.jpg">
+      <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
+      <image href="../../../artworks/khaos_replicated_16/khaos_repl_03.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+  
+  <g id="layer-scrim"><circle cx="465" cy="675" r="255" fill="url(#p03Scrim0)"/></g>
+  <g id="layer-frame-hud"><line x1="380" y1="664" x2="550" y2="664" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/>
+        <g stroke="#A8B0BE" stroke-opacity="0.65" stroke-width="1">
+        <line x1="456" y1="520" x2="474" y2="520"/>
+        <line x1="465" y1="511" x2="465" y2="529"/>
+      </g>
+        <g stroke="#A8B0BE" stroke-opacity="0.65" stroke-width="1">
+        <line x1="456" y1="830" x2="474" y2="830"/>
+        <line x1="465" y1="821" x2="465" y2="839"/>
+      </g></g>
+  <g id="layer-micro-corners" data-editable-group="corners"><text x="64" y="64" text-anchor="start" fill="#E6EBF3" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="500" font-size="14" letter-spacing="5">KHAOS</text>
+        <text x="64" y="85" text-anchor="start" fill="#E6EBF3" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="14" letter-spacing="5">COLLECTIVE</text>
+        <text x="1016" y="64" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="14" letter-spacing="5">SYS // 03</text>
+        <text x="1016" y="85" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="14" letter-spacing="5">MAURITIUS</text></g>
+  
+    <g id="layer-wordmark" opacity="1" transform="translate(343.00, 608.00) scale(0.251029)">
+      <g fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="miter">
+        <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
+        <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
+        <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
+        <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
+        <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
+      </g>
+      
+    </g>
+  
+  
+  <g id="layer-secondary-editorial"><text data-field="editorial-line-1" x="465" y="698" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="24" letter-spacing="10">THE RITUAL</text>
+        <text data-field="editorial-line-2" x="465" y="732" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="24" letter-spacing="10">CONTINUES.</text></g>
+  <g id="layer-editable-details" data-editable-group="event-details"><text data-field="detail-1" x="64" y="1246" text-anchor="start" fill="#AEB7C4" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="400" font-size="14" letter-spacing="4.5">NEXT CHAPTER // [DATE TBC]</text></g>
+</svg>

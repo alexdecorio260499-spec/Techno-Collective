@@ -1,6 +1,50 @@
 {
   "groups": [
     {
+      "id": "group_khaos_16_replicated",
+      "name": "KHAOS 16 Replicated References",
+      "description": "The 16 reference-replicated 3D liquid chrome master artworks for KHAOS Mauritius, faithful to the user-uploaded posters with zero typography, zero logos, and zero red scribbles.",
+      "color": "#7AE7FF",
+      "artworkIds": [
+        "RUPTURE_M156",
+        "RUPTURE_M157",
+        "RUPTURE_M158",
+        "RUPTURE_M160",
+        "RUPTURE_M161",
+        "RUPTURE_M162",
+        "RUPTURE_M163",
+        "RUPTURE_M164",
+        "RUPTURE_M165",
+        "RUPTURE_M166",
+        "RUPTURE_M167",
+        "RUPTURE_M168",
+        "RUPTURE_M170",
+        "RUPTURE_M171"
+      ],
+      "createdAt": "2026-11-10T08:47:38.979Z",
+      "updatedAt": "2026-11-10T09:07:43.192Z"
+    },
+    {
+      "id": "group_khaos_series_02",
+      "name": "KHAOS Series 02 — Liquid Chrome",
+      "description": "Extended KHAOS liquid-chrome & monochrome sculptural collection (17 generated ready on disk; 3 remaining queued concepts (RUPTURE_M188, RUPTURE_M189, RUPTURE_M191) awaiting post-quota reset at 2026-11-16T11:14:24Z).",
+      "color": "#D8E0EB",
+      "artworkIds": [
+        "RUPTURE_M173",
+        "RUPTURE_M175",
+        "RUPTURE_M176",
+        "RUPTURE_M177",
+        "RUPTURE_M179",
+        "RUPTURE_M180",
+        "RUPTURE_M183",
+        "RUPTURE_M184",
+        "RUPTURE_M186",
+        "RUPTURE_M187"
+      ],
+      "createdAt": "2026-11-10T21:34:23.492Z",
+      "updatedAt": "2026-11-11T06:28:55.997Z"
+    },
+    {
       "id": "group_sculptural_chrome",
       "name": "Sculptural Liquid Chrome",
       "description": "Dense fluid mercury spires, hydraulic crowns, tension necks, and chiseled metallic pillars with mirror specular highlights in deep obsidian void.",

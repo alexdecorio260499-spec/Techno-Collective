@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHAOS COLLECTIVE — 20-Post Campaign Lookbook &amp; Live Customizer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Cpath d='M7 6h3v8l9-8h5L13 16l11 10h-5l-9-8v8H7z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./campaign_data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead__brand">
+        <div class="masthead__eyebrow">
+          <span>DELIVERABLE C</span>
+          <span>//</span>
+          <span>CAMPAIGN OVERVIEW &amp; CUSTOMIZER</span>
+          <span>//</span>
+          <span>MAURITIUS</span>
+        </div>
+        <div class="masthead__logo-row">
+          <svg class="masthead__wordmark" viewBox="-2 -2 976 134" width="240" height="33" aria-label="KHAOS">
+            <defs>
+              <linearGradient id="hdrChromeMain" x1="12%" y1="0%" x2="88%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="20%" stop-color="#DCE2EB"/>
+                <stop offset="44%" stop-color="#767E8B"/>
+                <stop offset="56%" stop-color="#F8FAFC"/>
+                <stop offset="76%" stop-color="#9CA4B2"/>
+                <stop offset="100%" stop-color="#E7ECF3"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#hdrChromeMain)">
+              <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
+              <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
+              <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
+              <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
+              <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
+            </g>
+          </svg>
+          <p class="masthead__subtitle">20-Post Monochromatic Visual Architecture</p>
+        </div>
+      </div>
+      <div class="masthead__actions">
+        <button type="button" class="btn btn--primary" command="show-modal" commandfor="batch-fill-dialog">
+          Batch Fill Placeholders
+        </button>
+        <button type="button" class="btn" command="show-modal" commandfor="guide-dialog">
+          Identity Spec
+        </button>
+        <button type="button" class="btn btn--ghost" id="btn-reset-all" hidden>
+          Reset All Edits
+        </button>
+      </div>
+    </header>
+
+    <section class="telemetry-bar" aria-label="Campaign metrics">
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Sequence</span>
+        <span class="telemetry-cell__value" id="stat-posts">20 POSTS</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Architecture</span>
+        <span class="telemetry-cell__value">4 PHASES // 5 TEMPLATES</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Master Canvas</span>
+        <span class="telemetry-cell__value">1080 × 1350 · 4:5</span>
+      </div>
+      <div class="telemetry-cell">
+        <span class="telemetry-cell__label">Local Edits</span>
+        <span class="telemetry-cell__value" id="stat-edited">0 MODIFIED</span>
+      </div>
+    </section>
+
+    <section class="command-bar" aria-label="View and filter controls">
+      <div class="command-row">
+        <div class="tab-group" role="tablist" aria-label="Campaign views">
+          <button type="button" class="btn tab-btn" role="tab" id="tab-ig" aria-selected="true" data-view="ig">
+            IG Feed Grid
+          </button>
+          <button type="button" class="btn tab-btn" role="tab" id="tab-sequence" aria-selected="false" data-view="sequence">
+            Campaign Sequence
+          </button>
+          <button type="button" class="btn tab-btn" role="tab" id="tab-templates" aria-selected="false" data-view="templates">
+            Master Templates (5)
+          </button>
+          <button type="button" class="btn tab-btn" role="tab" id="tab-specs" aria-selected="false" data-view="specs">
+            Wordmarks &amp; Palette
+          </button>
+        </div>
+
+        <div class="search-box" id="search-wrapper">
+          <label class="sr-only" for="post-search">Filter posts by headline, template, or placeholder</label>
+          <input
+            type="search"
+            id="post-search"
+            class="field-input"
+            placeholder="Filter headlines, [TBC], template, artwork…"
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div class="command-row" id="phase-filter-row">
+        <div class="pill-group" role="group" aria-label="Phase filter">
+          <button type="button" class="btn btn--sm" data-phase="ALL" aria-pressed="true">All (20)</button>
+          <button type="button" class="btn btn--sm" data-phase="01" aria-pressed="false">01 Teasing</button>
+          <button type="button" class="btn btn--sm" data-phase="02" aria-pressed="false">02 Manifesto</button>
+          <button type="button" class="btn btn--sm" data-phase="03" aria-pressed="false">03 Event &amp; Lineup</button>
+          <button type="button" class="btn btn--sm" data-phase="04" aria-pressed="false">04 Countdown &amp; Drop</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Template filter">
+          <button type="button" class="btn btn--sm" data-template="ALL" aria-pressed="true">Any Template</button>
+          <button type="button" class="btn btn--sm" data-template="A" aria-pressed="false">T-A</button>
+          <button type="button" class="btn btn--sm" data-template="B" aria-pressed="false">T-B</button>
+          <button type="button" class="btn btn--sm" data-template="C" aria-pressed="false">T-C</button>
+          <button type="button" class="btn btn--sm" data-template="D" aria-pressed="false">T-D</button>
+          <button type="button" class="btn btn--sm" data-template="E" aria-pressed="false">T-E</button>
+        </div>
+      </div>
+
+      <div class="ig-controls" id="ig-controls-row">
+        <div class="pill-group" role="group" aria-label="Instagram crop check">
+          <span class="ig-controls__label">Ratio</span>
+          <button type="button" class="btn btn--sm" data-crop-btn="4:5" aria-pressed="true">4:5 Native</button>
+          <button type="button" class="btn btn--sm" data-crop-btn="3:4" aria-pressed="false">3:4 IG Profile</button>
+          <button type="button" class="btn btn--sm" data-crop-btn="1:1" aria-pressed="false">1:1 Square</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="Feed sequence options">
+          <span class="ig-controls__label">Order</span>
+          <button type="button" class="btn btn--sm" data-order-btn="desc" aria-pressed="true">Latest First (20→01)</button>
+          <button type="button" class="btn btn--sm" data-order-btn="asc" aria-pressed="false">Launch Order (01→20)</button>
+          <button type="button" class="btn btn--sm" id="btn-toggle-labels" aria-pressed="false">Always Show Labels</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-content">
+      <!-- VIEW 1: IG FEED GRID -->
+      <section class="view-panel" id="panel-ig" aria-labelledby="tab-ig">
+        <div class="ig-shell" id="ig-shell" data-crop="4:5" data-ig-labels="false">
+          <div class="ig-profile-card">
+            <div class="ig-avatar" aria-hidden="true">
+              <svg viewBox="0 0 972 130">
+                <g fill="#FFFFFF">
+                  <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
+                  <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
+                  <path d="M 394,130 L 466,0 H 502 L 574,130 H 540 L 484,26 L 428,130 Z" fill-rule="evenodd"/>
+                  <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
+                  <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
+                </g>
+              </svg>
+            </div>
+            <div class="ig-profile-meta">
+              <div class="ig-profile-top">
+                <h1 class="ig-handle">@khaos.collective</h1>
+                <span class="ig-badge">Verified Aesthetic Preview</span>
+              </div>
+              <div class="ig-stats">
+                <span><strong id="ig-visible-count">20</strong> Posts shown</span>
+                <span><strong>4</strong> Phases</span>
+                <span><strong>4:5</strong> Architectural Grid</span>
+              </div>
+              <p class="ig-bio">Underground Electronic Techno · Mauritius · Raw Sound / Liquid Chrome / Zero Noise</p>
+            </div>
+          </div>
+
+          <div class="feed-grid--ig" id="ig-grid"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CAMPAIGN SEQUENCE -->
+      <section class="view-panel" id="panel-sequence" aria-labelledby="tab-sequence" hidden>
+        <div id="sequence-container"></div>
+      </section>
+
+      <!-- VIEW 3: MASTER TEMPLATES -->
+      <section class="view-panel" id="panel-templates" aria-labelledby="tab-templates" hidden>
+        <div class="templates-grid" id="templates-grid"></div>
+      </section>
+
+      <!-- VIEW 4: WORDMARKS & SPECS -->
+      <section class="view-panel" id="panel-specs" aria-labelledby="tab-specs" hidden>
+        <div class="specs-layout">
+          <div class="spec-panel">
+            <h2 class="spec-panel__title">01 // Custom Vector KHAOS Wordmarks (Assets)</h2>
+            <div class="wordmark-grid" id="wordmark-grid"></div>
+          </div>
+
+          <div class="spec-panel">
+            <h2 class="spec-panel__title">02 // Monochromatic Color Architecture (Click To Copy)</h2>
+            <div class="swatch-grid" id="swatch-grid"></div>
+          </div>
+
+          <div class="spec-panel">
+            <h2 class="spec-panel__title">03 // Two-Font Industrial Architecture</h2>
+            <ul class="guide-list">
+              <li><strong>Primary Display (<code>KHAOS Display</code> Heavy Extended):</strong> Custom geometric all-caps display typeface with thick extended strokes, crossbarless inverted-V <code>Λ</code>, stenciled engineering cuts (<code>K</code>, <code>R</code>, <code>E</code>, <code>H</code>, <code>T</code>, <code>D</code>), 45° chamfered corners, squared interior counters, and metallic chrome gradient treatment.</li>
+              <li><strong>Secondary Editorial (<code>Montserrat</code> 300 Light / 400):</strong> Clean monolinear geometric sans-serif all-caps with wide tracking (<code>+7</code> to <code>+12 px</code>) for sub-copy and breathable contrast against the heavy display lockups.</li>
+              <li><strong>Micro &amp; Technical (<code>Montserrat</code> 300/400/500):</strong> <code>14 px</code> corner signatures (<code>64 px</code> gutter), horizontal spec tables (<code>#8C95A4</code> keys / <code>#F2F5FA</code> editable values), and <code>460 × 82 px</code> translucent obsidian lineup cards.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL 1: POST INSPECTOR & LIVE CUSTOMIZER -->
+  <dialog id="post-inspector" class="modal-dialog" closedby="any" aria-labelledby="inspector-title">
+    <div class="dialog-header">
+      <div class="dialog-header__meta">
+        <span class="dialog-header__eyebrow" id="inspector-eyebrow">POST 01 // PHASE 01</span>
+        <h2 class="dialog-header__title" id="inspector-title">KHAOS_01_PHASE01_IDENTITY_OPENING</h2>
+      </div>
+      <div class="dialog-header__actions">
+        <button type="button" class="btn btn--sm" id="btn-prev-post">Prev</button>
+        <button type="button" class="btn btn--sm" id="btn-next-post">Next</button>
+        <button type="button" class="btn btn--sm btn--ghost" id="btn-reset-post">Reset Post</button>
+        <button type="button" class="btn btn--sm" command="close" commandfor="post-inspector">Close ×</button>
+      </div>
+    </div>
+
+    <div class="inspector-body">
+      <div class="inspector-stage">
+        <div class="stage-toolbar">
+          <div class="pill-group" role="group" aria-label="Stage render mode">
+            <button type="button" class="btn btn--sm" id="mode-static-btn" aria-pressed="true">Static PNG</button>
+            <button type="button" class="btn btn--sm" id="mode-svg-btn" aria-pressed="false">Live Editable SVG</button>
+          </div>
+          <span class="dialog-header__eyebrow" id="stage-dims">1080 × 1350 PX · 4:5</span>
+        </div>
+        <div class="stage-frame" id="stage-frame"></div>
+      </div>
+
+      <div class="inspector-controls">
+        <div class="export-bar">
+          <div class="export-bar__buttons">
+            <button type="button" class="btn btn--primary btn--sm" id="btn-download-svg">Download .SVG</button>
+            <button type="button" class="btn btn--sm" id="btn-download-png">Export 1080×1350 .PNG</button>
+            <button type="button" class="btn btn--sm btn--ghost" id="btn-copy-json">Copy Post JSON</button>
+          </div>
+          <p class="status-note" id="export-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <form class="form-sections" id="inspector-form" novalidate></form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL 2: BATCH FILL PLACEHOLDERS -->
+  <dialog id="batch-fill-dialog" class="modal-dialog modal-dialog--compact" closedby="any" aria-labelledby="batch-fill-title">
+    <div class="dialog-header">
+      <div class="dialog-header__meta">
+        <span class="dialog-header__eyebrow">CAMPAIGN-WIDE VARIABLE INJECTOR</span>
+        <h2 class="dialog-header__title" id="batch-fill-title">Batch Fill [TBC] Event Placeholders</h2>
+      </div>
+      <div class="dialog-header__actions">
+        <button type="button" class="btn btn--sm" command="close" commandfor="batch-fill-dialog">Close ×</button>
+      </div>
+    </div>
+
+    <form class="dialog-scroll-body" id="batch-fill-form" novalidate>
+      <p class="post-card__note">
+        Replace bracketed event placeholders simultaneously across all 20 campaign compositions in live SVG preview, then copy updated JSON or export edited SVGs/PNGs.
+      </p>
+
+      <div class="field-grid-2">
+        <div class="field-row">
+          <label class="field-label" for="bf-date">Date (<code>[DATE TBC]</code> / <code>[DATE / COUNTDOWN]</code>)</label>
+          <input class="field-input" id="bf-date" name="date" placeholder="e.g. SAT 14 DEC // 2026">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-venue">Venue (<code>[VENUE TBC]</code> / <code>[VENUE / MAURITIUS]</code>)</label>
+          <input class="field-input" id="bf-venue" name="venue" placeholder="e.g. WAREHOUSE 04 — PORT LOUIS">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-doors">Doors (<code>[DOORS: XX:XX — LATE]</code>)</label>
+          <input class="field-input" id="bf-doors" name="doors" placeholder="e.g. 22:00 — 06:00">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-tickets">Tickets (<code>[TICKETS: TBC]</code> / <code>[PHASE / LINK IN BIO TBC]</code>)</label>
+          <input class="field-input" id="bf-tickets" name="tickets" placeholder="e.g. PHASE 02 // LINK IN BIO">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-price">Price (<code>[CURRENCY / TIER TBC]</code>)</label>
+          <input class="field-input" id="bf-price" name="price" placeholder="e.g. MUR 950 / DOOR 1200">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-edition">Edition Title (<code>[EDITION TITLE]</code> / <code>EDITION [01]</code>)</label>
+          <input class="field-input" id="bf-edition" name="edition" placeholder="e.g. KHAOS // EDITION 01">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-artist1">Artist 01 (<code>[ARTIST 01]</code> / Headliner)</label>
+          <input class="field-input" id="bf-artist1" name="artist1" placeholder="e.g. DARIA KOLOSOVA">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-artist2">Artist 02 (<code>[ARTIST 02]</code>)</label>
+          <input class="field-input" id="bf-artist2" name="artist2" placeholder="e.g. NYX B2B KORA">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-artist3">Artist 03 (<code>[ARTIST 03]</code>)</label>
+          <input class="field-input" id="bf-artist3" name="artist3" placeholder="e.g. VEXOR (LIVE)">
+        </div>
+        <div class="field-row">
+          <label class="field-label" for="bf-artist4">Artist 04 (<code>[ARTIST 04]</code>)</label>
+          <input class="field-input" id="bf-artist4" name="artist4" placeholder="e.g. KHAOS SOUND SYSTEM">
+        </div>
+      </div>
+
+      <p class="status-note" id="batch-fill-status" role="status" aria-live="polite"></p>
+
+      <div class="export-bar__buttons">
+        <button type="submit" class="btn btn--primary">Apply To All 20 Posts</button>
+        <button type="button" class="btn" id="btn-copy-full-config">Copy Full campaign_config.json</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 3: IDENTITY & CLI WORKFLOW GUIDE -->
+  <dialog id="guide-dialog" class="modal-dialog modal-dialog--compact" closedby="any" aria-labelledby="guide-title">
+    <div class="dialog-header">
+      <div class="dialog-header__meta">
+        <span class="dialog-header__eyebrow">DELIVERABLE A &amp; B WORKFLOW</span>
+        <h2 class="dialog-header__title" id="guide-title">KHAOS Visual System &amp; Batch Rebuild Guide</h2>
+      </div>
+      <div class="dialog-header__actions">
+        <button type="button" class="btn btn--sm" command="close" commandfor="guide-dialog">Close ×</button>
+      </div>
+    </div>
+
+    <div class="dialog-scroll-body">
+      <ul class="guide-list">
+        <li><strong>Master Vector Wordmarks:</strong> Stored in <code>assets/khaos_wordmark_{chrome,white,outline}.svg</code> with geometric K, wide H, crossbarless Λ chevron, and squircle O/S.</li>
+        <li><strong>5 Editable Master Templates:</strong> Templates A–E live in <code>templates/Template_{A..E}_*.svg</code> for direct editing in Figma, Illustrator, or browser tools.</li>
+        <li><strong>20 Editable Post Layers:</strong> Individual SVG layers in <code>editable/svg/KHAOS_POST_01..20.svg</code> preserve separated artwork, scrims, HUD crosshairs, wordmarks, headlines, and <code>data-editable-group</code> metadata.</li>
+        <li><strong>Browser 1080×1350 PNG Rasterization:</strong> When served over HTTP (<code>http://localhost</code>), any edited post exports directly as a full <code>1080×1350</code> PNG from the Post Inspector.</li>
+      </ul>
+
+      <pre class="code-snippet"># Start local static server for browser PNG rasterization:
+npx serve /Users/alex/.gemini/antigravity/scratch/rupture-studio
+
+# Or batch-rebuild headless Chrome PNGs directly from CLI:
+node khaos_campaign/scripts/build_khaos_campaign.mjs
+node khaos_campaign/scripts/build_khaos_campaign.mjs --post 11,13</pre>
+    </div>
+  </dialog>
+</body>
+</html>

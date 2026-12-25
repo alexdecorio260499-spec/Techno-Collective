@@ -590,6 +590,7 @@ function card(it) {
             ${artGroups.slice(0, 4).map(g => `<span class="card-group-pill" style="background:${g.color || '#7AE7FF'}"></span>`).join('')}
           </div>
         ` : ''}
+        ${!selectMode ? `<button type="button" class="card-delete-btn" data-delete-artwork="${it.id}" title="Delete ${esc(it.id)}" aria-label="Delete ${esc(it.id)}">✕</button>` : ''}
       </div>
       <div class="meta"><span class="id">${it.id.replace('RUPTURE_', '')}</span><span class="dots">${dotsFor(it)}</span></div>
     </div>
@@ -751,6 +752,7 @@ function renderGallery() {
             ${allGroups.map(g => `<option value="${g.id}">✦ ${esc(g.name)}</option>`).join('')}
           </select>
           <button type="button" class="btn small primary" id="btn-group-from-selection">+ New Group from Selection</button>
+          <button type="button" class="btn small danger" id="btn-delete-selected">Delete Selected</button>
           <button type="button" class="btn small" id="btn-select-all-filtered">Select All Filtered</button>
           <button type="button" class="btn small" id="btn-deselect-all">Deselect All</button>
           <button type="button" class="btn small" id="btn-exit-select-mode">✕ Exit</button>
@@ -762,6 +764,14 @@ function renderGallery() {
   // Filter click handlers
   $$('[data-f]').forEach((b) => b.addEventListener('click', () => { F[b.dataset.f] = b.dataset.v; renderGallery(); }));
   
+  // Card quick-delete handlers
+  $$('#view-gallery [data-delete-artwork]').forEach((b) => {
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteArtworksByIds([b.dataset.deleteArtwork]);
+    });
+  });
+
   // Card click handlers
   $$('#view-gallery [data-open]').forEach((b) => {
     b.addEventListener('click', () => {
@@ -857,6 +867,11 @@ function renderGallery() {
     openGroupDialog(null, [...selectedArtworks]);
   });
 
+  $('#btn-delete-selected')?.addEventListener('click', async () => {
+    if (!selectedArtworks.size) return toast('Select artworks first', true);
+    await deleteArtworksByIds([...selectedArtworks]);
+  });
+
   $('#btn-select-all-filtered')?.addEventListener('click', () => {
     filtered().forEach(i => selectedArtworks.add(i.id));
     renderGallery();
@@ -872,6 +887,36 @@ function renderGallery() {
     selectedArtworks.clear();
     renderGallery();
   });
+}
+
+// ---------- DELETE ARTWORK ----------
+async function deleteArtworksByIds(ids) {
+  const uniqueIds = [...new Set((ids || []).filter(Boolean))];
+  if (!uniqueIds.length) return false;
+  const label = uniqueIds.length === 1 ? uniqueIds[0] : `${uniqueIds.length} artworks`;
+  if (!confirm(`Delete ${label} permanently? This removes catalog metadata, group links, queue items, and master/export files.`)) {
+    return false;
+  }
+  try {
+    if (uniqueIds.length === 1) {
+      await api(`/api/artworks/${encodeURIComponent(uniqueIds[0])}`, { method: 'DELETE' });
+    } else {
+      await api('/api/artworks/batch-delete', { method: 'POST', body: { artworkIds: uniqueIds } });
+    }
+    uniqueIds.forEach((id) => selectedArtworks.delete(id));
+    const dlg = $('#lightbox');
+    if (dlg?.open && uniqueIds.includes(LB.id)) {
+      LB.id = null;
+      dlg.close();
+    }
+    await refresh();
+    toast(uniqueIds.length === 1 ? `${uniqueIds[0]} deleted` : `${uniqueIds.length} artworks deleted`);
+    rerenderView();
+    return true;
+  } catch (err) {
+    toast(err.message, true);
+    return false;
+  }
 }
 
 // ---------- LIGHTBOX ----------
@@ -906,6 +951,7 @@ function renderLightbox() {
         <button class="btn" data-act="export-png" ${src ? '' : 'disabled'}>Export PNG</button>
         <button class="btn" data-act="export-jpg" ${src ? '' : 'disabled'}>Export JPEG</button>
         <button class="btn" data-act="safe" aria-pressed="${LB.safe}">${LB.safe ? 'Hide' : 'Show'} safe zones</button>
+        <button class="btn danger" data-act="delete">Delete Artwork</button>
       </div>
 
       <!-- ARTWORK GROUPS IN LIGHTBOX -->
@@ -1170,6 +1216,7 @@ function bindLightbox() {
     try {
       if (act === 'close') return dlg.close();
       if (act === 'safe') { LB.safe = !LB.safe; return renderLightbox(); }
+      if (act === 'delete') return deleteArtworksByIds([LB.id]);
       if (act === 'approve' || act === 'unapprove') { await api(`/api/${act}/${LB.id}`, { method: 'POST' }); await refresh(); toast(`${LB.id} ${act}d`); renderLightbox(); return rerenderView(); }
       if (act === 'export-png') return downloadExport(LB.id, 'png');
       if (act === 'export-jpg') return downloadExport(LB.id, 'jpg');

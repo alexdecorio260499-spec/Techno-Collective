@@ -7,14 +7,30 @@
 // 5. Reusable campaign templates (Artist Spotlight, Countdown System, Practical Guide).
 // 6. Safe-area toggles, full-resolution inspection modal, caption copy tools, and direct download links.
 
+import {
+  renderEditorialDashboardBanner,
+  renderEditorialPhasesView,
+  renderEditorialGridView,
+  renderEditorialMarketingView,
+  renderEditorialCalendarView,
+  renderEditorialRulesView,
+  openEditorialModal
+} from './transmission01.js';
+
 export function createCampaignView(app) {
   let manifest = null;
   let familiesData = null;
   let groupsData = null;
   let activeEditionId = 'edition_khaos_01_system_fracture';
   const editionsCache = {};
-  let viewMode = 'grid'; // 'grid' | 'timeline' | 'families' | 'direction' | 'templates' | 'logic'
-  let aspectMode = 'sq'; // 'sq' (1:1 profile crop) | 'portrait' (4:5 full feed)
+  const editionPayloadCache = {};
+  let viewMode = 'grid'; // 'grid' | 'timeline' | 'families' | 'direction' | 'templates' | 'logic' | 'phases' | 'calendar' | 'rules'
+  let editorialTypeFilter = 'ALL';
+  let editorialStatusFilter = 'ALL';
+  const editorialSlideState = {};
+  let lastViewEditionKind = null;
+  let aspectMode = 'portrait'; // 'sq' (1:1 profile crop) | 'portrait' (4:5 full feed)
+  let userPickedAspect = false;
   let activePostId = null;
   let showCropGuide = false;
   let activeFamilyFilter = null;
@@ -57,6 +73,15 @@ export function createCampaignView(app) {
         activeEditionInitialized = true;
       } else if (!manifest.editions.some(e => e.id === activeEditionId)) {
         activeEditionId = manifest.activeEditionId || 'edition_01_hydraulic_void';
+      }
+      const cur = manifest.editions.find(e => e.id === activeEditionId);
+      const isEd = Boolean(cur?.isTransmission01 || cur?.campaignKind === 'editorial-planner');
+      if (lastViewEditionKind !== (isEd ? 'editorial' : 'standard')) {
+        viewMode = 'grid';
+        lastViewEditionKind = isEd ? 'editorial' : 'standard';
+      }
+      if (!userPickedAspect && cur) {
+        aspectMode = (cur.isRevampedKhaos || cur.isTransmission01) ? 'portrait' : 'sq';
       }
     } catch (err) {
       console.error(err);
@@ -606,17 +631,43 @@ export function createCampaignView(app) {
   }
 
   async function loadEditionData(editionId) {
-    if (editionsCache[editionId]) return editionsCache[editionId];
+    if (editionsCache[editionId] && editionPayloadCache[editionId]) return editionsCache[editionId];
     try {
       const res = await fetch(`/campaign/editions/${editionId}/edition_data.json?_t=${Date.now()}`);
       if (!res.ok) throw new Error(`Failed to load data for edition ${editionId}`);
       const raw = await res.json();
+      editionPayloadCache[editionId] = Array.isArray(raw) ? { posts: raw } : raw;
       editionsCache[editionId] = Array.isArray(raw) ? raw : (raw.posts || []);
     } catch (err) {
       console.error(err);
+      editionPayloadCache[editionId] = { posts: [] };
       editionsCache[editionId] = [];
     }
     return editionsCache[editionId];
+  }
+
+  async function saveEditorialItem(editionId, kind, itemId, patch, closeModal = false) {
+    try {
+      const segment = kind === 'supporting' ? 'supporting' : 'posts';
+      const res = await fetch(`/api/campaign/editions/${encodeURIComponent(editionId)}/${segment}/${encodeURIComponent(itemId)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(patch)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to save campaign update');
+      if (data.data) {
+        editionPayloadCache[editionId] = Array.isArray(data.data) ? { posts: data.data } : data.data;
+        editionsCache[editionId] = Array.isArray(data.data) ? data.data : (data.data.posts || []);
+      }
+      const modal = document.getElementById('campaign-modal');
+      if (closeModal && modal?.open) modal.close();
+      showToast(`✓ Saved ${kind === 'supporting' ? 'Supporting' : 'Post'} ${itemId}`);
+      await render();
+    } catch (err) {
+      console.error(err);
+      showToast(err.message, true);
+    }
   }
 
   async function render() {
@@ -626,6 +677,20 @@ export function createCampaignView(app) {
     const [man, fams, grps] = await Promise.all([loadManifest(), loadFamilies(), loadGroups()]);
     const currentEditionMeta = man.editions.find(e => e.id === activeEditionId) || man.editions[0];
     const posts = await loadEditionData(activeEditionId);
+    const editionPayload = editionPayloadCache[activeEditionId] || { posts };
+    const isEditorial = Boolean(currentEditionMeta?.isTransmission01 || currentEditionMeta?.campaignKind === 'editorial-planner');
+    const wantKind = isEditorial ? 'editorial' : 'standard';
+    if (lastViewEditionKind !== wantKind) {
+      viewMode = 'grid';
+      lastViewEditionKind = wantKind;
+    } else if (isEditorial && !['grid', 'marketing', 'phases', 'calendar', 'rules'].includes(viewMode)) {
+      viewMode = 'grid';
+    } else if (!isEditorial && ['marketing', 'phases', 'calendar', 'rules'].includes(viewMode)) {
+      viewMode = 'grid';
+    }
+    if (!userPickedAspect && currentEditionMeta) {
+      aspectMode = (currentEditionMeta.isRevampedKhaos || currentEditionMeta.isTransmission01) ? 'portrait' : 'sq';
+    }
 
     // Profile sequence: newest first (Post 15 down to Post 01)
     const profileSequence = [...posts].reverse();
@@ -897,11 +962,21 @@ export function createCampaignView(app) {
         Multi-Family Survey (77 Approved Masters)`
     };
 
-    const currentAvatar = currentEditionMeta.isDynamicGroup
-      ? `/artworks/masters/${posts[4]?.artwork || posts[0]?.artwork || 'RUPTURE_M15_v1.jpg'}`
-      : (editionAvatars[activeEditionId] || '/artworks/masters/RUPTURE_M15_v1.jpg');
+    const isKhaos = Boolean(currentEditionMeta.isRevampedKhaos || currentEditionMeta.brand === 'KHAOS');
 
-    const currentHighlights = currentEditionMeta.isDynamicGroup ? [
+    const currentAvatar = isKhaos
+      ? `${currentEditionMeta.basePath}/posts/KHAOS_IG_POST_01_sq.jpg`
+      : currentEditionMeta.isDynamicGroup
+        ? `/artworks/masters/${posts[4]?.artwork || posts[0]?.artwork || 'RUPTURE_M15_v1.jpg'}`
+        : (editionAvatars[activeEditionId] || '/artworks/masters/RUPTURE_M15_v1.jpg');
+
+    const currentHighlights = isKhaos ? [
+      { title: 'INTRIGUE', img: `${currentEditionMeta.basePath}/posts/KHAOS_IG_POST_02_sq.jpg` },
+      { title: 'MANIFESTO', img: `${currentEditionMeta.basePath}/posts/KHAOS_IG_POST_07_sq.jpg` },
+      { title: 'LINEUP', img: `${currentEditionMeta.basePath}/posts/KHAOS_IG_POST_13_sq.jpg` },
+      { title: 'PROTOCOL', img: `${currentEditionMeta.basePath}/posts/KHAOS_IG_POST_16_sq.jpg` },
+      { title: 'ENTER', img: `${currentEditionMeta.basePath}/posts/KHAOS_IG_POST_20_sq.jpg` }
+    ] : currentEditionMeta.isDynamicGroup ? [
       { title: 'STYLE', img: `/artworks/masters/${posts[0]?.artwork || 'RUPTURE_M15_v1.jpg'}` },
       { title: 'LINEUP', img: `/artworks/masters/${posts[5]?.artwork || 'RUPTURE_M28_v1.jpg'}` },
       { title: 'THE CODE', img: `/artworks/masters/${posts[7]?.artwork || 'RUPTURE_M80_v1.jpg'}` },
@@ -909,11 +984,15 @@ export function createCampaignView(app) {
       { title: 'TICKETS', img: `/artworks/masters/${posts[12]?.artwork || 'RUPTURE_M138_v1.jpg'}` }
     ] : (editionHighlights[activeEditionId] || editionHighlights['edition_01_hydraulic_void']);
 
-    const currentBio = currentEditionMeta.isDynamicGroup
-      ? `Underground Electronic Music · Mauritius<br>
-        Curated Style Group: ${esc(currentEditionMeta.groupName || 'Custom Style')}<br>
-        Randomized Campaign · ${esc(currentEditionMeta.tagline || '')}`
-      : (editionBios[activeEditionId] || editionBios['edition_01_hydraulic_void']);
+    const currentBio = isKhaos
+      ? `20-Post Monochromatic Chrome & Architectural Typography System<br>
+        Custom Vector KHAOS Wordmark · KHAOS Display · Montserrat Wide-Tracked<br>
+        5 Editable Templates (A–E) · 20 Unique Liquid Chrome Sculptures`
+      : currentEditionMeta.isDynamicGroup
+        ? `Underground Electronic Music · Mauritius<br>
+          Curated Style Group: ${esc(currentEditionMeta.groupName || 'Custom Style')}<br>
+          Randomized Campaign · ${esc(currentEditionMeta.tagline || '')}`
+        : (editionBios[activeEditionId] || editionBios['edition_01_hydraulic_void']);
 
     el.innerHTML = `
       <div class="campaign-container">
@@ -967,7 +1046,22 @@ export function createCampaignView(app) {
           </div>
         </div>
 
-        ${currentEditionMeta.isDynamicGroup ? `
+        ${isEditorial ? renderEditorialDashboardBanner(editionPayload) : isKhaos ? `
+          <div class="campaign-dynamic-group-banner">
+            <div class="campaign-dynamic-title">
+              <span class="group-color-dot" style="background:#FFFFFF; width:14px; height:14px;"></span>
+              <div>
+                <strong>KHAOS COLLECTIVE // REVAMPED 20-POST MONOCHROME SYSTEM</strong>
+                <div class="mono muted text-xs">${posts.length} unique 3D chrome sculptures · Custom KHAOS wordmark · KHAOS Display + Montserrat · Editable SVGs &amp; 5 Master Templates</div>
+              </div>
+            </div>
+            <div class="campaign-dynamic-controls">
+              <a href="${esc(currentEditionMeta.lookbookUrl || '/khaos_campaign/overview/')}" target="_blank" class="btn primary">Open Live SVG Customizer &amp; Lookbook ↗</a>
+              <a href="/khaos_campaign/docs/KHAOS_TYPOGRAPHIC_IDENTITY_GUIDE.md" target="_blank" class="btn">Identity Guide</a>
+              <a href="#gallery" class="btn">Back to Gallery</a>
+            </div>
+          </div>
+        ` : currentEditionMeta.isDynamicGroup ? `
           <div class="campaign-dynamic-group-banner">
             <div class="campaign-dynamic-title">
               <span class="group-color-dot" style="background:${currentEditionMeta.groupColor || '#7AE7FF'}; width:14px; height:14px;"></span>
@@ -989,7 +1083,7 @@ export function createCampaignView(app) {
           <div class="campaign-header-title">
             <div class="edition-meta-badge-row">
               <span class="badge api mono">
-                ACTIVE VISUAL DIRECTION
+                ${isEditorial ? 'KHAOS EDITORIAL CAMPAIGN WORKSPACE' : 'ACTIVE VISUAL DIRECTION'}
               </span>
               <span class="mono muted">${esc(currentEditionMeta.chapter)}</span>
               <button type="button" class="btn small danger btn-delete-current-edition" style="margin-left:auto; display:inline-flex; align-items:center; gap:5px; color:#ff5c5c; border-color:rgba(255,92,92,0.35); background:rgba(255,92,92,0.08); font-size:11px;" title="Delete this campaign edition">
@@ -1025,15 +1119,23 @@ export function createCampaignView(app) {
             <div class="control-group">
               <span class="mono muted">VIEW:</span>
               <div class="pill-buttons" role="tablist">
-                <button type="button" class="btn small ${viewMode === 'grid' ? 'active' : ''}" data-view="grid">01 Profile Feed (3-Col)</button>
-                <button type="button" class="btn small ${viewMode === 'timeline' ? 'active' : ''}" data-view="timeline">02 Chronological Flow</button>
-                <button type="button" class="btn small ${viewMode === 'families' ? 'active' : ''}" data-view="families">03 Artwork Families (5)</button>
-                <button type="button" class="btn small ${viewMode === 'direction' ? 'active' : ''}" data-view="direction">04 Visual Direction</button>
-                <button type="button" class="btn small ${viewMode === 'templates' ? 'active' : ''}" data-view="templates">05 Reusable Templates</button>
-                <button type="button" class="btn small ${viewMode === 'logic' ? 'active' : ''}" data-view="logic">06 Design Logic</button>
+                ${isEditorial ? `
+                  <button type="button" class="btn small ${viewMode === 'grid' ? 'active' : ''}" data-view="grid">01 Profile Feed (3-Col)</button>
+                  <button type="button" class="btn small ${viewMode === 'marketing' ? 'active' : ''}" data-view="marketing">02 Marketing Plan &amp; Templates (8)</button>
+                  <button type="button" class="btn small ${viewMode === 'phases' ? 'active' : ''}" data-view="phases">03 Phases &amp; Cards (${posts.length})</button>
+                  <button type="button" class="btn small ${viewMode === 'calendar' ? 'active' : ''}" data-view="calendar">04 Publishing Calendar</button>
+                  <button type="button" class="btn small ${viewMode === 'rules' ? 'active' : ''}" data-view="rules">05 Identity &amp; Rules</button>
+                ` : `
+                  <button type="button" class="btn small ${viewMode === 'grid' ? 'active' : ''}" data-view="grid">01 Profile Feed (3-Col)</button>
+                  <button type="button" class="btn small ${viewMode === 'timeline' ? 'active' : ''}" data-view="timeline">02 Chronological Flow</button>
+                  <button type="button" class="btn small ${viewMode === 'families' ? 'active' : ''}" data-view="families">03 Artwork Families (5)</button>
+                  <button type="button" class="btn small ${viewMode === 'direction' ? 'active' : ''}" data-view="direction">04 Visual Direction</button>
+                  <button type="button" class="btn small ${viewMode === 'templates' ? 'active' : ''}" data-view="templates">05 Reusable Templates</button>
+                  <button type="button" class="btn small ${viewMode === 'logic' ? 'active' : ''}" data-view="logic">06 Design Logic</button>
+                `}
               </div>
             </div>
-            ${viewMode === 'grid' || viewMode === 'timeline' ? `
+            ${(viewMode === 'grid' || viewMode === 'timeline') ? `
             <div class="control-group">
               <span class="mono muted">FRAME:</span>
               <div class="pill-buttons">
@@ -1044,10 +1146,16 @@ export function createCampaignView(app) {
           </div>
         </div>
 
+        ${isEditorial && viewMode === 'grid' ? renderEditorialGridView(editionPayload, currentEditionMeta, aspectMode) : ''}
+        ${isEditorial && viewMode === 'marketing' ? renderEditorialMarketingView(editionPayload, currentEditionMeta) : ''}
+        ${isEditorial && viewMode === 'phases' ? renderEditorialPhasesView(editionPayload, { typeFilter: editorialTypeFilter, statusFilter: editorialStatusFilter, slideState: editorialSlideState }) : ''}
+        ${isEditorial && viewMode === 'calendar' ? renderEditorialCalendarView(editionPayload) : ''}
+        ${isEditorial && viewMode === 'rules' ? renderEditorialRulesView(editionPayload) : ''}
+
         <!-- ========================================== -->
         <!-- VIEW 1: INSTAGRAM PROFILE GRID (3-COL)     -->
         <!-- ========================================== -->
-        ${viewMode === 'grid' ? `
+        ${!isEditorial && viewMode === 'grid' ? `
           <div class="ig-profile-wrapper">
             <!-- Simulated Instagram Profile Header -->
             <div class="ig-profile-header">
@@ -1058,25 +1166,27 @@ export function createCampaignView(app) {
               </div>
               <div class="ig-profile-info">
                 <div class="ig-username-row">
-                  <h1 class="ig-username">rupture.mu</h1>
-                  <span class="ig-badge" title="Underground Collective">UNDERGROUND</span>
+                  <h1 class="ig-username">${isKhaos ? 'khaos.collective' : 'rupture.mu'}</h1>
+                  <span class="ig-badge" title="${isKhaos ? 'KHAOS Techno Collective' : 'Underground Collective'}">${isKhaos ? 'TECHNO COLLECTIVE' : 'UNDERGROUND'}</span>
                   <div class="ig-actions">
                     <button type="button" class="btn small primary ig-follow-btn">Follow</button>
                     <button type="button" class="btn small ig-msg-btn">Message</button>
                   </div>
                 </div>
                 <div class="ig-stats-row">
-                  <span><strong>15</strong> posts</span>
+                  <span><strong>${posts.length}</strong> posts</span>
                   <span><strong>4,850</strong> followers</span>
                   <span><strong>42</strong> following</span>
                 </div>
                 <div class="ig-bio">
-                  <div class="ig-bio-name">RUPTURE</div>
-                  <div class="ig-bio-category mono muted">Underground Techno Collective · Mauritius</div>
+                  <div class="ig-bio-name">${isKhaos ? 'KHAOS COLLECTIVE' : 'RUPTURE'}</div>
+                  <div class="ig-bio-category mono muted">${isKhaos ? 'Underground Electronic Techno · Mauritius' : 'Underground Techno Collective · Mauritius'}</div>
                   <div class="ig-bio-desc">
                     ${currentBio}
                   </div>
-                  <a href="#campaign" class="ig-bio-link">linktr.ee/rupture.mu</a>
+                  ${isKhaos
+                    ? '<a href="/khaos_campaign/overview/" target="_blank" class="ig-bio-link">Interactive 20-Post SVG Lookbook &amp; Live Customizer ↗</a>'
+                    : '<a href="#campaign" class="ig-bio-link">linktr.ee/rupture.mu</a>'}
                 </div>
               </div>
             </div>
@@ -1144,8 +1254,10 @@ export function createCampaignView(app) {
                       </div>
                       <div class="ig-overlay-actions">
                         <button type="button" class="btn small primary ig-inspect-btn">Inspect Post</button>
-                        <button type="button" class="btn small ig-swap-btn" data-swap-post-id="${p.id}" title="Swap with another random artwork from this batch">🔀 Swap</button>
-                        <button type="button" class="btn small ig-reroll-btn" data-reroll-post-id="${p.id}" title="Re-roll composition & camera perspective while keeping family and material">🎲 Re-roll</button>
+                        ${!isKhaos ? `
+                          <button type="button" class="btn small ig-swap-btn" data-swap-post-id="${p.id}" title="Swap with another random artwork from this batch">🔀 Swap</button>
+                          <button type="button" class="btn small ig-reroll-btn" data-reroll-post-id="${p.id}" title="Re-roll composition & camera perspective while keeping family and material">🎲 Re-roll</button>
+                        ` : ''}
                       </div>
                     </div>
                   </div>
@@ -1410,7 +1522,63 @@ export function createCampaignView(app) {
         <!-- ========================================== -->
         <!-- VIEW 5: REUSABLE TEMPLATES SHOWCASE       -->
         <!-- ========================================== -->
-        ${viewMode === 'templates' ? `
+        ${viewMode === 'templates' ? (isKhaos ? `
+          <div class="templates-showcase">
+            <div class="template-section">
+              <div class="template-header">
+                <span class="mono muted">DELIVERABLE D // 5 EDITABLE MASTER COMPOSITIONS</span>
+                <h3>01 / Five Composition Approaches (Template A–E · Editable .SVG)</h3>
+                <p>Reusable vector masters matching KHAOS typography (KHAOS Display + Montserrat 300/400/500 + extended geometric KHAOS wordmark). Open in Illustrator, Figma, or the Live SVG Customizer to update dates, artists, and venues without rebuilding layouts.</p>
+              </div>
+              <div class="template-grid">
+                ${[
+                  { file: 'Template_A_Minimal_Editorial', title: 'TEMPLATE A — MINIMAL EDITORIAL', sub: 'Wide-tracked Montserrat Light copy in generous void pocket · artwork dominant' },
+                  { file: 'Template_B_Oversized_Typography', title: 'TEMPLATE B — OVERSIZED TYPOGRAPHY', sub: 'Extended KHAOS chrome wordmark + oversized KHAOS Display centerpiece' },
+                  { file: 'Template_C_Asymmetric_Layout', title: 'TEMPLATE C — ASYMMETRIC LAYOUT', sub: 'Left-edge structural stack paired against right sculptural sweeps' },
+                  { file: 'Template_D_Central_Typography', title: 'TEMPLATE D — CENTRAL TYPOGRAPHY', sub: 'Symmetrical portal framing inside radial chrome voids' },
+                  { file: 'Template_E_Technical_Poster', title: 'TEMPLATE E — TECHNICAL POSTER', sub: 'Hairline registration framing + tech spec tables / 2×2 lineup grid' }
+                ].map(t => `
+                  <div class="template-card">
+                    <img src="/khaos_campaign/templates/${t.file}.svg" alt="${esc(t.title)}" style="background:#000000;">
+                    <div class="template-meta">
+                      <div class="mono bold">${esc(t.title)}</div>
+                      <div class="mono muted">${esc(t.sub)}</div>
+                      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <a href="/khaos_campaign/templates/${t.file}.svg" download="${t.file}.svg" class="btn small">Download .SVG</a>
+                        <a href="/khaos_campaign/overview/" target="_blank" class="btn small primary">Customize Live ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="template-section">
+              <div class="template-header">
+                <span class="mono muted">MASTER BRAND ASSETS</span>
+                <h3>02 / Standalone Geometric KHAOS Vector Wordmarks</h3>
+                <p>Precision vector mark (<code>972 × 130</code> ratio) with pinched-waist K, wide H, crossbarless chevron Λ, and squircle O/S.</p>
+              </div>
+              <div class="template-grid">
+                ${[
+                  { id: 'chrome', label: 'CHROME SPECULAR WORDMARK' },
+                  { id: 'white', label: 'SOLID WHITE FOOTER MARK' },
+                  { id: 'outline', label: 'WIREFRAME OUTLINE VARIANT' }
+                ].map(w => `
+                  <div class="template-card">
+                    <div style="background:#000000; padding:42px 24px; border-bottom:1px solid var(--line); display:grid; place-items:center;">
+                      <img src="/khaos_campaign/assets/khaos_wordmark_${w.id}.svg" alt="${esc(w.label)}" style="width:100%; height:auto;">
+                    </div>
+                    <div class="template-meta">
+                      <div class="mono bold">${esc(w.label)}</div>
+                      <a href="/khaos_campaign/assets/khaos_wordmark_${w.id}.svg" download="khaos_wordmark_${w.id}.svg" class="btn small">Download .SVG</a>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        ` : `
           <div class="templates-showcase">
             <div class="template-section">
               <div class="template-header">
@@ -1498,7 +1666,7 @@ export function createCampaignView(app) {
               </div>
             </div>
           </div>
-        ` : ''}
+        `) : ''}
 
         <!-- ========================================== -->
         <!-- VIEW 6: DESIGN LOGIC & SYSTEM ARCHITECTURE -->
@@ -1562,7 +1730,7 @@ export function createCampaignView(app) {
     }
 
     // Bind event listeners
-    bindEvents(el, posts, man, fams);
+    bindEvents(el, posts, man, fams, editionPayload);
   }
 
   function updateBuilderResult(fams) {
@@ -1995,7 +2163,89 @@ export function createCampaignView(app) {
     }
   }
 
-  function bindEvents(el, posts, man, fams) {
+  function bindEvents(el, posts, man, fams, editionPayload = {}) {
+    const currentEditionMeta = (man?.editions || []).find(e => e.id === activeEditionId) || man?.editions?.[0] || {};
+    const isEditorial = Boolean(currentEditionMeta?.isTransmission01 || currentEditionMeta?.campaignKind === 'editorial-planner');
+
+    if (isEditorial) {
+      el.querySelectorAll('[data-t01-type]').forEach((b) => {
+        b.addEventListener('click', () => {
+          editorialTypeFilter = b.dataset.t01Type || 'ALL';
+          render();
+        });
+      });
+      el.querySelectorAll('[data-t01-status]').forEach((b) => {
+        b.addEventListener('click', () => {
+          editorialStatusFilter = b.dataset.t01Status || 'ALL';
+          render();
+        });
+      });
+      el.querySelectorAll('[data-t01-slide-target]').forEach((b) => {
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          editorialSlideState[b.dataset.t01SlideTarget] = Number(b.dataset.slideIdx) || 0;
+          render();
+        });
+      });
+      el.querySelectorAll('[data-t01-inline-status]').forEach((sel) => {
+        sel.addEventListener('click', (e) => e.stopPropagation());
+        sel.addEventListener('change', (e) => {
+          e.stopPropagation();
+          saveEditorialItem(activeEditionId, sel.dataset.t01Kind || 'post', sel.dataset.t01InlineStatus, { status: sel.value });
+        });
+      });
+      el.querySelectorAll('[data-t01-inline-date]').forEach((inp) => {
+        inp.addEventListener('click', (e) => e.stopPropagation());
+        const commitDate = () => {
+          const val = inp.value.trim();
+          if (val) saveEditorialItem(activeEditionId, inp.dataset.t01Kind || 'post', inp.dataset.t01InlineDate, { publishDate: val, timing: val });
+        };
+        inp.addEventListener('change', commitDate);
+      });
+
+      const findEditorialItem = (id, kind) => {
+        const list = kind === 'supporting' ? (editionPayload.supportingContent || []) : (editionPayload.posts || posts || []);
+        return list.find((x) => x.id === id);
+      };
+
+      el.querySelectorAll('[data-t01-inspect]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.t01Inspect;
+          const kind = btn.dataset.t01Kind || 'post';
+          const item = findEditorialItem(id, kind);
+          if (item) {
+            openEditorialModal({
+              item,
+              kind,
+              editionId: activeEditionId,
+              editionTitle: currentEditionMeta.title,
+              slideIndex: editorialSlideState[id] || 0,
+              onSave: (edId, k, itemId, patch) => saveEditorialItem(edId, k, itemId, patch, true)
+            });
+          }
+        });
+      });
+
+      el.querySelectorAll('.t01-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('button, select, input, a')) return;
+          const id = card.dataset.t01Id;
+          const kind = card.dataset.t01Kind || 'post';
+          const item = findEditorialItem(id, kind);
+          if (item) {
+            openEditorialModal({
+              item,
+              kind,
+              editionId: activeEditionId,
+              editionTitle: currentEditionMeta.title,
+              slideIndex: editorialSlideState[id] || 0,
+              onSave: (edId, k, itemId, patch) => saveEditorialItem(edId, k, itemId, patch, true)
+            });
+          }
+        });
+      });
+    }
     // Edition selector dropdown
     const selectEdition = el.querySelector('#select-edition');
     if (selectEdition) {
@@ -2067,6 +2317,7 @@ export function createCampaignView(app) {
     // Aspect ratio switchers
     el.querySelectorAll('[data-aspect]').forEach(btn => {
       btn.addEventListener('click', () => {
+        userPickedAspect = true;
         aspectMode = btn.dataset.aspect;
         render();
       });
@@ -2238,13 +2489,18 @@ export function createCampaignView(app) {
                 ${showCropGuide ? 'Hide 1:1 Safe Crop Guide' : 'Show 1:1 Safe Crop Guide'}
               </button>
             ` : ''}
-            <button type="button" class="btn small ig-stage-swap-btn" data-swap-post-id="${post.id}" title="Swap with another random artwork from current batch">
-              🔀 Swap Artwork
-            </button>
-            <button type="button" class="btn small ig-stage-reroll-btn" data-reroll-post-id="${post.id}" title="Re-roll composition/angle while preserving family & material">
-              🎲 Re-roll Comp
-            </button>
+            ${!currentEditionMeta.isRevampedKhaos ? `
+              <button type="button" class="btn small ig-stage-swap-btn" data-swap-post-id="${post.id}" title="Swap with another random artwork from current batch">
+                🔀 Swap Artwork
+              </button>
+              <button type="button" class="btn small ig-stage-reroll-btn" data-reroll-post-id="${post.id}" title="Re-roll composition/angle while preserving family & material">
+                🎲 Re-roll Comp
+              </button>
+            ` : `
+              <a href="/khaos_campaign/overview/" target="_blank" class="btn small primary">Open Live SVG Customizer ↗</a>
+            `}
             <div class="download-group">
+              ${post.editableSvgUrl ? `<a href="${esc(post.editableSvgUrl)}" download="${post.fileStem}.svg" class="btn small">Download Editable .SVG</a>` : ''}
               <a href="${dlJpg}" download="${post.fileStem}.jpg" class="btn small btn-dl-jpg">Download 4:5 JPG</a>
               <a href="${dlPng}" download="${post.fileStem}.png" class="btn small primary btn-dl-png">Download 4:5 PNG</a>
               ${isReel && dlReelJpg ? `
@@ -2300,14 +2556,16 @@ export function createCampaignView(app) {
           <div class="modal-section modal-artwork-section">
             <div class="modal-artwork-provenance-header">
               <span class="mono muted">APPROVED MASTER ARTWORK PROVENANCE:</span>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="btn small ig-modal-swap-btn" id="btn-modal-swap-artwork" data-swap-post-id="${post.id}" title="Select a different random artwork from current batch">
-                  <span class="swap-icon">🔀</span> Swap Art
-                </button>
-                <button type="button" class="btn small ig-modal-reroll-btn" data-reroll-post-id="${post.id}" title="Re-roll composition & angle while keeping family & material">
-                  <span class="reroll-icon">🎲</span> Re-roll Comp
-                </button>
-              </div>
+              ${!currentEditionMeta.isRevampedKhaos ? `
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn small ig-modal-swap-btn" id="btn-modal-swap-artwork" data-swap-post-id="${post.id}" title="Select a different random artwork from current batch">
+                    <span class="swap-icon">🔀</span> Swap Art
+                  </button>
+                  <button type="button" class="btn small ig-modal-reroll-btn" data-reroll-post-id="${post.id}" title="Re-roll composition/angle while preserving family & material">
+                    <span class="reroll-icon">🎲</span> Re-roll Comp
+                  </button>
+                </div>
+              ` : ''}
             </div>
             <div class="art-ref-box">
               <img src="/artworks/masters/${post.artwork}" alt="${esc(post.artworkTitle)}" class="art-ref-thumb">
