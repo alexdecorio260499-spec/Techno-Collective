@@ -1,0 +1,89 @@
+{
+  "collective": "KHAOS",
+  "logos": [
+    {
+      "id": "01",
+      "slug": "KHAOS_Logo_01_Fractured_Monolith",
+      "name": "01 // THE FRACTURED MONOLITH",
+      "subtitle": "Split-K Tectonic Emblem",
+      "vibe": "Brutalist \u00b7 Industrial \u00b7 Architectural",
+      "story": "A monolithic geometric K cleaved cleanly across an 18\u00b0 oblique fault line \u2014 the upper blade hovers detached above a grounded concrete stem. Reads instantly at 24px (IG avatar) and hits like concrete at 10m.",
+      "bestFor": "Primary collective avatar, concrete stencils, wristbands, & Fracture/Monolith posters",
+      "recommended": true,
+      "markSvgUrl": "/logos/KHAOS_Logo_01_Fractured_Monolith_mark.svg",
+      "markChromeUrl": "/logos/KHAOS_Logo_01_Fractured_Monolith_mark_chrome.svg",
+      "lockupSvgUrl": "/logos/KHAOS_Logo_01_Fractured_Monolith_lockup.svg",
+      "lockupChromeUrl": "/logos/KHAOS_Logo_01_Fractured_Monolith_lockup_chrome.svg"
+    },
+    {
+      "id": "02",
+      "slug": "KHAOS_Logo_02_Event_Horizon",
+      "name": "02 // THE EVENT HORIZON",
+      "subtitle": "Orbital Chrome Portal & Frequency Core",
+      "vibe": "Hypnotic \u00b7 Circular \u00b7 Edition G4 DNA",
+      "story": "Directly translates KHAOS's iconic Edition G4 circular chrome portals into a pure vector emblem: opposing counter-phase orbital arcs framing an inner K frequency vector and twin phase nodes.",
+      "bestFor": "Vinyl center labels, motion Reel portal intros (Post 01), & IG circular profile avatar",
+      "recommended": true,
+      "markSvgUrl": "/logos/KHAOS_Logo_02_Event_Horizon_mark.svg",
+      "markChromeUrl": "/logos/KHAOS_Logo_02_Event_Horizon_mark_chrome.svg",
+      "lockupSvgUrl": "/logos/KHAOS_Logo_02_Event_Horizon_lockup.svg",
+      "lockupChromeUrl": "/logos/KHAOS_Logo_02_Event_Horizon_lockup_chrome.svg"
+    },
+    {
+      "id": "03",
+      "slug": "KHAOS_Logo_03_Tectonic_Sigil",
+      "name": "03 // THE TECTONIC SIGIL",
+      "subtitle": "Symmetrical Dual-K Hourglass Crest",
+      "vibe": "Occult-Industrial \u00b7 Monumental \u00b7 Symmetrical",
+      "story": "Two razor-sharp K chevrons mirrored around a hollow obsidian diamond core. Symmetrical, monumental, and immediately recognizable as a heavy Berlin techno label crest or back-of-hoodie emblem.",
+      "bestFor": "Heavyweight black merch, stage projection backdrop, DJ booth flag, & album sleeves",
+      "recommended": false,
+      "markSvgUrl": "/logos/KHAOS_Logo_03_Tectonic_Sigil_mark.svg",
+      "markChromeUrl": "/logos/KHAOS_Logo_03_Tectonic_Sigil_mark_chrome.svg",
+      "lockupSvgUrl": "/logos/KHAOS_Logo_03_Tectonic_Sigil_lockup.svg",
+      "lockupChromeUrl": "/logos/KHAOS_Logo_03_Tectonic_Sigil_lockup_chrome.svg"
+    },
+    {
+      "id": "04",
+      "slug": "KHAOS_Logo_04_Frequency_Rupture",
+      "name": "04 // THE FREQUENCY RUPTURE",
+      "subtitle": "Phase-Shift Standing Wave Emblem",
+      "vibe": "Minimalist \u00b7 Modular \u00b7 142 BPM Pulse",
+      "story": "Five staggered architectural bars sheared across a single diagonal interference slash \u2014 evoking raw modular synthesis, sub-bass pressure, and breaking predictable patterns without relying on literal letters.",
+      "bestFor": "Sound-system branding, modular live sets, minimalist stickers & cassette/vinyl spines",
+      "recommended": false,
+      "markSvgUrl": "/logos/KHAOS_Logo_04_Frequency_Rupture_mark.svg",
+      "markChromeUrl": "/logos/KHAOS_Logo_04_Frequency_Rupture_mark_chrome.svg",
+      "lockupSvgUrl": "/logos/KHAOS_Logo_04_Frequency_Rupture_lockup.svg",
+      "lockupChromeUrl": "/logos/KHAOS_Logo_04_Frequency_Rupture_lockup_chrome.svg"
+    },
+    {
+      "id": "05",
+      "slug": "KHAOS_Logo_05_Liquid_Dagger",
+      "name": "05 // THE LIQUID DAGGER",
+      "subtitle": "High-Contrast Couture Chrome Star",
+      "vibe": "Avant-Garde \u00b7 High-Fashion Underground \u00b7 Dark Elegance",
+      "story": "A concave 4-point sculpted metallic blade pierced by an asymmetric razor slash \u2014 pairs effortlessly with KHAOS Liquid Blade typography for an elevated 032c / European couture-underground aura.",
+      "bestFor": "Fashion capsules, chrome jewelry/keychains, editorial lookbooks & VIP-free passes",
+      "recommended": false,
+      "markSvgUrl": "/logos/KHAOS_Logo_05_Liquid_Dagger_mark.svg",
+      "markChromeUrl": "/logos/KHAOS_Logo_05_Liquid_Dagger_mark_chrome.svg",
+      "lockupSvgUrl": "/logos/KHAOS_Logo_05_Liquid_Dagger_lockup.svg",
+      "lockupChromeUrl": "/logos/KHAOS_Logo_05_Liquid_Dagger_lockup_chrome.svg"
+    },
+    {
+      "id": "06",
+      "slug": "KHAOS_Logo_06_Industrial_Seal",
+      "name": "06 // THE INDUSTRIAL SEAL",
+      "subtitle": "Octagonal Collective Authentication Stamp",
+      "vibe": "Contraband White-Label \u00b7 Technical \u00b7 Authentic",
+      "story": "Chamfered octagonal modular housing enclosing an interlocked K\u00b7H ligature with split stencil gates \u2014 engineered as an official Mauritius underground record-label stamp & ticket verification seal.",
+      "bestFor": "Advance ticket passes, door hand-stamps, vinyl catalog stamps & poster corner marks",
+      "recommended": false,
+      "markSvgUrl": "/logos/KHAOS_Logo_06_Industrial_Seal_mark.svg",
+      "markChromeUrl": "/logos/KHAOS_Logo_06_Industrial_Seal_mark_chrome.svg",
+      "lockupSvgUrl": "/logos/KHAOS_Logo_06_Industrial_Seal_lockup.svg",
+      "lockupChromeUrl": "/logos/KHAOS_Logo_06_Industrial_Seal_lockup_chrome.svg"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="logo_06_white_chrome" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="24%" stop-color="#DCE3EE"/>
+      <stop offset="48%" stop-color="#6F7888"/>
+      <stop offset="60%" stop-color="#F8FAFC"/>
+      <stop offset="80%" stop-color="#9BA5B6"/>
+      <stop offset="100%" stop-color="#E8EEF6"/>
+    </linearGradient>
+    <linearGradient id="logo_06_white_sheen" x1="0%" y1="0%" x2="100%" y2="25%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#7AE7FF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#C8D2E0" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  
+  <g fill="#FFFFFF">
+    <!-- Outer chamfered octagonal frame with top/bottom stencil breaks -->
+    <path d="M 164,68 H 236 V 92 H 174 L 92,174 V 338 L 174,420 H 236 V 444 H 164 L 68,348 V 164 Z"/>
+    <path d="M 276,68 H 348 L 444,164 V 348 L 348,444 H 276 V 420 H 338 L 420,338 V 174 L 338,92 H 276 Z"/>
+    <!-- Interlocked architectural K-H core inside octagon -->
+    <polygon points="150,154 186,154 186,358 150,358"/>
+    <polygon points="196,242 292,154 342,154 232,256 342,358 292,358 196,270"/>
+    <polygon points="326,154 362,154 362,358 326,358"/>
+    <!-- Precision coordinate notch bars -->
+    <rect x="248" y="68" width="16" height="24" fill="#7AE7FF"/>
+    <rect x="248" y="420" width="16" height="24" fill="#7AE7FF"/>
+  </g>
+</svg>

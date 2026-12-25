@@ -1395,6 +1395,46 @@ def generate_full_html():
         } for p in all_posts
     ])
     foundry_json = json.dumps(FOUNDRY_FONTS)
+    logos_manifest_path = os.path.join(ROOT, "public", "logos", "khaos_logos_manifest.json")
+    logos_list = []
+    if os.path.exists(logos_manifest_path):
+        with open(logos_manifest_path, "r", encoding="utf-8") as lf:
+            logos_list = json.load(lf).get("logos", [])
+    logos_json = json.dumps(logos_list)
+    renders_3d_json = json.dumps([
+        {
+            "id": "3D-01",
+            "title": "01 // THE FRACTURED MONOLITH (3D)",
+            "subtitle": "Cleaved Brushed-Titanium & Molten Chrome K",
+            "vibe": "Brutalist · Architectural · Tectonic Fault Line",
+            "notes": "3D molten titanium realization of Concept 01 — 18° oblique fault line with crisp icy-blue internal refraction. Built for the @khaos.collective avatar and Post 01 animated intro.",
+            "img": "/logos/renders/khaos_logo_3d_01_fractured_monolith.jpg"
+        },
+        {
+            "id": "3D-02",
+            "title": "02 // THE EVENT HORIZON (3D)",
+            "subtitle": "Orbital Chrome Portal Ring + Chiseled K Core",
+            "vibe": "Hypnotic · Circular · Edition G4 Portal DNA",
+            "notes": "Opposing razor-tapered liquid chrome crescent arcs wrapping an inner chiseled K monolith. Naturally fits circular IG avatars, 12-inch vinyl labels, and animated orbital motion.",
+            "img": "/logos/renders/khaos_logo_3d_02_event_horizon.jpg"
+        },
+        {
+            "id": "3D-03",
+            "title": "03 // THE TECTONIC SIGIL (3D)",
+            "subtitle": "Symmetrical Dual-K Chiseled Platinum Crest",
+            "vibe": "Occult-Industrial · Monumental · Symmetrical",
+            "notes": "Pure minimalist symmetry — mirrored razor platinum wings enclosing a hollow central diamond void. Iconic Berlin techno label crest for merch, stage visuals, and vinyl sleeves.",
+            "img": "/logos/renders/khaos_logo_3d_03_tectonic_sigil.jpg"
+        },
+        {
+            "id": "3D-04",
+            "title": "04 // THE LIQUID DAGGER (3D)",
+            "subtitle": "Couture Molten-Chrome Astroid + Stiletto Blade",
+            "vibe": "Avant-Garde · Dark Luxury · 032c / Mugler",
+            "notes": "Razor-sharp 4-point concave liquid mercury star pierced diagonally by a polished silver blade. Pairs directly with KHAOS Liquid Blade typography for fashion-grade underground drops.",
+            "img": "/logos/renders/khaos_logo_3d_04_liquid_dagger.jpg"
+        }
+    ])
     
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -1783,23 +1823,119 @@ def generate_full_html():
       gap: 16px;
       margin-top: 14px;
     }}
+
+    /* KHAOS LOGO STUDIO */
+    .logo-3d-grid {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }}
+    @media (max-width: 1120px) {{ .logo-3d-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+    @media (max-width: 600px) {{ .logo-3d-grid {{ grid-template-columns: 1fr; }} }}
+    .logo-3d-card {{
+      background: #0a0c11;
+      border: 1px solid #222938;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }}
+    .logo-3d-card:hover {{ transform: translateY(-3px); border-color: rgba(122,231,255,0.5); }}
+    .logo-3d-stage {{
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #000;
+      cursor: pointer;
+      overflow: hidden;
+    }}
+    .logo-3d-stage img {{ width: 100%; height: 100%; object-fit: cover; display: block; }}
+    .logo-3d-avatar-pip {{
+      position: absolute; bottom: 12px; right: 12px;
+      width: 52px; height: 52px; border-radius: 50%;
+      padding: 2px; background: linear-gradient(135deg, #fff, #7ae7ff);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.8);
+    }}
+    .logo-3d-avatar-pip img {{ width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #000; }}
+    .logo-3d-body {{ padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }}
+    .logo-vector-toolbar {{
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 14px 18px; background: #0a0c12;
+      border: 1px solid rgba(122,231,255,0.28); border-radius: 6px; margin-bottom: 22px;
+    }}
+    .logo-vector-grid {{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 42px;
+    }}
+    @media (max-width: 980px) {{ .logo-vector-grid {{ grid-template-columns: 1fr; }} }}
+    .logo-vec-card {{
+      background: #0b0e14;
+      border: 1px solid #202634;
+      border-radius: 6px;
+      padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }}
+    .logo-vec-card.is-rec {{ border-color: rgba(122,231,255,0.45); }}
+    .logo-vec-head {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }}
+    .logo-vec-preview {{
+      display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center;
+      padding: 16px; border-radius: 5px; border: 1px solid #1d2230; background: #000;
+      min-height: 186px; transition: background 0.2s ease;
+    }}
+    @media (max-width: 600px) {{ .logo-vec-preview {{ grid-template-columns: 1fr; justify-items: center; }} }}
+    .logo-vec-preview.ctx-bone {{ background: #eae8e2; border-color: #c8c4b8; }}
+    .logo-vec-preview.ctx-bone img.logo-mark-img,
+    .logo-vec-preview.ctx-bone img.logo-lock-img {{ filter: invert(1) contrast(1.1); }}
+    .logo-vec-preview.ctx-avatar {{ background: #050608; grid-template-columns: 120px 1fr; }}
+    .logo-vec-preview.ctx-avatar .logo-mark-box {{
+      width: 96px; height: 96px; border-radius: 50%; padding: 3px;
+      background: linear-gradient(135deg, #fff, #7ae7ff); display: flex; align-items: center; justify-content: center;
+    }}
+    .logo-vec-preview.ctx-avatar .logo-mark-box img {{
+      width: 100%; height: 100%; border-radius: 50%; background: #000; padding: 14px; object-fit: contain;
+    }}
+    .logo-vec-preview.ctx-vinyl {{
+      background: radial-gradient(circle at 86px 50%, #090b0f 0 42px, #191d26 43px 44px, #050608 45px 70px, #12161f 71px 72px, #040507 73px 100%);
+    }}
+    .logo-vec-preview.ctx-vinyl .logo-mark-box {{
+      width: 118px; height: 118px; border-radius: 50%; background: #06070a;
+      border: 2px solid #2c3342; padding: 20px; position: relative; margin: 0 auto;
+    }}
+    .logo-vec-preview.ctx-vinyl .logo-mark-box::after {{
+      content: ''; position: absolute; width: 10px; height: 10px; border-radius: 50%;
+      background: #000; border: 1px solid #444d5e; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }}
+    .logo-vec-preview.ctx-merch {{
+      background: radial-gradient(circle at 50% 45%, #16181e 0%, #0b0c0f 70%);
+      border-style: dashed; border-color: #2f3545;
+    }}
+    .logo-mark-box {{ width: 136px; height: 136px; display: flex; align-items: center; justify-content: center; background: #000; border: 1px solid rgba(255,255,255,0.08); padding: 12px; }}
+    .logo-vec-preview.ctx-bone .logo-mark-box {{ background: #eae8e2; border-color: rgba(0,0,0,0.12); }}
+    .logo-mark-img {{ width: 100%; height: 100%; object-fit: contain; display: block; }}
+    .logo-lock-img {{ width: 100%; height: auto; max-height: 116px; object-fit: contain; display: block; }}
+    .logo-dl-row {{ display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07); }}
+    .logo-dl-row a {{ text-decoration: none; }}
   </style>
 </head>
 <body>
 
   <header class="board-header">
     <div class="brand-wrap">
-      <span class="brand-mark">KHAOS // TYPOGRAPHY LAB</span>
-      <span class="brand-title">Original Type Foundry &amp; Editorial Board</span>
-      <span class="brand-badge">6 PROPRIETARY .TTF FONTS</span>
+      <span class="brand-mark">KHAOS // BRAND LAB</span>
+      <span class="brand-title">Logo Studio, Original Type Foundry &amp; Editorial Board</span>
+      <span class="brand-badge">6 LOGOS · 6 .TTF FONTS</span>
     </div>
     
     <div class="nav-controls">
-      <button type="button" class="chip-btn cyan active" data-filter-dir="FOUNDRY">★ KHAOS FOUNDRY (6)</button>
+      <button type="button" class="chip-btn cyan active" data-filter-dir="LOGOS">✦ LOGO LAB (6+4)</button>
+      <button type="button" class="chip-btn" data-filter-dir="FOUNDRY">★ FONT FOUNDRY (6)</button>
       <button type="button" class="chip-btn" data-filter-dir="ALL">ALL POSTERS (24)</button>
-      <button type="button" class="chip-btn" data-filter-dir="A">DIR A · BRUTALIST</button>
-      <button type="button" class="chip-btn" data-filter-dir="B">DIR B · LUXURY</button>
-      <button type="button" class="chip-btn" data-filter-dir="C">DIR C · PRINT</button>
+      <button type="button" class="chip-btn" data-filter-dir="A">DIR A</button>
+      <button type="button" class="chip-btn" data-filter-dir="B">DIR B</button>
+      <button type="button" class="chip-btn" data-filter-dir="C">DIR C</button>
       <button type="button" class="chip-btn" data-filter-view="matrix">MATRIX</button>
       <a href="/transmission01/overview/" target="_blank" class="home-link" style="color:var(--cyan); border-color:rgba(122,231,255,0.4);">T01 Customizer ↗</a>
       <a href="/#campaign" class="home-link">← RUPTURE Studio</a>
@@ -1811,36 +1947,71 @@ def generate_full_html():
     <!-- Intro Banner -->
     <div class="intro-banner">
       <div>
-        <div class="intro-kicker">KHAOS Proprietary Type Foundry // 100% Original Owned Typefaces</div>
-        <h1 class="intro-title">6 Bespoke KHAOS Typefaces — Built Exclusively for Our Identity</h1>
+        <div class="intro-kicker">KHAOS Identity Foundry // Proprietary Logos &amp; Custom Typefaces</div>
+        <h1 class="intro-title">Original KHAOS Logos &amp; 6 Proprietary Typefaces</h1>
         <p class="intro-desc">
-          Inspired by <strong>KHAOS Architectural</strong> (<code>KHAOS-Display.ttf</code>), we compiled <strong>5 brand-new proprietary TrueType (.ttf) fonts</strong> owned exclusively by KHAOS: 
-          <strong>Monolith</strong>, <strong>Fracture</strong>, <strong>Liquid Blade</strong>, <strong>Signal</strong>, and <strong>Vortex</strong>.
-          Test any headline live below, download installable <code>.TTF</code> files for Illustrator/Premiere/After Effects, or apply any font straight to all 15 Transmission 01 posters.
+          Built exclusively for <strong>KHAOS (Mauritius Underground Techno Collective)</strong> — zero stock icons, zero generic EDM clichés.
+          Explore <strong>6 scalable production vector .SVG logo systems</strong> (Symbol + Full Wordmark Lockup) paired with <strong>4 sculptural 3D liquid-chrome renders</strong>, plus <strong>6 proprietary .TTF typefaces</strong> ready to download or apply live across Transmission 01.
         </p>
       </div>
       <div class="intro-stats">
         <div class="stat-box">
+          <span class="stat-label">LOGO SYSTEMS</span>
+          <span class="stat-val" style="color:var(--cyan);">6 SVG + 4 3D</span>
+        </div>
+        <div class="stat-box">
           <span class="stat-label">OWNED .TTF FONTS</span>
-          <span class="stat-val" style="color:var(--cyan);">6 PROPRIETARY</span>
+          <span class="stat-val">6 PROPRIETARY</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">LAB POSTERS</span>
           <span class="stat-val" id="lab-active-count">24 POSTERS</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">CAMPAIGN DATE</span>
+          <span class="stat-label">TRANSMISSION 01</span>
           <span class="stat-val">12.03.2027</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-label">LINEUP FOCUS</span>
-          <span class="stat-val">6 ACTS · 10 ARTISTS</span>
         </div>
       </div>
     </div>
 
-    <!-- FLAGSHIP SECTION: KHAOS ORIGINAL TYPE FOUNDRY (DEFAULT VISIBLE) -->
-    <section class="dir-section" data-dir-section="FOUNDRY" id="foundry-section">
+    <!-- FLAGSHIP SECTION 0: KHAOS LOGO LAB (6 VECTOR SYSTEMS + 4 3D CHROME RENDERS) -->
+    <section class="dir-section" data-dir-section="LOGOS" id="logos-section">
+      <div class="section-header" style="margin-top:0;">
+        <div>
+          <h2 class="section-title">01 // SCULPTURAL 3D LIQUID-CHROME LOGO CONCEPTS (AVATAR &amp; HERO MOTION READY)</h2>
+          <p class="intro-desc" style="font-size:12px; margin-top:2px;">Studio 3D molten-chrome realizations of KHAOS's core marks (with circular IG avatar preview inset). Click any render to inspect full-size or download.</p>
+        </div>
+        <span class="section-sub">4 STUDIO 3D RENDERS · 1:1</span>
+      </div>
+
+      <div class="logo-3d-grid" id="logo-3d-grid"></div>
+
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">02 // 6 PRODUCTION VECTOR .SVG LOGO SYSTEMS (SYMBOL + WORDMARK LOCKUP)</h2>
+          <p class="intro-desc" style="font-size:12px; margin-top:2px;">Mathematically crisp vector .SVGs engineered to scale from 24px IG avatars and wristbands up to stage backdrops, 12" vinyl labels, and heavyweight merch.</p>
+        </div>
+        <span class="section-sub">LIVE CONTEXT SIMULATOR</span>
+      </div>
+
+      <div class="logo-vector-toolbar">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span class="tester-field-lbl" style="margin:0; margin-right:6px;">Preview Surface / Application:</span>
+          <button type="button" class="chip-btn active" data-logo-ctx="chrome">Specular Chrome</button>
+          <button type="button" class="chip-btn" data-logo-ctx="white">Pure White Stamp</button>
+          <button type="button" class="chip-btn" data-logo-ctx="bone">Bone Print (Inverted)</button>
+          <button type="button" class="chip-btn" data-logo-ctx="avatar">IG Avatar Ring</button>
+          <button type="button" class="chip-btn" data-logo-ctx="vinyl">12" Vinyl Label</button>
+          <button type="button" class="chip-btn" data-logo-ctx="merch">Black Hoodie Merch</button>
+        </div>
+        <span style="font-family:var(--mono); font-size:11px; color:var(--muted);">Click any Download .SVG button for Illustrator / Figma / Premiere</span>
+      </div>
+
+      <div class="logo-vector-grid" id="logo-vector-grid"></div>
+    </section>
+
+    <!-- FLAGSHIP SECTION 1: KHAOS ORIGINAL TYPE FOUNDRY -->
+    <section class="dir-section" data-dir-section="FOUNDRY" id="foundry-section" style="display:none;">
       <div class="foundry-tester">
         <div class="section-header" style="margin-top:0; margin-bottom:16px;">
           <div>
@@ -2212,8 +2383,112 @@ def generate_full_html():
   <script>
     const postsData = {posts_json};
     const foundryFonts = {foundry_json};
+    const logoSystems = {logos_json};
+    const logo3DRenders = {renders_3d_json};
     const postSVGs = {{}};
     let currentModalPostId = null;
+
+    // ---------- INTERACTIVE KHAOS LOGO STUDIO ----------
+    let currentLogoCtx = 'chrome';
+
+    function renderLogo3DGrid() {{
+      const el = document.getElementById('logo-3d-grid');
+      if (!el) return;
+      el.innerHTML = logo3DRenders.map((r) => `
+        <article class="logo-3d-card">
+          <div class="logo-3d-stage" onclick="inspect3DLogo('${{r.id}}')">
+            <img src="${{r.img}}" alt="${{r.title}}" loading="lazy">
+            <div class="logo-3d-avatar-pip" title="Circular IG Avatar Preview"><img src="${{r.img}}" alt=""></div>
+          </div>
+          <div class="logo-3d-body">
+            <span class="post-id-tag">${{r.title}}</span>
+            <div class="post-name" style="margin:0;">${{r.subtitle}}</div>
+            <div class="post-concept" style="flex:1;">${{r.vibe}}</div>
+            <div class="post-card-actions">
+              <button type="button" class="chip-btn" onclick="inspect3DLogo('${{r.id}}')">Inspect 3D</button>
+              <a class="chip-btn cyan active" style="text-decoration:none; text-align:center;" href="${{r.img}}" download="${{r.id.toLowerCase()}}_khaos.jpg">Download .JPG ↓</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }}
+
+    function renderLogoVectorGrid() {{
+      const el = document.getElementById('logo-vector-grid');
+      if (!el) return;
+      const useChrome = (currentLogoCtx === 'chrome');
+      el.innerHTML = logoSystems.map((lg) => {{
+        const markSrc = useChrome ? lg.markChromeUrl : lg.markSvgUrl;
+        const lockSrc = useChrome ? lg.lockupChromeUrl : lg.lockupSvgUrl;
+        return `
+          <article class="logo-vec-card ${{lg.recommended ? 'is-rec' : ''}}">
+            <div class="logo-vec-head">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span class="post-id-tag">${{lg.name}}</span>
+                  ${{lg.recommended ? '<span class="brand-badge" style="font-size:9.5px; padding:2px 6px;">★ TOP PICK</span>' : ''}}
+                </div>
+                <div class="post-name" style="margin-top:4px;">${{lg.subtitle}}</div>
+                <div class="post-concept">${{lg.vibe}}</div>
+              </div>
+            </div>
+            <div class="logo-vec-preview ctx-${{currentLogoCtx}}">
+              <div class="logo-mark-box">
+                <img class="logo-mark-img" src="${{markSrc}}" alt="${{lg.name}} Mark">
+              </div>
+              <div style="display:flex; flex-direction:column; gap:8px; min-width:0;">
+                <img class="logo-lock-img" src="${{lockSrc}}" alt="${{lg.name}} Lockup">
+                ${{currentLogoCtx === 'avatar' ? '<div style="font-family:var(--mono); font-size:11px; color:#8b95a5;">@khaos.collective · 1:1 circular profile crop</div>' : ''}}
+                ${{currentLogoCtx === 'vinyl' ? '<div style="font-family:var(--mono); font-size:11px; color:#8b95a5;">KHAOS-001 · SIDE A · 45 RPM · 180G PRESSING</div>' : ''}}
+                ${{currentLogoCtx === 'merch' ? '<div style="font-family:var(--mono); font-size:11px; color:#8b95a5;">HEAVYWEIGHT 450GSM BLACK HOODIE · SCREENPRINT / EMBROIDERY</div>' : ''}}
+              </div>
+            </div>
+            <p class="foundry-card__dna" style="margin:0;">
+              ${{lg.story}}
+              <span style="display:block; margin-top:4px; color:var(--cyan);">Best for: ${{lg.bestFor}}</span>
+            </p>
+            <div class="logo-dl-row">
+              <a class="chip-btn" href="${{lg.markSvgUrl}}" download="${{lg.slug}}_mark_white.svg">Mark White .SVG ↓</a>
+              <a class="chip-btn" href="${{lg.markChromeUrl}}" download="${{lg.slug}}_mark_chrome.svg">Mark Chrome .SVG ↓</a>
+              <a class="chip-btn" href="${{lg.lockupSvgUrl}}" download="${{lg.slug}}_lockup_white.svg">Lockup White .SVG ↓</a>
+              <a class="chip-btn cyan active" href="${{lg.lockupChromeUrl}}" download="${{lg.slug}}_lockup_chrome.svg">Lockup Chrome .SVG ↓</a>
+            </div>
+          </article>
+        `;
+      }}).join('');
+    }}
+
+    function inspect3DLogo(id) {{
+      const r = logo3DRenders.find(x => x.id === id);
+      if (!r) return;
+      currentModalPostId = null;
+      document.getElementById('modal-dir-badge').textContent = 'KHAOS LOGO LAB // 3D LIQUID CHROME';
+      document.getElementById('modal-title').textContent = r.title;
+      document.getElementById('modal-concept').textContent = r.subtitle + ' · 1:1 Studio Render';
+      document.getElementById('modal-svg-slot').innerHTML = `<img src="${{r.img}}" alt="${{r.title}}" style="width:100%; max-height:76vh; object-fit:contain; display:block;">`;
+      document.getElementById('modal-specs').innerHTML = `
+        <div><strong style="color:#fff;">Aesthetic DNA:</strong> ${{r.vibe}}</div>
+        <div><strong style="color:#fff;">Format:</strong> 1:1 High-Res Studio Render (Avatar, Motion Intro &amp; Hero Visual Ready)</div>
+        <div><strong style="color:#fff;">Companion Vector:</strong> Paired with production-ready editable .SVG symbol &amp; wordmark lockup in Section 02</div>
+      `;
+      document.getElementById('modal-notes').textContent = r.notes;
+      const applyLink = document.getElementById('modal-apply-font');
+      if (applyLink) applyLink.style.display = 'none';
+      document.getElementById('modal-btn-archive').style.display = 'none';
+      document.getElementById('modal-btn-delete').style.display = 'none';
+      document.getElementById('inspect-modal').showModal();
+    }}
+    window.inspect3DLogo = inspect3DLogo;
+
+    renderLogo3DGrid();
+    renderLogoVectorGrid();
+    document.querySelectorAll('[data-logo-ctx]').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        currentLogoCtx = btn.dataset.logoCtx;
+        document.querySelectorAll('[data-logo-ctx]').forEach(b => b.classList.toggle('active', b === btn));
+        renderLogoVectorGrid();
+      }});
+    }});
 
     const LAB_ARCH_KEY = 'khaos_lab_archived_v1';
     const LAB_DEL_KEY = 'khaos_lab_deleted_v1';
@@ -2472,6 +2747,8 @@ def generate_full_html():
         }}
       }}
       
+      document.getElementById('modal-btn-archive').style.display = '';
+      document.getElementById('modal-btn-delete').style.display = '';
       const modal = document.getElementById('inspect-modal');
       modal.showModal();
     }}
@@ -2492,10 +2769,13 @@ def generate_full_html():
         
         document.getElementById('matrix-container').style.display = 'none';
         const refSummary = document.getElementById('ref-directions-summary');
-        if (refSummary) refSummary.style.display = (dir === 'FOUNDRY') ? 'none' : 'grid';
+        if (refSummary) refSummary.style.display = (dir === 'FOUNDRY' || dir === 'LOGOS') ? 'none' : 'grid';
         
         document.querySelectorAll('.dir-section').forEach(sec => {{
-          if (dir === 'ALL' || sec.dataset.dirSection === dir) {{
+          const sName = sec.dataset.dirSection;
+          if (dir === 'ALL') {{
+            sec.style.display = (sName === 'LOGOS') ? 'none' : 'block';
+          }} else if (sName === dir) {{
             sec.style.display = 'block';
           }} else {{
             sec.style.display = 'none';

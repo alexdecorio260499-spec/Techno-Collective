@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="logo_02_white_chrome" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="24%" stop-color="#DCE3EE"/>
+      <stop offset="48%" stop-color="#6F7888"/>
+      <stop offset="60%" stop-color="#F8FAFC"/>
+      <stop offset="80%" stop-color="#9BA5B6"/>
+      <stop offset="100%" stop-color="#E8EEF6"/>
+    </linearGradient>
+    <linearGradient id="logo_02_white_sheen" x1="0%" y1="0%" x2="100%" y2="25%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#7AE7FF" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#C8D2E0" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  
+  <g fill="#FFFFFF">
+    <!-- Outer left-top eccentric orbital arc -->
+    <path d="M 244,64 C 132,70 58,158 64,268 C 68,342 110,404 174,434 L 194,382 C 148,358 118,314 116,262 C 112,184 166,120 244,114 Z"/>
+    <!-- Outer right-bottom eccentric orbital arc (counter-phase) -->
+    <path d="M 268,448 C 380,442 454,354 448,244 C 444,170 402,108 338,78 L 318,130 C 364,154 394,198 396,250 C 400,328 346,392 268,398 Z"/>
+    <!-- Central vertical monolithic axis needle + K chevron vector inside the portal -->
+    <polygon points="208,144 242,144 242,368 208,368"/>
+    <polygon points="256,246 336,162 374,162 284,256 376,350 336,350 256,266"/>
+    <!-- Subtle icy-blue frequency phase dot on orbital gap -->
+    <circle cx="256" cy="89" r="9" fill="#7AE7FF"/>
+    <circle cx="256" cy="423" r="9" fill="#7AE7FF"/>
+  </g>
+</svg>
