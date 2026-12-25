@@ -8,7 +8,7 @@
     return;
   }
 
-  const STORAGE_KEY = 'khaos_t01_edits_v1';
+  const STORAGE_KEY = 'khaos_t01_edits_v2';
   const SPRINT_KEY = 'khaos_t01_sprint_checks_v1';
   const WORDMARK_PATHS = DATA.wordmarkPaths || [];
   const EDITION_POSTS_URL = `/campaign/editions/${DATA.campaign.id}/posts`;
@@ -34,6 +34,7 @@
     search: '',
     crop: '4:5',
     order: 'desc',
+    djStyle: 'photo-frame-both', // 'photo-frame-both' (Symmetrical Chrome Frame) | 'photo-clean' (Clean Full-Bleed Zero Chrome)
     showLabels: false,
     edits: loadJson(STORAGE_KEY, {}),
     sprintChecks: loadJson(SPRINT_KEY, {}),
@@ -83,7 +84,11 @@
   function getEffectivePost(id) {
     const base = DATA.posts.find((p) => p.id === id);
     if (!base) return null;
-    return deepClone(state.edits[id] || base);
+    const obj = deepClone(state.edits[id] || base);
+    if (!state.edits[id] && (obj.canvasMode === 'photo-frame-both' || obj.canvasMode === 'photo-clean')) {
+      obj.canvasMode = state.djStyle;
+    }
+    return obj;
   }
 
   function getEffectiveTemplate(tplId) {
@@ -200,6 +205,8 @@
     const scrimScale = post._scrimScale ?? 1;
     const fontStyle = FONT_STYLES[post.fontStyle || 'architectural'] || FONT_STYLES.architectural;
     const isLight = post.canvasMode === 'editorial-dark' && post.editorialTheme === 'bone';
+    const isSymFrame = post.canvasMode === 'photo-frame-both';
+    const isCleanPhoto = post.canvasMode === 'photo-clean';
     const bgColor = isLight ? '#EAE8E2' : (post.canvasMode === 'editorial-dark' ? '#050608' : '#000000');
     const inkPrimary = isLight ? '#0C0D10' : '#FFFFFF';
     const inkSecondary = isLight ? '#3B404B' : '#C2CAD6';
@@ -233,7 +240,7 @@
         <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#B0B8C6"/>
       </linearGradient>
       <linearGradient id="${prefix}PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#13161D"/><stop offset="52%" stop-color="#0A0C10"/><stop offset="100%" stop-color="#050608"/>
+        <stop offset="0%" stop-color="#13161E"/><stop offset="52%" stop-color="#090B10"/><stop offset="100%" stop-color="#040508"/>
       </linearGradient>
       <linearGradient id="${prefix}LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#000" stop-opacity="1"/><stop offset="22%" stop-color="#000" stop-opacity="1"/><stop offset="100%" stop-color="#000" stop-opacity="0"/>
@@ -249,56 +256,83 @@
     if (post.canvasMode === 'chrome-full' && artHref) {
       bgLayer += `<g id="layer-artwork"><image href="${esc(artHref)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="${esc(post.artworkFit || 'xMidYMid slice')}"/></g>`;
     } else if (post.canvasMode === 'chrome-letterbox' && artHref) {
+      const lx = post.letterboxX ?? 0;
+      const lw = post.letterboxW ?? W;
       const ly = post.letterboxY ?? 410;
       const lh = post.letterboxH ?? 530;
+      const lPar = post.letterboxPar || 'xMidYMid meet';
       bgLayer += `<g id="layer-artwork">
-        <image href="${esc(artHref)}" x="0" y="${ly}" width="${W}" height="${lh}" preserveAspectRatio="xMidYMid meet"/>
-        <rect x="0" y="${ly}" width="${W}" height="44" fill="url(#${prefix}LetterTopFeather)"/>
-        <rect x="0" y="${ly + lh - 44}" width="${W}" height="44" fill="url(#${prefix}LetterBotFeather)"/>
+        <image href="${esc(artHref)}" x="${lx}" y="${ly}" width="${lw}" height="${lh}" preserveAspectRatio="${esc(lPar)}"/>
+        <rect x="${lx}" y="${ly}" width="${lw}" height="44" fill="url(#${prefix}LetterTopFeather)"/>
+        <rect x="${lx}" y="${ly + lh - 44}" width="${lw}" height="44" fill="url(#${prefix}LetterBotFeather)"/>
       </g>`;
-    } else if (post.canvasMode === 'photo-accent-right' || post.canvasMode === 'photo-accent-left') {
-      const isRight = post.canvasMode === 'photo-accent-right';
-      const stripW = 64;
-      const stripX = isRight ? W - stripW : 0;
-      const mainX = isRight ? 0 : stripW;
-      const mainW = W - stripW;
-      const centerX = mainX + mainW / 2;
-      const framePadX = mainX + 64;
-      const frameW = mainW - 128;
+    } else if (isSymFrame) {
+      const fw = 76;
+      const fy = 44;
+      const winX = fw;
+      const winW = W - fw * 2;
+      const winH = H - fy * 2;
+      const cx = W / 2;
 
-      bgLayer += `<g id="layer-photo-stage">
+      bgLayer += `<g id="layer-chrome-symmetrical-frame">
         <defs>
-          <clipPath id="${prefix}MainPhotoClip"><rect x="${mainX}" y="0" width="${mainW}" height="${H}"/></clipPath>
-          <clipPath id="${prefix}StripClip"><rect x="${stripX}" y="0" width="${stripW}" height="${H}"/></clipPath>
+          <clipPath id="${prefix}LeftWing"><rect x="0" y="0" width="${fw}" height="${H}"/></clipPath>
+          <clipPath id="${prefix}RightWing"><rect x="${W - fw}" y="0" width="${fw}" height="${H}"/></clipPath>
+          <clipPath id="${prefix}TopBotFrame"><rect x="${fw}" y="0" width="${winW}" height="${H}"/></clipPath>
+          <clipPath id="${prefix}MainPhotoClip"><rect x="${winX}" y="${fy}" width="${winW}" height="${winH}"/></clipPath>
         </defs>
-        <rect x="${mainX}" y="0" width="${mainW}" height="${H}" fill="url(#${prefix}PhotoStageGrad)"/>
+        ${artHref ? `
+          <image href="${esc(artHref)}" x="${-(W / 2 - fw / 2)}" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}LeftWing)"/>
+          <g clip-path="url(#${prefix}RightWing)"><g transform="translate(${W}, 0) scale(-1, 1)"><image href="${esc(artHref)}" x="${-(W / 2 - fw / 2)}" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/></g></g>
+          <image href="${esc(artHref)}" x="0" y="0" width="${W}" height="${H}" opacity="0.45" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}TopBotFrame)"/>
+        ` : ''}
+        <rect x="${winX}" y="${fy}" width="${winW}" height="${winH}" fill="url(#${prefix}PhotoStageGrad)"/>
         ${post.customPhotoDataUrl ? `
-          <image href="${esc(post.customPhotoDataUrl)}" x="${mainX}" y="0" width="${mainW}" height="${H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}MainPhotoClip)"/>
+          <image href="${esc(post.customPhotoDataUrl)}" x="${winX}" y="${fy}" width="${winW}" height="${winH}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}MainPhotoClip)"/>
         ` : `
           <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
-            <path d="M ${framePadX},168 h 22 M ${framePadX},168 v 22"/>
-            <path d="M ${framePadX + frameW},168 h -22 M ${framePadX + frameW},168 v 22"/>
-            <path d="M ${framePadX},792 h 22 M ${framePadX},792 v -22"/>
-            <path d="M ${framePadX + frameW},792 h -22 M ${framePadX + frameW},792 v -22"/>
-            <line x1="${centerX - 14}" y1="480" x2="${centerX + 14}" y2="480"/>
-            <line x1="${centerX}" y1="466" x2="${centerX}" y2="494"/>
+            <path d="M ${winX + 44},188 h 20 M ${winX + 44},188 v 20"/>
+            <path d="M ${winX + winW - 44},188 h -20 M ${winX + winW - 44},188 v 20"/>
+            <path d="M ${winX + 44},768 h 20 M ${winX + 44},768 v -20"/>
+            <path d="M ${winX + winW - 44},768 h -20 M ${winX + winW - 44},768 v -20"/>
+            <line x1="${cx - 12}" y1="474" x2="${cx + 12}" y2="474"/>
+            <line x1="${cx}" y1="462" x2="${cx}" y2="486"/>
           </g>
-          <text x="${centerX}" y="534" text-anchor="middle" fill="#6F7889" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">${esc(post.photoLabel || 'REAL PHOTOGRAPHY / FOOTAGE FRAME')}</text>
-          <text x="${centerX}" y="562" text-anchor="middle" fill="#464E5C" font-family="Montserrat, sans-serif" font-weight="400" font-size="11" letter-spacing="3">${esc(post.photoHint || 'UPLOAD PHOTO IN CUSTOMIZER PANEL →')}</text>
+          <text x="${cx}" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">${esc(post.photoLabel || '9:16 REEL / ARTIST PHOTO STAGE')}</text>
+          <text x="${cx}" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">${esc(post.photoHint || 'UPLOAD REAL PHOTO IN CUSTOMIZER')}</text>
         `}
-      </g>
-      <g id="layer-chrome-accent-strip">
-        <rect x="${stripX}" y="0" width="${stripW}" height="${H}" fill="#000"/>
-        ${artHref ? `<image href="${esc(artHref)}" x="${stripX - 140}" y="0" width="${stripW + 280}" height="${H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}StripClip)"/>` : ''}
-        <line x1="${isRight ? stripX : stripW}" y1="0" x2="${isRight ? stripX : stripW}" y2="${H}" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
-        <text transform="translate(${stripX + stripW / 2 + 4}, ${H - 64}) rotate(-90)" text-anchor="start" fill="#FFFFFF" fill-opacity="0.72" font-family="Montserrat, sans-serif" font-weight="500" font-size="10" letter-spacing="5">KHAOS // IDENTITY ACCENT</text>
+        <rect x="${winX}" y="${fy}" width="${winW}" height="${winH}" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+      </g>`;
+    } else if (isCleanPhoto) {
+      const cx = W / 2;
+      bgLayer += `<g id="layer-photo-clean">
+        <defs><clipPath id="${prefix}FullPhotoClip"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs>
+        <rect x="0" y="0" width="${W}" height="${H}" fill="url(#${prefix}PhotoStageGrad)"/>
+        ${post.customPhotoDataUrl ? `
+          <image href="${esc(post.customPhotoDataUrl)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${prefix}FullPhotoClip)"/>
+        ` : `
+          <rect x="28" y="28" width="${W - 56}" height="${H - 56}" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
+          <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
+            <path d="M 64,174 h 20 M 64,174 v 20"/>
+            <path d="M ${W - 64},174 h -20 M ${W - 64},174 v 20"/>
+            <path d="M 64,768 h 20 M 64,768 v -20"/>
+            <path d="M ${W - 64},768 h -20 M ${W - 64},768 v -20"/>
+            <line x1="${cx - 12}" y1="470" x2="${cx + 12}" y2="470"/>
+            <line x1="${cx}" y1="458" x2="${cx}" y2="482"/>
+          </g>
+          <text x="${cx}" y="524" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4.8">FULL-BLEED 9:16 REEL / ARTIST COVER (ZERO CHROME)</text>
+          <text x="${cx}" y="552" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="11" letter-spacing="3">STANDARDIZED TYPOGRAPHIC COVER · UPLOAD PHOTO IN CUSTOMIZER</text>
+        `}
       </g>`;
     } else if (post.canvasMode === 'editorial-dark') {
       bgLayer += `<rect x="32" y="32" width="${W - 64}" height="${H - 64}" fill="none" stroke="${lineCol}" stroke-opacity="${isLight ? 0.14 : 0.1}" stroke-width="1"/>`;
     }
 
+    const scrimClipOpen = isSymFrame
+      ? `<g id="layer-scrim" clip-path="url(#${prefix}InnerWinClip)"><defs><clipPath id="${prefix}InnerWinClip"><rect x="76" y="44" width="${W - 152}" height="${H - 88}"/></clipPath></defs>`
+      : '<g id="layer-scrim">';
     const scrimLayer = (post.scrims || []).length
-      ? `<g id="layer-scrim">${post.scrims.map((s, idx) => {
+      ? `${scrimClipOpen}${post.scrims.map((s, idx) => {
           const fill = `url(#${prefix}Scrim${idx})`;
           if (s.type === 'top') return `<rect x="0" y="0" width="${W}" height="${s.height || 340}" fill="${fill}"/>`;
           if (s.type === 'bottom') { const h = s.height || 360; return `<rect x="0" y="${H - h}" width="${W}" height="${h}" fill="${fill}"/>`; }
@@ -309,37 +343,41 @@
         }).join('')}</g>`
       : '';
 
+    const leftMargin = isSymFrame ? 120 : 64;
+    const rightMargin = isSymFrame ? W - 120 : W - 64;
+    const topY = isSymFrame ? 96 : 68;
+
     const hudParts = [];
     for (const l of (post.hairlines || [])) {
-      hudParts.push(`<line x1="${l.x1}" y1="${l.y1}" x2="${l.x2}" y2="${l.y2}" stroke="${lineCol}" stroke-opacity="${l.opacity ?? 0.3}" stroke-width="1"/>`);
+      const lx1 = isCleanPhoto && l.x1 === 120 ? 64 : (isSymFrame && l.x1 === 64 ? 120 : l.x1);
+      const lx2 = isCleanPhoto && l.x2 === 960 ? 1016 : (isSymFrame && l.x2 === 1016 ? 960 : l.x2);
+      hudParts.push(`<line x1="${lx1}" y1="${l.y1}" x2="${lx2}" y2="${l.y2}" stroke="${lineCol}" stroke-opacity="${l.opacity ?? 0.3}" stroke-width="1"/>`);
     }
     for (const [cx, cy] of (post.crosshairs || [])) {
-      hudParts.push(`<g stroke="${inkMuted}" stroke-opacity="0.65" stroke-width="1"><line x1="${cx - 8}" y1="${cy}" x2="${cx + 8}" y2="${cy}"/><line x1="${cx}" y1="${cy - 8}" x2="${cx}" y2="${cy + 8}"/></g>`);
+      const hx = isCleanPhoto && cx === 120 ? 64 : (isCleanPhoto && cx === 960 ? 1016 : cx);
+      hudParts.push(`<g stroke="${inkMuted}" stroke-opacity="0.65" stroke-width="1"><line x1="${hx - 8}" y1="${cy}" x2="${hx + 8}" y2="${cy}"/><line x1="${hx}" y1="${cy - 8}" x2="${hx}" y2="${cy + 8}"/></g>`);
     }
     const hudLayer = hudParts.length ? `<g id="layer-hud">${hudParts.join('')}</g>` : '';
 
-    const leftMargin = post.canvasMode === 'photo-accent-left' ? 124 : 64;
-    const rightMargin = post.canvasMode === 'photo-accent-right' ? W - 124 : W - 64;
     const tl = post.cornerTL || ['KHAOS', 'TRANSMISSION 01'];
     const tr = post.cornerTR || ['12.03.27', 'MAURITIUS'];
     const cornersLayer = `<g id="layer-micro-corners">
-      <text x="${leftMargin}" y="68" text-anchor="start" fill="${inkPrimary}" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">${esc(tl[0] || '')}</text>
-      <text x="${leftMargin}" y="89" text-anchor="start" fill="${inkMuted}" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">${esc(tl[1] || '')}</text>
-      <text x="${rightMargin}" y="68" text-anchor="end" fill="${inkSecondary}" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">${esc(tr[0] || '')}</text>
-      <text x="${rightMargin}" y="89" text-anchor="end" fill="${inkMuted}" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">${esc(tr[1] || '')}</text>
+      <text x="${leftMargin}" y="${topY}" text-anchor="start" fill="${inkPrimary}" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">${esc(tl[0] || '')}</text>
+      <text x="${leftMargin}" y="${topY + 21}" text-anchor="start" fill="${inkMuted}" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">${esc(tl[1] || '')}</text>
+      <text x="${rightMargin}" y="${topY}" text-anchor="end" fill="${inkSecondary}" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">${esc(tr[0] || '')}</text>
+      <text x="${rightMargin}" y="${topY + 21}" text-anchor="end" fill="${inkMuted}" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">${esc(tr[1] || '')}</text>
     </g>`;
 
     const wmLayer = post.wordmark?.enabled ? renderWordmarkGroup({ ...post.wordmark, prefix }) : '';
 
-    // Dynamically adjust x for Type B left/right accent shifts
-    const displayX = (post.canvasMode === 'photo-accent-left' && post.displayStyle?.x === 64)
-      ? 124
-      : (post.canvasMode === 'photo-accent-right' && post.displayStyle?.x === 124)
-        ? 64
+    const displayX = (isCleanPhoto && post.displayStyle?.x === 120)
+      ? 64
+      : (isSymFrame && post.displayStyle?.x === 64)
+        ? 120
         : (post.displayStyle?.x ?? leftMargin);
 
     const artistBadgeLayer = post.artistBadge
-      ? `<text x="${displayX}" y="${(post.displayStyle?.y || 940) - 54}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">${esc(post.artistBadge)}</text>`
+      ? `<text x="${displayX}" y="${(post.displayStyle?.y || 922) - 52}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">${esc(post.artistBadge)}</text>`
       : '';
 
     let displayLayer = '';
@@ -358,7 +396,7 @@
     let editorialLayer = '';
     if (post.editorialLines?.length && post.editorialStyle) {
       const st = post.editorialStyle;
-      const edX = (post.canvasMode === 'photo-accent-left' && st.x === 64) ? 124 : (post.canvasMode === 'photo-accent-right' && st.x === 124) ? 64 : st.x;
+      const edX = (isCleanPhoto && st.x === 120) ? 64 : (isSymFrame && st.x === 64) ? 120 : st.x;
       const anchor = resolveAnchor(st.align);
       const color = isLight ? '#252932' : (st.color || '#DCE3ED');
       editorialLayer = `<g id="layer-secondary-editorial">${post.editorialLines.map((line, i) =>
@@ -368,17 +406,17 @@
 
     let lineupLayer = '';
     if (post.lineupList?.length) {
-      const baseY = post.lineupListY ?? 630;
-      const rowH = 98;
+      const baseY = post.lineupListY ?? 696;
+      const rowH = 92;
       lineupLayer = `<g id="layer-lineup-list">${post.lineupList.map((item, idx) => {
         const y = baseY + idx * rowH;
         const isLong = (item.name || '').length > 26;
-        const fSize = Math.round((isLong ? 22 : 28) * fontStyle.scale);
+        const fSize = Math.round((isLong ? 22 : 27) * fontStyle.scale);
         return `
-          <rect x="64" y="${y}" width="952" height="82" fill="#050608" fill-opacity="0.72" stroke="#363D4A" stroke-width="1"/>
-          <text x="88" y="${y + 50}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">${esc(item.index)}</text>
-          <text x="148" y="${y + 52}" text-anchor="start" fill="#FFFFFF" font-family="${fontStyle.family}" font-weight="${fontStyle.weight}" font-size="${fSize}" letter-spacing="1.5">${esc(item.name)}</text>
-          <text x="992" y="${y + 49}" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">${esc(item.tag || '')}</text>
+          <rect x="64" y="${y}" width="952" height="78" fill="#07080C" fill-opacity="0.92" stroke="#2D3340" stroke-width="1"/>
+          <text x="88" y="${y + 47}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4">${esc(item.index)}</text>
+          <text x="148" y="${y + 49}" text-anchor="start" fill="#FFFFFF" font-family="${fontStyle.family}" font-weight="${fontStyle.weight}" font-size="${fSize}" letter-spacing="1.5">${esc(item.name)}</text>
+          <text x="992" y="${y + 47}" text-anchor="end" fill="#9AA4B4" font-family="Montserrat, sans-serif" font-weight="400" font-size="12" letter-spacing="4">${esc(item.tag || '')}</text>
         `;
       }).join('')}</g>`;
     }
@@ -405,14 +443,14 @@
     const detNodes = [];
     if (post.detailsBlock?.items?.length) {
       const d = post.detailsBlock;
-      const dx = (post.canvasMode === 'photo-accent-left' && d.x === 64) ? 124 : (post.canvasMode === 'photo-accent-right' && d.x === 124) ? 64 : d.x;
+      const dx = (isCleanPhoto && d.x === 120) ? 64 : (isSymFrame && d.x === 64) ? 120 : d.x;
       const anchor = resolveAnchor(d.align);
       d.items.forEach((line, idx) => {
-        detNodes.push(`<text x="${dx}" y="${d.y + idx * 26}" text-anchor="${anchor}" fill="${inkSecondary}" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">${esc(line)}</text>`);
+        detNodes.push(`<text x="${dx}" y="${d.y + idx * 26}" text-anchor="${anchor}" fill="${inkSecondary}" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">${esc(line)}</text>`);
       });
     }
     if (post.footerRight) {
-      detNodes.push(`<text x="${rightMargin}" y="${H - 64}" text-anchor="end" fill="${inkMuted}" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">${esc(post.footerRight)}</text>`);
+      detNodes.push(`<text x="${rightMargin}" y="${isSymFrame ? H - 90 : H - 64}" text-anchor="end" fill="${inkMuted}" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">${esc(post.footerRight)}</text>`);
     }
     const detailsLayer = detNodes.length ? `<g id="layer-details">${detNodes.join('')}</g>` : '';
 
@@ -476,7 +514,8 @@
 
     grid.innerHTML = list.map((p) => {
       const edited = isPostEdited(p.id);
-      const media = edited
+      const isLiveDjOverride = (p.canvasMode === 'photo-clean' && !edited);
+      const media = (edited || isLiveDjOverride)
         ? buildPostSvg(p, { prefix: `grid${p.id}`, includeXmlHeader: false })
         : `<img src="${EDITION_POSTS_URL}/${esc(p.fileStem)}.jpg" alt="Post ${esc(p.id)} — ${esc(p.title)}" loading="lazy">`;
       const icon = p.isReel
@@ -920,7 +959,7 @@
     const blocks = [];
 
     // 1. Style & Visual Controls (Typography Flavor + Artwork + Photo Upload + Editorial Theme)
-    const isPhotoMode = obj.canvasMode === 'photo-accent-right' || obj.canvasMode === 'photo-accent-left';
+    const isPhotoMode = obj.canvasMode === 'photo-frame-both' || obj.canvasMode === 'photo-clean';
     const isEditorialMode = obj.canvasMode === 'editorial-dark';
 
     blocks.push(`
@@ -963,10 +1002,10 @@
             </div>
             ${isPhotoMode ? `
               <div class="field-row">
-                <label class="field-label" for="inp-strip-side">Chrome Accent Strip Side</label>
+                <label class="field-label" for="inp-strip-side">DJ / Photo Framing Style</label>
                 <select class="field-select" id="inp-strip-side" data-bind="canvasMode">
-                  <option value="photo-accent-right" ${obj.canvasMode === 'photo-accent-right' ? 'selected' : ''}>Right Edge (64px Trim)</option>
-                  <option value="photo-accent-left" ${obj.canvasMode === 'photo-accent-left' ? 'selected' : ''}>Left Edge (64px Trim)</option>
+                  <option value="photo-frame-both" ${obj.canvasMode === 'photo-frame-both' ? 'selected' : ''}>Symmetrical G4 Chrome Frame (Both Sides)</option>
+                  <option value="photo-clean" ${obj.canvasMode === 'photo-clean' ? 'selected' : ''}>Clean Standardized Cover (Zero Chrome)</option>
                 </select>
               </div>
             ` : `
@@ -1141,8 +1180,8 @@
     state.activeTemplateId = null;
     state.activePostId = postId;
     state.activeSlideIndex = 0;
-    state.stageMode = isPostEdited(postId) ? 'svg' : 'png';
     const obj = getEffectivePost(postId);
+    state.stageMode = (isPostEdited(postId) || (obj.canvasMode === 'photo-clean')) ? 'svg' : 'png';
     document.getElementById('inspector-eyebrow').textContent = `POST ${obj.id} // ${obj.publishDate} · TYPE ${obj.visualType} · ${obj.templateName}`;
     document.getElementById('inspector-title').textContent = obj.title;
     document.getElementById('btn-prev-post').hidden = false;
@@ -1351,6 +1390,14 @@
       btn.addEventListener('click', () => {
         state.order = btn.dataset.orderBtn;
         document.querySelectorAll('[data-order-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        renderActiveView();
+      });
+    });
+
+    document.querySelectorAll('[data-dj-style]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.djStyle = btn.dataset.djStyle;
+        document.querySelectorAll('[data-dj-style]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         renderActiveView();
       });
     });

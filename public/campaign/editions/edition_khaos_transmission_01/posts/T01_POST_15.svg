@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01p15PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01p15LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -55,10 +55,7 @@
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#050608"/>
-    <g id="layer-editorial-grid">
-      <rect x="32" y="32" width="1016" height="1286" fill="none" stroke="#DDE3EC" stroke-opacity="0.1" stroke-width="1"/>
-    </g>
+  <rect x="0" y="0" width="1080" height="1350" fill="#050608"/><rect x="32" y="32" width="1016" height="1286" fill="none" stroke="#DDE3EC" stroke-opacity="0.1" stroke-width="1"/>
   
   <g id="layer-hud"><line x1="64" y1="126" x2="1016" y2="126" stroke="#DDE3EC" stroke-opacity="0.28" stroke-width="1"/><line x1="64" y1="520" x2="1016" y2="520" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="520" x2="72" y2="520"/><line x1="64" y1="512" x2="64" y2="528"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="520" x2="1024" y2="520"/><line x1="1016" y1="512" x2="1016" y2="528"/></g></g>
   <g id="layer-micro-corners">
@@ -89,6 +86,6 @@
         <text x="64" y="916" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">04 // ARRIVAL</text>
         <text x="1016" y="916" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="18" letter-spacing="3">TRANSPORT &amp; PARKING TO FOLLOW</text>
       <line x1="64" y1="938" x2="1016" y2="938" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
-  <g id="layer-details"><text x="64" y="1216" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">DO NOT SHARE COORDINATES PUBLICLY.</text><text x="64" y="1242" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">NO DOOR SALES  //  KHAOS — TRANSMISSION 01</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">INFO // 15</text></g>
+  <g id="layer-details"><text x="64" y="1216" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">DO NOT SHARE COORDINATES PUBLICLY.</text><text x="64" y="1242" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">NO DOOR SALES  //  KHAOS — TRANSMISSION 01</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">INFO // 15</text></g>
   
 </svg>

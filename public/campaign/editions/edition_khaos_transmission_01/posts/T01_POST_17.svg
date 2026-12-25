@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01p17PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01p17LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -54,15 +54,12 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="t01p17Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000000" stop-opacity="0.78"/><stop offset="64%" stop-color="#000000" stop-opacity="0.41"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t01p17Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.88"/><stop offset="52%" stop-color="#000000" stop-opacity="0.83"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p17Scrim0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0.9"/><stop offset="56%" stop-color="#000" stop-opacity="0.85"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p17Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.88"/><stop offset="50%" stop-color="#000" stop-opacity="0.83"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
-    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M174_v1.jpg">
-      <image href="../../../../../artworks/masters/RUPTURE_M174_v1.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
-    </g>
-  <g id="layer-scrim"><circle cx="540" cy="650" r="420" fill="url(#t01p17Scrim0)"/><rect x="0" y="1030" width="1080" height="320" fill="url(#t01p17Scrim1)"/></g>
-  <g id="layer-hud"><line x1="310" y1="766" x2="770" y2="766" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="470" x2="72" y2="470"/><line x1="64" y1="462" x2="64" y2="478"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="470" x2="1024" y2="470"/><line x1="1016" y1="462" x2="1016" y2="478"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="886" x2="72" y2="886"/><line x1="64" y1="878" x2="64" y2="894"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="886" x2="1024" y2="886"/><line x1="1016" y1="878" x2="1016" y2="894"/></g></g>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../../../artworks/khaos_replicated_16/khaos_repl_16.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/></g>
+  <g id="layer-scrim"><rect x="0" y="0" width="1080" height="480" fill="url(#t01p17Scrim0)"/><rect x="0" y="1070" width="1080" height="280" fill="url(#t01p17Scrim1)"/></g>
+  <g id="layer-hud"><line x1="64" y1="372" x2="420" y2="372" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="166" x2="72" y2="166"/><line x1="64" y1="158" x2="64" y2="174"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="166" x2="1024" y2="166"/><line x1="1016" y1="158" x2="1016" y2="174"/></g></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">COUNTDOWN // T-07</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ONE WEEK REMAINING</text>
@@ -71,10 +68,10 @@
   </g>
   
   
-  <g id="layer-primary-display"><text x="540" y="618" text-anchor="middle" fill="url(#t01p17DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="96" letter-spacing="5">7 DAYS</text><text x="540" y="726" text-anchor="middle" fill="url(#t01p17DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="96" letter-spacing="5">OUT.</text></g>
-  <g id="layer-secondary-editorial"><text x="540" y="816" text-anchor="middle" fill="#E5ECF5" font-family="Montserrat, sans-serif" font-weight="400" font-size="17" letter-spacing="7">TRANSMISSION 01 · 12.03.27</text><text x="540" y="846" text-anchor="middle" fill="#E5ECF5" font-family="Montserrat, sans-serif" font-weight="400" font-size="17" letter-spacing="7">ADVANCE PASSES ONLY · NO DOOR SALES</text></g>
+  <g id="layer-primary-display"><text x="64" y="244" text-anchor="start" fill="url(#t01p17DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="88" letter-spacing="4">7 DAYS</text><text x="64" y="342" text-anchor="start" fill="url(#t01p17DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="88" letter-spacing="4">OUT.</text></g>
+  <g id="layer-secondary-editorial"><text x="64" y="406" text-anchor="start" fill="#E5ECF5" font-family="Montserrat, sans-serif" font-weight="400" font-size="17" letter-spacing="6.5">TRANSMISSION 01 · 12.03.27</text><text x="64" y="434" text-anchor="start" fill="#E5ECF5" font-family="Montserrat, sans-serif" font-weight="400" font-size="17" letter-spacing="6.5">ADVANCE PASSES ONLY · NO DOOR SALES</text></g>
   
   
-  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">ONE WEEK UNTIL THE FIRST TRANSMISSION</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">▶ 9:16 REEL</text></g>
+  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">ONE WEEK UNTIL THE FIRST TRANSMISSION</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">▶ 9:16 REEL</text></g>
   
 </svg>

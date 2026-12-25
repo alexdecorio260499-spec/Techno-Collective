@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01p07PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01p07LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -54,46 +54,56 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="t01p07Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.9"/><stop offset="55%" stop-color="#000000" stop-opacity="0.85"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p07Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.9"/><stop offset="56%" stop-color="#000" stop-opacity="0.85"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
-    <g id="layer-photo-stage">
-      <rect x="0" y="0" width="1016" height="1350" fill="url(#t01p07PhotoStageGrad)"/>
-      <!-- Subtle photographic viewfinder ticks (non-intrusive gallery framing) -->
-      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
-        <path d="M 64,168 h 22 M 64,168 v 22"/>
-        <path d="M 952,168 h -22 M 952,168 v 22"/>
-        <path d="M 64,792 h 22 M 64,792 v -22"/>
-        <path d="M 952,792 h -22 M 952,792 v -22"/>
-        <line x1="494" y1="480" x2="522" y2="480"/>
-        <line x1="508" y1="466" x2="508" y2="494"/>
-      </g>
-      <text x="508" y="534" text-anchor="middle" fill="#6F7889" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">DROP REAL WOLMAR VENUE PHOTO</text>
-      <text x="508" y="562" text-anchor="middle" fill="#464E5C" font-family="Montserrat, sans-serif" font-weight="400" font-size="11" letter-spacing="3">RAW CONCRETE · CYLINDRICAL WALLS · BANYAN ROOTS · DEEP SHADOWS</text>
-    </g>
-    <g id="layer-chrome-accent-strip">
+    <g id="layer-chrome-symmetrical-frame">
       <defs>
-        <clipPath id="t01p07StripClip"><rect x="1016" y="0" width="64" height="1350"/></clipPath>
+        <clipPath id="t01p07LeftWing"><rect x="0" y="0" width="76" height="1350"/></clipPath>
+        <clipPath id="t01p07RightWing"><rect x="1004" y="0" width="76" height="1350"/></clipPath>
+        <clipPath id="t01p07TopBotFrame"><rect x="76" y="0" width="928" height="1350"/></clipPath>
       </defs>
-      <rect x="1016" y="0" width="64" height="1350" fill="#000000"/>
-      <image href="../../../../../artworks/masters/RUPTURE_M185_v1.jpg" x="876" y="0" width="344" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p07StripClip)"/>
-      <line x1="1016" y1="0" x2="1016" y2="1350" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
-      <text transform="translate(1052, 1286) rotate(-90)" text-anchor="start" fill="#FFFFFF" fill-opacity="0.72" font-family="Montserrat, sans-serif" font-weight="500" font-size="10" letter-spacing="5">KHAOS // IDENTITY ACCENT</text>
+      
+        <!-- Left chrome wing (centered focal crop of G4 sculpture so sculptural highlights stay rich) -->
+        <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_14.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p07LeftWing)"/>
+        <!-- Right chrome wing (exact horizontal mirror for perfect architectural symmetry!) -->
+        <g clip-path="url(#t01p07RightWing)">
+          <g transform="translate(1080, 0) scale(-1, 1)">
+            <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_14.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+        </g>
+        <!-- Subtle chrome top & bottom bars connecting the left/right frame -->
+        <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_14.jpg" x="0" y="0" width="1080" height="1350" opacity="0.45" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p07TopBotFrame)"/>
+      
+      <!-- Centered matte video/photo window -->
+      <rect x="76" y="44" width="928" height="1262" fill="url(#t01p07PhotoStageGrad)"/>
+      <rect x="76" y="44" width="928" height="1262" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+      <!-- Clean viewfinder registration marks inside centered window -->
+      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
+        <path d="M 120,188 h 20 M 120,188 v 20"/>
+        <path d="M 960,188 h -20 M 960,188 v 20"/>
+        <path d="M 120,768 h 20 M 120,768 v -20"/>
+        <path d="M 960,768 h -20 M 960,768 v -20"/>
+        <line x1="528" y1="474" x2="552" y2="474"/>
+        <line x1="540" y1="462" x2="540" y2="486"/>
+      </g>
+      <text x="540" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">DROP REAL WOLMAR VENUE PHOTO / CLIP</text>
+      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">RAW CONCRETE · CYLINDRICAL WALLS · BANYAN ROOTS · DEEP SHADOWS</text>
     </g>
-  <g id="layer-scrim"><rect x="0" y="830" width="1080" height="520" fill="url(#t01p07Scrim0)"/></g>
-  <g id="layer-hud"><line x1="64" y1="1144" x2="520" y2="1144" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="835" x2="72" y2="835"/><line x1="64" y1="827" x2="64" y2="843"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="920" y1="835" x2="936" y2="835"/><line x1="928" y1="827" x2="928" y2="843"/></g></g>
+  <g id="layer-scrim" clip-path="url(#t01p07InnerWinClip)"><defs><clipPath id="t01p07InnerWinClip"><rect x="76" y="44" width="928" height="1262"/></clipPath></defs><rect x="0" y="850" width="1080" height="500" fill="url(#t01p07Scrim0)"/></g>
+  <g id="layer-hud"><line x1="120" y1="1126" x2="960" y2="1126" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="824" x2="128" y2="824"/><line x1="120" y1="816" x2="120" y2="832"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="824" x2="968" y2="824"/><line x1="960" y1="816" x2="960" y2="832"/></g></g>
   <g id="layer-micro-corners">
-    <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">ENVIRONMENT // 07</text>
-    <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">WOLMAR · MAURITIUS</text>
-    <text x="956" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">COORDINATES</text>
-    <text x="956" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">WITHHELD</text>
+    <text x="120" y="96" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">ENVIRONMENT // 07</text>
+    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">WOLMAR · MAURITIUS</text>
+    <text x="960" y="96" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">COORDINATES</text>
+    <text x="960" y="117" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">WITHHELD</text>
   </g>
   
   
-  <g id="layer-primary-display"><text x="64" y="902" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="46" letter-spacing="2.5">NOT EVERY SPACE</text><text x="64" y="960" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="46" letter-spacing="2.5">IS MEANT TO</text><text x="64" y="1018" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="46" letter-spacing="2.5">BE FOUND.</text></g>
-  <g id="layer-secondary-editorial"><text x="64" y="1094" text-anchor="start" fill="#B8C2D0" font-family="Montserrat, sans-serif" font-weight="400" font-size="16" letter-spacing="6">A HIDDEN STRUCTURE · A DIFFERENT FREQUENCY</text></g>
+  <g id="layer-primary-display"><text x="120" y="892" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="42" letter-spacing="2.5">NOT EVERY SPACE</text><text x="120" y="946" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="42" letter-spacing="2.5">IS MEANT TO</text><text x="120" y="1000" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="42" letter-spacing="2.5">BE FOUND.</text></g>
+  <g id="layer-secondary-editorial"><text x="120" y="1072" text-anchor="start" fill="#B8C2D0" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="5.5">A HIDDEN STRUCTURE · A DIFFERENT FREQUENCY</text></g>
   
   
-  <g id="layer-details"><text x="64" y="1234" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">LOCATION: WOLMAR · MAURITIUS</text><text x="64" y="1260" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">EXACT GPS DISPATCHED TO TICKET HOLDERS</text></g>
+  <g id="layer-details"><text x="120" y="1204" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">LOCATION: WOLMAR · MAURITIUS</text><text x="120" y="1230" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">EXACT GPS DISPATCHED TO TICKET HOLDERS</text></g>
   
 </svg>

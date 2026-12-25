@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01p06PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01p06LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -54,15 +54,12 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="t01p06Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000000" stop-opacity="0.45"/><stop offset="64%" stop-color="#000000" stop-opacity="0.23"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t01p06Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.92"/><stop offset="68%" stop-color="#000000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p06Scrim0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0.9"/><stop offset="56%" stop-color="#000" stop-opacity="0.85"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p06Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.94"/><stop offset="70%" stop-color="#000" stop-opacity="0.88"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
-    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M180_v1.jpg">
-      <image href="../../../../../artworks/masters/RUPTURE_M180_v1.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
-    </g>
-  <g id="layer-scrim"><circle cx="540" cy="640" r="340" fill="url(#t01p06Scrim0)"/><rect x="0" y="740" width="1080" height="610" fill="url(#t01p06Scrim1)"/></g>
-  <g id="layer-hud"><line x1="64" y1="355" x2="420" y2="355" stroke="#DDE3EC" stroke-opacity="0.42" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="180" x2="72" y2="180"/><line x1="64" y1="172" x2="64" y2="188"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="180" x2="1024" y2="180"/><line x1="1016" y1="172" x2="1016" y2="188"/></g></g>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../../../artworks/khaos_replicated_16/khaos_repl_06.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMax slice"/></g>
+  <g id="layer-scrim"><rect x="0" y="0" width="1080" height="420" fill="url(#t01p06Scrim0)"/><rect x="0" y="740" width="1080" height="610" fill="url(#t01p06Scrim1)"/></g>
+  <g id="layer-hud"><line x1="64" y1="348" x2="420" y2="348" stroke="#DDE3EC" stroke-opacity="0.42" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="174" x2="72" y2="174"/><line x1="64" y1="166" x2="64" y2="182"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="174" x2="1024" y2="174"/><line x1="1016" y1="166" x2="1016" y2="182"/></g></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">PHASE 02 // CULTURE</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">HOUSE PROTOCOL</text>
@@ -71,7 +68,7 @@
   </g>
   
   
-  <g id="layer-primary-display"><text x="64" y="245" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">THE DANCEFLOOR</text><text x="64" y="311" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">CODE.</text></g>
+  <g id="layer-primary-display"><text x="64" y="238" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">THE DANCEFLOOR</text><text x="64" y="304" text-anchor="start" fill="url(#t01p06DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="3">CODE.</text></g>
   
   
   <g id="layer-tech-rows">
@@ -95,6 +92,6 @@
         <text x="64" y="1053" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">05</text>
         <text x="1016" y="1053" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">BE PRESENT. RESPECT THE SPACE.</text>
       <line x1="64" y1="1075" x2="1016" y2="1075" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
-  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">THE DANCEFLOOR BELONGS TO EVERYONE.</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">SAFER SPACE</text></g>
+  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">THE DANCEFLOOR BELONGS TO EVERYONE.</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">SAFER SPACE</text></g>
   
 </svg>

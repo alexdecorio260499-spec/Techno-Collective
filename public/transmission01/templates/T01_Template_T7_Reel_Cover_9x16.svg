@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01pT7PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01pT7LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -54,16 +54,13 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="t01pT7Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000000" stop-opacity="0.76"/><stop offset="64%" stop-color="#000000" stop-opacity="0.40"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
-    <linearGradient id="t01pT7Scrim1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000000" stop-opacity="0.65"/><stop offset="60%" stop-color="#000000" stop-opacity="0.40"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
-    <linearGradient id="t01pT7Scrim2" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.8"/><stop offset="60%" stop-color="#000000" stop-opacity="0.50"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <radialGradient id="t01pT7Scrim0" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#000" stop-opacity="0.65"/><stop offset="64%" stop-color="#000" stop-opacity="0.34"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <linearGradient id="t01pT7Scrim1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0.65"/><stop offset="60%" stop-color="#000" stop-opacity="0.40"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01pT7Scrim2" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.8"/><stop offset="60%" stop-color="#000" stop-opacity="0.50"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1920" fill="#000000"/>
-    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M165_v1.jpg">
-      <image href="../../../artworks/masters/RUPTURE_M165_v1.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/>
-    </g>
-  <g id="layer-scrim"><circle cx="540" cy="960" r="420" fill="url(#t01pT7Scrim0)"/><rect x="0" y="0" width="1080" height="280" fill="url(#t01pT7Scrim1)"/><rect x="0" y="1580" width="1080" height="340" fill="url(#t01pT7Scrim2)"/></g>
-  <g id="layer-hud"><line x1="380" y1="1026" x2="700" y2="1026" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="532" y1="770" x2="548" y2="770"/><line x1="540" y1="762" x2="540" y2="778"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="532" y1="1140" x2="548" y2="1140"/><line x1="540" y1="1132" x2="540" y2="1148"/></g></g>
+  <rect x="0" y="0" width="1080" height="1920" fill="#000000"/><g id="layer-artwork"><image href="../../../artworks/khaos_replicated_16/khaos_repl_03.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/></g>
+  <g id="layer-scrim"><circle cx="485" cy="960" r="340" fill="url(#t01pT7Scrim0)"/><rect x="0" y="0" width="1080" height="260" fill="url(#t01pT7Scrim1)"/><rect x="0" y="1600" width="1080" height="320" fill="url(#t01pT7Scrim2)"/></g>
+  <g id="layer-hud"><line x1="360" y1="1022" x2="610" y2="1022" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="790" x2="493" y2="790"/><line x1="485" y1="782" x2="485" y2="798"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="1134" x2="493" y2="1134"/><line x1="485" y1="1126" x2="485" y2="1142"/></g></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS // REEL</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">TRANSMISSION 01</text>
@@ -83,13 +80,12 @@
     </g>
   
   
-  <g id="layer-primary-display"><text x="540" y="928" text-anchor="middle" fill="url(#t01pT7DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="64" letter-spacing="4">A NEW</text><text x="540" y="1006" text-anchor="middle" fill="url(#t01pT7DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="64" letter-spacing="4">FREQUENCY.</text></g>
-  <g id="layer-secondary-editorial"><text x="540" y="1072" text-anchor="middle" fill="#DCE3ED" font-family="Montserrat, sans-serif" font-weight="300" font-size="20" letter-spacing="10">MAURITIUS · 2027 · STAND BY</text></g>
+  <g id="layer-primary-display"><text x="485" y="928" text-anchor="middle" fill="url(#t01pT7DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="58" letter-spacing="4">A NEW</text><text x="485" y="1002" text-anchor="middle" fill="url(#t01pT7DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="58" letter-spacing="4">FREQUENCY.</text></g>
+  <g id="layer-secondary-editorial"><text x="485" y="1068" text-anchor="middle" fill="#DCE3ED" font-family="Montserrat, sans-serif" font-weight="300" font-size="19" letter-spacing="10">MAURITIUS · 2027 · STAND BY</text></g>
   
   
-  <g id="layer-details"><text x="540" y="1524" text-anchor="middle" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">CENTER 1080×1350 SAFE ZONE PRESERVES IG FEED CROP</text></g>
-  
-    <g id="layer-safe-zone-guide">
+  <g id="layer-details"><text x="540" y="1524" text-anchor="middle" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">CENTER 1080×1350 SAFE ZONE PRESERVES IG FEED CROP</text></g>
+  <g id="layer-safe-zone-guide">
       <rect x="0" y="285" width="1080" height="1350" fill="none" stroke="#7AE7FF" stroke-opacity="0.38" stroke-width="1.5" stroke-dasharray="10 8"/>
       <text x="540" y="314" text-anchor="middle" fill="#7AE7FF" fill-opacity="0.7" font-family="Montserrat, sans-serif" font-weight="500" font-size="12" letter-spacing="5">4:5 IG PROFILE FEED SAFE CROP BOUNDARY (1080 × 1350)</text>
     </g>

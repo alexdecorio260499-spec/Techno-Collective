@@ -33,8 +33,8 @@
     "eventDate": "12 March 2027",
     "sprintDaysRemaining": 9,
     "positioning": {
-      "headline": "Underground Cultural Movement — Not a Commercial Promoter",
-      "summary": "KHAOS launches Transmission 01 as a tightly curated, 150–200 capacity European-caliber underground techno gathering in Wolmar, Mauritius. Every post balances three visual worlds (KHAOS Universe, Human Experience, Information System) so the feed looks like an avant-garde music publication while driving measurable pre-registrations and advance ticket sell-out.",
+      "headline": "Underground Cultural Movement — Built on Edition G4 Monochrome Chrome DNA",
+      "summary": "KHAOS launches Transmission 01 as a tightly curated, 150–200 capacity European-caliber underground techno gathering in Wolmar, Mauritius. Powered exclusively by the 16 curated Edition G4 liquid-chrome sculptures, every post balances three visual worlds (KHAOS Universe, Human Experience, Information System) with standardized DJ Reel framing so the grid feels unmistakable while driving pre-registrations and advance ticket sell-out.",
       "pillars": [
         {
           "id": "01",
@@ -43,31 +43,31 @@
         },
         {
           "id": "02",
-          "name": "Three Visual Worlds Rhythm",
-          "detail": "Alternating Full Chrome Sculptures (Type A/D), Authentic Artist/Venue Footage + Minimal Chrome Trim (Type B), and Zero-Chrome Swiss Editorial Specs (Type C) prevents visual fatigue."
+          "name": "Edition G4 Liquid Chrome Consistency",
+          "detail": "Every sculptural visual draws exclusively from the 16 curated Edition G4 reference artworks (zero repeats), anchored in deep #000000 voids with architectural typography."
         },
         {
           "id": "03",
-          "name": "Zero Cliché, Zero Fabricated Claims",
-          "detail": "No generic club stock, no AI DJ portraits, no unverified audio specs or invented ticket countdowns. Every unconfirmed item stays gated behind [TO CONFIRM]."
+          "name": "Standardized DJ Announcement System",
+          "detail": "All 5 artist reveals share one locked cover architecture — switchable live between Symmetrical Dual-Side Chrome Frame or Clean Full-Bleed Standardized Cover (zero chrome)."
         },
         {
           "id": "04",
-          "name": "Coordinated Artist Co-Marketing",
-          "detail": "All 5 performances (8 individual artists across 3 B2Bs + 2 solos) receive turnkey 9:16 Reel kits, Collab invite schedules, and Story assets to multiply organic local + diaspora reach."
+          "name": "8-Artist Organic Collab Multiplier",
+          "detail": "All 5 performances (8 individual artists across 3 B2Bs + 2 solos) receive turnkey 9:16 Reel kits, Instagram Collab invites, and Story assets to multiply organic reach."
         }
       ]
     },
     "preLaunchSprint": [
       {
         "day": "DAY 1 · 25 DEC (TODAY)",
-        "focus": "Lock Visual Identity & All 8 Templates",
+        "focus": "Lock Visual Identity, G4 Pairings & DJ Frame Mode",
         "owner": "Creative Lead",
         "priority": "CRITICAL",
         "tasks": [
-          "Review 19-post Instagram Feed Mockup & approve visual sequence",
-          "Lock typography style & chrome artwork pairings inside Live SVG Customizer",
-          "Approve Artist Spotlight template (Type B) & Full Lineup poster (Post 14)"
+          "Review 19-post Instagram Feed Mockup powered by Edition G4 artworks",
+          "Decide DJ Announcement Style using the live IG Feed toggle: Symmetrical Chrome Frame vs Clean Standardized Cover (Zero Chrome)",
+          "Approve Full Lineup poster (Post 14) and all 8 Master Templates inside Live SVG Customizer"
         ]
       },
       {
@@ -76,9 +76,9 @@
         "owner": "Operations + Booking",
         "priority": "CRITICAL",
         "tasks": [
-          "Confirm ticketing platform (e.g. Partyapp / Otayo / Resident Advisor / Direct WhatsApp) & pre-registration link",
+          "Confirm ticketing platform & pre-registration link (Name + Email + WhatsApp opt-in)",
           "Request from all 5 acts: high-res photo, 15–25s vertical video clip, 1 audio stem, exact country tag & 3 musical descriptors",
-          "Decide & confirm: Doors time (22:00), Age limit (18+ / 21+), Filming/Phone policy, Coordinate dispatch channel (SMS / WhatsApp)"
+          "Confirm: Doors time (22:00), Age limit (18+ / 21+), Filming/Phone policy, GPS coordinate dispatch channel (SMS / WhatsApp)"
         ]
       },
       {
@@ -87,20 +87,20 @@
         "owner": "Motion + Design",
         "priority": "HIGH",
         "tasks": [
-          "Finalize Post 01 Reel (A New Frequency, 7–10s liquid chrome M165 motion + 40–55Hz sub-bass sound design via Kling/Veo)",
-          "Export Post 02 (Brand Anchor) and Post 03 (Core Ethos 4-slide carousel) at 1080×1350 PNG directly from Live SVG Customizer",
+          "Finalize Post 01 Reel (A New Frequency, 7–10s circular chrome portal motion + 40–55Hz sub-bass sound design)",
+          "Export Post 02 (Brand Anchor) and Post 03 (Core Ethos 4-slide carousel) at 1080×1350 PNG from Live SVG Customizer",
           "Produce Post 04 (Date Drop 12.03.27 Reel) & Post 05 (Event Concept Reel) audio-visual edits"
         ]
       },
       {
         "day": "DAYS 6–7 · 30–31 DEC",
-        "focus": "Profile Setup, Funnel & Bio Architecture",
+        "focus": "Profile Setup, Funnel & Dispatch List",
         "owner": "Digital / Social",
         "priority": "HIGH",
         "tasks": [
-          "Set @khaos.collective avatar, clean minimal bio, and pre-registration Link-in-Bio page (email + WhatsApp opt-in)",
-          "Design Story Highlight covers (AWAKENING / CODE / ARTISTS / INFO / DISPATCH) using chrome icons",
-          "Build WhatsApp Broadcast / SMS dispatch list infrastructure for ticket-holder GPS coordinate drops"
+          "Set @khaos.collective avatar, clean minimal bio, and pre-registration Link-in-Bio page",
+          "Design Story Highlight covers (AWAKENING / CODE / LINEUP / WOLMAR / PASSES)",
+          "Build WhatsApp Broadcast / SMS dispatch infrastructure for ticket-holder GPS coordinate drops"
         ]
       },
       {
@@ -136,7 +136,7 @@
         "cadence": "Every 2–4 days (3 Reels + 1 Static Anchor + 1 4-Slide Carousel)",
         "tactics": [
           "Post 01 (3 Jan): Pure signal — no date, no venue, no artists. Let visual craft & sound design earn organic shares.",
-          "Post 02–03 (5 & 8 Jan): Anchor the KHAOS name and 4-pillar manifesto via saveable carousel.",
+          "Post 02–03 (5 & 8 Jan): Anchor the KHAOS wordmark and 4-pillar manifesto via saveable carousel.",
           "Post 04–05 (11 & 15 Jan): Drop 12.03.27 (subtle Independence Day resonance) + scale (5 performances · 8 hours · 1 dancefloor) and open Pre-Registration link in bio."
         ]
       },
@@ -162,7 +162,7 @@
         "cadence": "Strict 5-day artist drop rhythm (2, 7, 12, 17, 22 Feb) + Full Lineup (27 Feb)",
         "tactics": [
           "Every artist announcement MUST use Instagram Collab invite so the Reel publishes simultaneously on @khaos.collective and each artist's profile (8 total artist accounts!).",
-          "Provide every artist a turnkey pack 48h prior: 9:16 Reel file, 4:5 cover frame, 2 Story repost slides, exact caption & tagging time (19:00 MUT).",
+          "Provide every artist a turnkey pack 48h prior: 9:16 Reel file, standardized 4:5 cover frame, 2 Story repost slides, exact caption & tagging time (19:00 MUT).",
           "Highlight Dakatz b2b Mattéo (Hardware set) on 22 Feb as a distinctive live modular/hardware closer before the 27 Feb full poster."
         ]
       },
@@ -314,8 +314,8 @@
   "visualWorlds": [
     {
       "id": "A",
-      "name": "A. KHAOS UNIVERSE",
-      "role": "Full chrome artwork, abstract sculptures, identity statements, teasers & definitive posters.",
+      "name": "A. KHAOS UNIVERSE (EDITION G4 ARTWORKS)",
+      "role": "All 16 curated Edition G4 monochrome liquid chrome sculptures paired with architectural typography.",
       "posts": [
         "01",
         "02",
@@ -330,8 +330,8 @@
     },
     {
       "id": "B",
-      "name": "B. HUMAN EXPERIENCE",
-      "role": "Real photography & cinematic footage: artists, venue industrial architecture, sound setup & preparation + minimal chrome trim.",
+      "name": "B. HUMAN EXPERIENCE (SYMMETRICAL FRAME OR CLEAN COVER)",
+      "role": "Authentic DJ Reel & venue/sound footage — symmetrically framed on BOTH sides by Edition G4 chrome wings, or toggleable to pure zero-chrome standardized cover.",
       "posts": [
         "07",
         "08",
@@ -361,13 +361,13 @@
   "placeholderLegend": [
     {
       "type": "A",
-      "label": "FULL KHAOS ARTWORK",
-      "description": "Sculptural liquid chrome dominates the 4:5 canvas paired with restrained architectural typography."
+      "label": "FULL EDITION G4 ARTWORK",
+      "description": "Curated Edition G4 liquid chrome sculpture dominates the 4:5 canvas with architectural typography."
     },
     {
       "type": "B",
-      "label": "MINIMAL KHAOS ARTWORK ACCENT",
-      "description": "Real artist or venue photo/footage fills the frame; a 56–64px chrome strip anchors one margin."
+      "label": "SYMMETRICAL CHROME FRAME / CLEAN COVER",
+      "description": "Centered artist/venue Reel framed symmetrically on BOTH left & right sides by G4 chrome wings — or toggleable to clean zero-chrome full-bleed cover."
     },
     {
       "type": "C",
@@ -376,70 +376,67 @@
     },
     {
       "type": "D",
-      "label": "VIDEO REEL COVER (9:16 MOTION)",
-      "description": "Vertical kinetic motion Reel with clean 4:5 safe-zone profile cover, storyboard & audio brief."
+      "label": "VIDEO REEL COVER (G4 MOTION)",
+      "description": "Vertical kinetic motion Reel using Edition G4 sculptures with clean 4:5 safe-zone profile cover."
     }
   ],
   "creativeRules": [
+    "Use Edition G4 curated liquid-chrome artworks exclusively (all 16 unique sculptures, zero repeats).",
     "Do not put the KHAOS logo on every post.",
-    "Do not use the same chrome artwork repeatedly as the main visual (all 16 chrome masters are 100% unique).",
-    "Use full artwork only where it genuinely adds value.",
-    "Use minimal artwork accents (56–64px edge strip) for artist and content-led announcements.",
+    "DJ announcements use either a balanced Symmetrical Dual-Side Chrome Frame OR a Clean Full-Bleed Standardized Cover (never a lopsided single-edge strip).",
     "Let actual footage, artists, architecture and event preparation carry the human experience.",
-    "Keep captions short, confident and intentional.",
-    "Avoid generic marketing language and exaggerated claims.",
-    "Do not invent technical specifications, venue details, artist descriptions or ticket statistics.",
-    "Keep all unconfirmed details clearly marked as [TO CONFIRM].",
-    "Do not create fictional AI photos of the actual artists or venue."
+    "Keep logistics, Essential Guide and Event Day (Type C) 100% zero-chrome editorial typography.",
+    "Keep captions short, confident and intentional — zero hype or fabricated ticket/audio figures.",
+    "Keep all unconfirmed details clearly marked as [TO CONFIRM]."
   ],
   "templatesSummary": [
     {
       "id": "T1",
       "filename": "T01_Template_T1_Hero_Statement",
-      "name": "T1 — Hero Chrome Statement",
+      "name": "T1 — Hero Chrome Statement (G4 #12)",
       "aspect": "4:5",
       "visualType": "A",
-      "useFor": "Brand Anchor (Post 02), Final Call (Post 18), Major Announcements",
+      "useFor": "Brand Anchor (Post 02), Dancefloor Code (06), Final Call (18)",
       "previewPng": "/transmission01/templates/T01_Template_T1_Hero_Statement.png",
       "editableSvg": "/transmission01/templates/T01_Template_T1_Hero_Statement.svg"
     },
     {
       "id": "T2",
       "filename": "T01_Template_T2_Manifesto_Carousel",
-      "name": "T2 — Manifesto / Ethos Carousel",
+      "name": "T2 — Manifesto / Ethos Carousel (G4 #07)",
       "aspect": "4:5",
       "visualType": "A",
-      "useFor": "Core Ethos (Post 03 — 4 Slides), Philosophy & Culture Carousels",
+      "useFor": "Core Ethos (Post 03 — 4 Slides) & Philosophy Carousels",
       "previewPng": "/transmission01/templates/T01_Template_T2_Manifesto_Carousel.png",
       "editableSvg": "/transmission01/templates/T01_Template_T2_Manifesto_Carousel.svg"
     },
     {
       "id": "T3",
       "filename": "T01_Template_T3_Artist_Spotlight",
-      "name": "T3 — Artist / B2B Spotlight (Photo Upload)",
+      "name": "T3 — DJ Spotlight (Symmetrical Frame / Clean)",
       "aspect": "4:5",
       "visualType": "B",
-      "useFor": "Posts 09–13 (All 5 Acts) — Drop real artist photo + minimal 56px chrome strip",
+      "useFor": "Posts 09–13 (All 5 Acts) — Symmetrical G4 Chrome Frame OR Clean Zero-Chrome Cover + Photo Upload",
       "previewPng": "/transmission01/templates/T01_Template_T3_Artist_Spotlight.png",
       "editableSvg": "/transmission01/templates/T01_Template_T3_Artist_Spotlight.svg"
     },
     {
       "id": "T4",
       "filename": "T01_Template_T4_Full_Lineup",
-      "name": "T4 — Full Lineup Poster (5 Acts)",
+      "name": "T4 — Full Lineup Poster (G4 #19 · 5 Acts)",
       "aspect": "4:5",
       "visualType": "A",
-      "useFor": "Full Lineup Reveal (Post 14) & Future Edition Lineup Posters",
+      "useFor": "Full Lineup Reveal (Post 14) — Iconic Edition G4 #19 16:9 Chrome Wave + 5 Acts",
       "previewPng": "/transmission01/templates/T01_Template_T4_Full_Lineup.png",
       "editableSvg": "/transmission01/templates/T01_Template_T4_Full_Lineup.svg"
     },
     {
       "id": "T5",
       "filename": "T01_Template_T5_Venue_Sound",
-      "name": "T5 — Venue & Sound Documentary",
+      "name": "T5 — Clean Standardized DJ / Reel Cover (No Chrome)",
       "aspect": "4:5",
       "visualType": "B",
-      "useFor": "Venue Teaser (Post 07), Sound (Post 08), Behind the Space / Prep (Sup B–C)",
+      "useFor": "Alternative Zero-Chrome Full-Bleed Standardized Cover for DJ Announcements, Venue & Sound Reels",
       "previewPng": "/transmission01/templates/T01_Template_T5_Venue_Sound.png",
       "editableSvg": "/transmission01/templates/T01_Template_T5_Venue_Sound.svg"
     },
@@ -456,10 +453,10 @@
     {
       "id": "T7",
       "filename": "T01_Template_T7_Reel_Cover_9x16",
-      "name": "T7 — 9:16 Reel Cover (With 4:5 Safe Zone)",
+      "name": "T7 — 9:16 Reel Cover (G4 #03 Portal + Safe Zone)",
       "aspect": "9:16",
       "visualType": "D",
-      "useFor": "Vertical Reel Covers for Posts 01, 04, 05, 17 & Supporting Reels",
+      "useFor": "Vertical 9:16 Reel Covers with 4:5 Profile Grid Safe-Zone Guide (Posts 01, 04, 05, 17)",
       "previewPng": "/transmission01/templates/T01_Template_T7_Reel_Cover_9x16.png",
       "editableSvg": "/transmission01/templates/T01_Template_T7_Reel_Cover_9x16.svg"
     },
@@ -484,14 +481,15 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "D",
-      "visualTypeLabel": "VIDEO REEL COVER (9:16 MOTION)",
+      "visualTypeLabel": "VIDEO REEL COVER (G4 PORTAL)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T7",
       "templateName": "T7 — Video Reel Cover",
       "status": "In Production",
-      "artwork": "RUPTURE_M165_v1.jpg",
-      "artworkTitle": "RUPTURE_M165 (T7 — Video Reel Cover)",
+      "artwork": "khaos_repl_03.jpg",
+      "artworkTitle": "G4_REPL_03 (T7 — Video Reel Cover)",
       "video": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_01_M165.mp4",
       "videoPoster": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_01_M165_poster.jpg",
       "fileStem": "T01_POST_01",
@@ -499,11 +497,11 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_01_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_01.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_01.svg",
-      "creativeDirection": "7–10 second cinematic animation of liquid chrome emerging, folding, shifting and subtly fracturing on deep obsidian. High contrast, minimal deliberate movement.",
+      "creativeDirection": "Edition G4 circular chrome portal (repl_03) animated for 7–10s with liquid silver rim emergence framing crisp centered typography in the dark center sanctuary.",
       "concept": "The first signal that something different is coming.",
       "onScreenCopy": "A NEW FREQUENCY.\nMAURITIUS · 2027\nSTAND BY.",
       "caption": "A new chapter begins. Stay tuned.",
-      "productionNotes": "Animated 9:16 liquid chrome motion from RUPTURE_M165 (7–10s). Pair with 40–55 Hz sub-bass drone + sparse metallic transient at 00:06. No event info or artist names yet.",
+      "productionNotes": "Animate circular liquid chrome ring (G4 #03) keeping center dark/blank for type lockup. Pair with 40–55 Hz sub-bass drone + sparse metallic transient at 00:06.",
       "placeholderSpec": {
         "kind": "video-reel",
         "aspect": "9:16",
@@ -511,19 +509,19 @@
           {
             "shot": "01",
             "time": "00:00 – 00:03",
-            "visual": "Pure obsidian darkness; hairline silver rim catches emerging liquid mercury ridge.",
+            "visual": "Pure obsidian darkness; hairline silver rim catches emerging circular liquid mercury ring.",
             "copy": ""
           },
           {
             "shot": "02",
             "time": "00:03 – 00:06",
-            "visual": "Slow viscous folding & subtle surface tension fracture framing blank center.",
+            "visual": "Slow viscous folding & subtle surface tension ripples while center stays pure black.",
             "copy": "A NEW FREQUENCY."
           },
           {
             "shot": "03",
             "time": "00:06 – 00:10",
-            "visual": "Metal settles into stillness; crisp minimal type locks into safe zone before hard cut.",
+            "visual": "Chrome settles into stillness; minimal type locks inside the portal before hard cut.",
             "copy": "MAURITIUS · 2027 · STAND BY."
           }
         ],
@@ -539,14 +537,15 @@
       "format": "Static post",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "A",
-      "visualTypeLabel": "FULL KHAOS ARTWORK",
+      "visualTypeLabel": "FULL KHAOS ARTWORK (G4 #12)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T1",
       "templateName": "T1 — Hero Statement",
       "status": "Planned",
-      "artwork": "RUPTURE_M176_v1.jpg",
-      "artworkTitle": "RUPTURE_M176 (T1 — Hero Statement)",
+      "artwork": "khaos_repl_12.jpg",
+      "artworkTitle": "G4_REPL_12 (T1 — Hero Statement)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_02",
@@ -554,11 +553,11 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_02_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_02.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_02.svg",
-      "creativeDirection": "Strong brushed-chrome sculpture paired with the bespoke extended KHAOS vector wordmark. First definitive brand statement.",
+      "creativeDirection": "Edition G4 signature opening sculpture (repl_12): lower circular chrome loop leaves the upper 45% in deep obsidian void for the monumental KHAOS vector chrome wordmark.",
       "concept": "The official introduction of KHAOS.",
       "onScreenCopy": "KHAOS\nUNDERGROUND TECHNO COLLECTIVE\nMAURITIUS · EST. 2026",
       "caption": "Independent. Underground. Open-minded. Welcome to KHAOS.",
-      "productionNotes": "Balance wordmark scale with RUPTURE_M176 sculpture. Zero excessive additional copy.",
+      "productionNotes": "Exact G4 #12 spatial balance: upper pure black void houses the KHAOS wordmark without touching the lower chrome loop.",
       "placeholderSpec": {
         "kind": "full-artwork",
         "aspect": "4:5"
@@ -573,14 +572,15 @@
       "format": "4-slide carousel",
       "isReel": false,
       "isCarousel": true,
+      "isArtistPost": false,
       "visualType": "A",
-      "visualTypeLabel": "FULL KHAOS ARTWORK (4 SLIDES)",
+      "visualTypeLabel": "FULL KHAOS ARTWORK (G4 #07 · 4 SLIDES)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T2",
       "templateName": "T2 — Manifesto Carousel",
       "status": "Planned",
-      "artwork": "RUPTURE_M173_v1.jpg",
-      "artworkTitle": "RUPTURE_M173 (T2 — Manifesto Carousel)",
+      "artwork": "khaos_repl_07.jpg",
+      "artworkTitle": "G4_REPL_07 (T2 — Manifesto Carousel)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_03",
@@ -588,7 +588,7 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_03_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_03.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_03.svg",
-      "creativeDirection": "Consistent dark split-eclipse chrome artwork across all 4 slides with crisp editorial statements and pillar indices. No logo repetition on inner slides.",
+      "creativeDirection": "Edition G4 minimalist curving tendril (repl_07) leaves a vast pure-black left field across all 4 slides for ultra-crisp manifesto statements and pillar indices.",
       "concept": "Communicate the collective's philosophy and four non-negotiable pillars.",
       "onScreenCopy": "01 — WE DO NOT REPEAT. [SONIC INTEGRITY]\n02 — WE DO NOT CONFORM. [FREEDOM OF EXPRESSION]\n03 — WE CHALLENGE THE EXPECTED. [RESPECT & CONNECTION]\n04 — WE CREATE OUR OWN SPACE. [CONSTANT EVOLUTION]",
       "caption": "No formulas. No boxes. No compromises. Just a space built around music, freedom and connection.",
@@ -685,14 +685,15 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "D",
-      "visualTypeLabel": "VIDEO REEL COVER (DATE DROP)",
+      "visualTypeLabel": "VIDEO REEL COVER (G4 #04)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T7",
       "templateName": "T7 — Video Reel Cover",
       "status": "Planned",
-      "artwork": "RUPTURE_M178_v1.jpg",
-      "artworkTitle": "RUPTURE_M178 (T7 — Video Reel Cover)",
+      "artwork": "khaos_repl_04.jpg",
+      "artworkTitle": "G4_REPL_04 (T7 — Video Reel Cover)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_04",
@@ -700,11 +701,11 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_04_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_04.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_04.svg",
-      "creativeDirection": "Short dramatic metallic motion animation where 12.03.27 dominates the frame. Subtle Independence Day resonance around freedom without national clichés.",
+      "creativeDirection": "Edition G4 crystalline angular shard sculpture (repl_04) with deep lower obsidian pocket anchoring massive 12.03.27 date typography. Zero national flag clichés.",
       "concept": "Reveal the date of the first KHAOS gathering — Friday, 12 March 2027.",
       "onScreenCopy": "12.03.27\nINDEPENDENCE DAY · MAURITIUS\nSAVE THE DATE\nKHAOS — TRANSMISSION 01",
       "caption": "A different kind of Independence Day gathering.\n\nFriday, 12 March 2027. Keep the date free.",
-      "productionNotes": "Zero flags or patriotic visuals. Focus on freedom, independence and the KHAOS identity.",
+      "productionNotes": "Zero flags or patriotic visuals. Focus on freedom, independence and the KHAOS monochrome identity.",
       "placeholderSpec": {
         "kind": "video-reel",
         "aspect": "9:16",
@@ -712,13 +713,13 @@
           {
             "shot": "01",
             "time": "00:00 – 00:04",
-            "visual": "Dark concrete & brushed steel shadows sweeping fast across frame.",
+            "visual": "Dark concrete & brushed chrome shards sweeping across frame.",
             "copy": "INDEPENDENCE. IN ITS OWN FREQUENCY."
           },
           {
             "shot": "02",
             "time": "00:04 – 00:08",
-            "visual": "Hard kinetic cut as liquid chrome prism snaps into crystalline stillness.",
+            "visual": "Hard kinetic cut as crystalline chrome formation locks tight.",
             "copy": "12.03.27 · INDEPENDENCE DAY · MAURITIUS"
           },
           {
@@ -740,14 +741,15 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "D",
-      "visualTypeLabel": "VIDEO REEL COVER (AV FILM)",
+      "visualTypeLabel": "VIDEO REEL COVER (G4 #10)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T7",
       "templateName": "T7 — Video Reel Cover",
       "status": "Planned",
-      "artwork": "RUPTURE_M183_v1.jpg",
-      "artworkTitle": "RUPTURE_M183 (T7 — Video Reel Cover)",
+      "artwork": "khaos_repl_10.jpg",
+      "artworkTitle": "G4_REPL_10 (T7 — Video Reel Cover)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_05",
@@ -755,7 +757,7 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_05_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_05.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_05.svg",
-      "creativeDirection": "Audiovisual identity film combining panoramic liquid chrome wave, architectural light beams and sub-bass design. Pure black technical framing.",
+      "creativeDirection": "Edition G4 16:9 sculptural intersection burst (repl_10) framed unstretched in pure black architectural dossier bands — identical monument energy to G4 Post 04.",
       "concept": "Introduce the scale and architecture of the first KHAOS gathering.",
       "onScreenCopy": "TRANSMISSION 01\n5 PERFORMANCES\n8 HOURS OF SOUND\nONE DANCEFLOOR\n12.03.27",
       "caption": "Five performances. Eight hours of sound. One carefully curated space.\n\nThe first KHAOS gathering.",
@@ -773,7 +775,7 @@
           {
             "shot": "02",
             "time": "00:05 – 00:12",
-            "visual": "Original panoramic liquid chrome standing wave pulsing tightly to sub-bass tempo.",
+            "visual": "Sculptural chrome burst pulsing tightly to sub-bass tempo.",
             "copy": "5 PERFORMANCES · 8 HOURS OF SOUND"
           },
           {
@@ -801,14 +803,15 @@
       "format": "Static post or carousel",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "A",
-      "visualTypeLabel": "FULL KHAOS ARTWORK",
+      "visualTypeLabel": "FULL KHAOS ARTWORK (G4 #06)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T1",
       "templateName": "T1 — Hero Statement",
       "status": "Planned",
-      "artwork": "RUPTURE_M180_v1.jpg",
-      "artworkTitle": "RUPTURE_M180 (T1 — Hero Statement)",
+      "artwork": "khaos_repl_06.jpg",
+      "artworkTitle": "G4_REPL_06 (T1 — Hero Statement)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_06",
@@ -816,7 +819,7 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_06_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_06.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_06.svg",
-      "creativeDirection": "Orbital obsidian mercury halo encircling the five non-negotiable dancefloor principles in razor-sharp uppercase type.",
+      "creativeDirection": "Edition G4 flowing chrome silk folds (repl_06) paired with a clean dark lower sanctuary for the five non-negotiable dancefloor principles.",
       "concept": "Communicate the culture, respect, and safety standards of the dancefloor.",
       "onScreenCopy": "THE DANCEFLOOR CODE.\n\n01 — RESPECT EVERYONE.\n02 — NO HARASSMENT. NO EXCEPTIONS.\n03 — LOOK OUT FOR ONE ANOTHER.\n04 — EXPRESS YOURSELF FREELY.\n05 — BE PRESENT. RESPECT THE SPACE.",
       "caption": "The dancefloor belongs to everyone. Respect is non-negotiable.",
@@ -835,14 +838,15 @@
       "format": "Instagram Reel or static post",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "B",
-      "visualTypeLabel": "PHOTO + MINIMAL CHROME ACCENT",
+      "visualTypeLabel": "SYMMETRICAL CHROME FRAME (G4 #14)",
       "visualWorld": "HUMAN EXPERIENCE",
       "template": "T5",
-      "templateName": "T5 — Venue & Sound Editorial",
+      "templateName": "T5 — Venue & Sound Documentary",
       "status": "Planned",
-      "artwork": "RUPTURE_M185_v1.jpg",
-      "artworkTitle": "RUPTURE_M185 (T5 — Venue & Sound Editorial)",
+      "artwork": "khaos_repl_14.jpg",
+      "artworkTitle": "G4_REPL_14 (T5 — Venue & Sound Documentary)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_07",
@@ -850,13 +854,13 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_07_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_07.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_07.svg",
-      "creativeDirection": "Real cropped concrete, cylindrical structure and banyan root shadows fill 93% of the frame; a 64px vertical KHAOS chrome accent strip anchors the right margin.",
+      "creativeDirection": "Centered venue photography/clip framed symmetrically on BOTH sides by Edition G4 #14 chrome wings (or toggleable to Clean Full-Bleed Zero-Chrome in Live Customizer).",
       "concept": "Reveal the industrial + natural atmosphere in Wolmar without exposing the exact venue.",
       "onScreenCopy": "NOT EVERY SPACE IS MEANT TO BE FOUND.\nA HIDDEN STRUCTURE.\nA DIFFERENT FREQUENCY.\nLOCATION: WOLMAR · MAURITIUS",
       "caption": "Hidden in plain sight. A place where nature and industrial architecture meet.\n\nThe coordinates will come later.",
-      "productionNotes": "Secret industrial venue in Wolmar near a large banyan tree. Keep location mysterious. Upload real cropped site photography in the Live SVG Customizer.",
+      "productionNotes": "Secret industrial venue in Wolmar near a large banyan tree. Upload real cropped site photography in the Live SVG Customizer.",
       "placeholderSpec": {
-        "kind": "minimal-accent",
+        "kind": "symmetrical-frame",
         "aspect": "4:5"
       }
     },
@@ -869,14 +873,15 @@
       "format": "Reel or static editorial post",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "B",
-      "visualTypeLabel": "PHOTO + MINIMAL CHROME ACCENT",
+      "visualTypeLabel": "SYMMETRICAL CHROME FRAME (G4 #09)",
       "visualWorld": "HUMAN EXPERIENCE",
       "template": "T5",
-      "templateName": "T5 — Venue & Sound Editorial",
+      "templateName": "T5 — Venue & Sound Documentary",
       "status": "Planned",
-      "artwork": "RUPTURE_M179_v1.jpg",
-      "artworkTitle": "RUPTURE_M179 (T5 — Venue & Sound Editorial)",
+      "artwork": "khaos_repl_09.jpg",
+      "artworkTitle": "G4_REPL_09 (T5 — Venue & Sound Documentary)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_08",
@@ -884,13 +889,13 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_08_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_08.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_08.svg",
-      "creativeDirection": "Authentic monochrome photography/clip of sound setup & mixer hardware paired with a thin 64px left chrome identity edge strip.",
+      "creativeDirection": "Authentic monochrome photography/clip of sound setup & mixer hardware framed symmetrically on both flanks by G4 #09 panoramic liquid waves (toggleable to Clean Full-Bleed).",
       "concept": "Communicate that sound fidelity and room energy sit at the center of KHAOS.",
       "onScreenCopy": "SOUND IS NOT BACKGROUND.\nIT'S THE EXPERIENCE.\nBUILT AROUND THE MUSIC.",
       "caption": "Every detail matters. The sound, the space, the atmosphere.\n\nWe're building the night around the music.",
       "productionNotes": "Use real sound-system/soundcheck footage only. NEVER advertise unverified subwoofer sizes, Hz figures, or custom rig claims unless confirmed by provider.",
       "placeholderSpec": {
-        "kind": "minimal-accent",
+        "kind": "symmetrical-frame",
         "aspect": "4:5"
       }
     },
@@ -903,8 +908,9 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": true,
       "visualType": "B",
-      "visualTypeLabel": "ARTIST REEL + CHROME ACCENT",
+      "visualTypeLabel": "DJ REEL — SYMMETRICAL FRAME / CLEAN COVER",
       "visualWorld": "HUMAN EXPERIENCE",
       "template": "T3",
       "templateName": "T3 — Artist Spotlight",
@@ -912,8 +918,8 @@
       "artistName": "Annoying Prophet b2b Accent Aigu",
       "artistCountry": "[COUNTRY TO CONFIRM]",
       "artistDescriptors": "[MUSICAL DESCRIPTORS TO CONFIRM]",
-      "artwork": "RUPTURE_M172_v1.jpg",
-      "artworkTitle": "RUPTURE_M172 (T3 — Artist Spotlight)",
+      "artwork": "khaos_repl_01.jpg",
+      "artworkTitle": "G4_REPL_01 (T3 — Artist Spotlight)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_09",
@@ -921,13 +927,13 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_09_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_09.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_09.svg",
-      "creativeDirection": "Authentic vertical live/studio footage of Annoying Prophet & Accent Aigu paired with a razor 56px right chrome trim and locked Artist Series typography.",
+      "creativeDirection": "Standardized DJ Reel Cover framing authentic vertical footage symmetrically on BOTH sides with G4 #01 liquid chrome wings — or switchable to Clean Zero-Chrome Full-Bleed cover in 1 click.",
       "concept": "First performance reveal — Annoying Prophet b2b Accent Aigu.",
       "onScreenCopy": "KHAOS PRESENTS\nAnnoying Prophet b2b Accent Aigu\n[COUNTRY TO CONFIRM] · B2B SET\n[MUSICAL DESCRIPTORS TO CONFIRM]\nCOME EARLY. LEAVE LATE.\n12.03.27 · TRANSMISSION 01",
       "caption": "01 // Annoying Prophet b2b Accent Aigu [COUNTRY TO CONFIRM].\n\nOpening the artist series for the first KHAOS transmission on Friday, 12 March 2027.\n\nCome early. Leave late.",
-      "productionNotes": "15–25s 9:16 Instagram Collab Reel. Use real footage from both artists. Confirm country & musical descriptors via Batch Fill before export.",
+      "productionNotes": "15–25s 9:16 Instagram Collab Reel. Toggle Symmetrical Chrome Frame vs Clean Full-Bleed Cover in Live Customizer to lock your team preference.",
       "placeholderSpec": {
-        "kind": "minimal-accent",
+        "kind": "symmetrical-frame",
         "aspect": "9:16"
       }
     },
@@ -940,8 +946,9 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": true,
       "visualType": "B",
-      "visualTypeLabel": "ARTIST REEL + CHROME ACCENT",
+      "visualTypeLabel": "DJ REEL — SYMMETRICAL FRAME / CLEAN COVER",
       "visualWorld": "HUMAN EXPERIENCE",
       "template": "T3",
       "templateName": "T3 — Artist Spotlight",
@@ -949,8 +956,8 @@
       "artistName": "MUTECELL b2b AL [X]",
       "artistCountry": "[COUNTRY TO CONFIRM]",
       "artistDescriptors": "[MUSICAL DESCRIPTORS TO CONFIRM]",
-      "artwork": "RUPTURE_M175_v1.jpg",
-      "artworkTitle": "RUPTURE_M175 (T3 — Artist Spotlight)",
+      "artwork": "khaos_repl_15.jpg",
+      "artworkTitle": "G4_REPL_15 (T3 — Artist Spotlight)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_10",
@@ -958,13 +965,13 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_10_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_10.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_10.svg",
-      "creativeDirection": "Consistent 5-act Artist Reveal template adapted to MUTECELL & AL [X] pacing, monochrome grading, and 56px right chrome droplet accent.",
+      "creativeDirection": "Identical standardized DJ Reel architecture framed symmetrically on BOTH flanks by G4 #15 twisted chrome ribbon (or switchable to Clean Zero-Chrome cover).",
       "concept": "Second performance reveal — MUTECELL b2b AL [X].",
       "onScreenCopy": "KHAOS PRESENTS\nMUTECELL b2b AL [X]\n[COUNTRY TO CONFIRM] · B2B SET\n[MUSICAL DESCRIPTORS TO CONFIRM]\nCOME EARLY. LEAVE LATE.\n12.03.27 · TRANSMISSION 01",
       "caption": "02 // MUTECELL b2b AL [X] [COUNTRY TO CONFIRM].\n\nPart of the 8-hour sequence at Transmission 01 — 12.03.27, Wolmar, Mauritius.\n\nCome early. Leave late.",
       "productionNotes": "15–25s 9:16 Instagram Collab Reel. Confirm artist country & descriptors before lock.",
       "placeholderSpec": {
-        "kind": "minimal-accent",
+        "kind": "symmetrical-frame",
         "aspect": "9:16"
       }
     },
@@ -977,8 +984,9 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": true,
       "visualType": "B",
-      "visualTypeLabel": "ARTIST REEL + CHROME ACCENT",
+      "visualTypeLabel": "DJ REEL — SYMMETRICAL FRAME / CLEAN COVER",
       "visualWorld": "HUMAN EXPERIENCE",
       "template": "T3",
       "templateName": "T3 — Artist Spotlight",
@@ -986,8 +994,8 @@
       "artistName": "Lucca",
       "artistCountry": "[COUNTRY TO CONFIRM]",
       "artistDescriptors": "[MUSICAL DESCRIPTORS TO CONFIRM]",
-      "artwork": "RUPTURE_M156_v1.jpg",
-      "artworkTitle": "RUPTURE_M156 (T3 — Artist Spotlight)",
+      "artwork": "khaos_repl_11.jpg",
+      "artworkTitle": "G4_REPL_11 (T3 — Artist Spotlight)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_11",
@@ -995,13 +1003,13 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_11_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_11.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_11.svg",
-      "creativeDirection": "Authentic portrait/performance clip of Lucca paired with left-edge 56px liquid spiral chrome trim for alternating grid rhythm.",
+      "creativeDirection": "Identical standardized DJ Reel architecture framed symmetrically on BOTH flanks by G4 #11 diagonal chrome membrane (or switchable to Clean Zero-Chrome cover).",
       "concept": "Third performance reveal — Lucca.",
       "onScreenCopy": "KHAOS PRESENTS\nLucca\n[COUNTRY TO CONFIRM] · ARTIST\n[MUSICAL DESCRIPTORS TO CONFIRM]\nCOME EARLY. LEAVE LATE.\n12.03.27 · TRANSMISSION 01",
       "caption": "03 // Lucca [COUNTRY TO CONFIRM].\n\nTransmission 01 — Friday, 12 March 2027. Secret industrial venue, Wolmar.\n\nCome early. Leave late.",
       "productionNotes": "15–25s 9:16 Instagram Collab Reel. Confirm Lucca press footage, country and musical descriptors.",
       "placeholderSpec": {
-        "kind": "minimal-accent",
+        "kind": "symmetrical-frame",
         "aspect": "9:16"
       }
     },
@@ -1014,8 +1022,9 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": true,
       "visualType": "B",
-      "visualTypeLabel": "ARTIST REEL + CHROME ACCENT",
+      "visualTypeLabel": "DJ REEL — SYMMETRICAL FRAME / CLEAN COVER",
       "visualWorld": "HUMAN EXPERIENCE",
       "template": "T3",
       "templateName": "T3 — Artist Spotlight",
@@ -1023,8 +1032,8 @@
       "artistName": "Fraktal",
       "artistCountry": "[COUNTRY TO CONFIRM]",
       "artistDescriptors": "[MUSICAL DESCRIPTORS TO CONFIRM]",
-      "artwork": "RUPTURE_M167_v1.jpg",
-      "artworkTitle": "RUPTURE_M167 (T3 — Artist Spotlight)",
+      "artwork": "khaos_repl_05.jpg",
+      "artworkTitle": "G4_REPL_05 (T3 — Artist Spotlight)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_12",
@@ -1032,13 +1041,13 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_12_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_12.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_12.svg",
-      "creativeDirection": "Authentic artist clip paired with Fraktal audio stem and right-edge 56px chrome loop ribbon trim.",
+      "creativeDirection": "Identical standardized DJ Reel architecture framed symmetrically on BOTH flanks by G4 #05 organic chrome tunnel (or switchable to Clean Zero-Chrome cover).",
       "concept": "Fourth performance reveal — Fraktal.",
       "onScreenCopy": "KHAOS PRESENTS\nFraktal\n[COUNTRY TO CONFIRM] · ARTIST\n[MUSICAL DESCRIPTORS TO CONFIRM]\nCOME EARLY. LEAVE LATE.\n12.03.27 · TRANSMISSION 01",
       "caption": "04 // Fraktal [COUNTRY TO CONFIRM].\n\nFive performances across eight continuous hours on 12.03.27.\n\nCome early. Leave late.",
       "productionNotes": "15–25s 9:16 Instagram Collab Reel. Confirm country & musical descriptors with Fraktal.",
       "placeholderSpec": {
-        "kind": "minimal-accent",
+        "kind": "symmetrical-frame",
         "aspect": "9:16"
       }
     },
@@ -1051,8 +1060,9 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": true,
       "visualType": "B",
-      "visualTypeLabel": "ARTIST REEL + CHROME ACCENT",
+      "visualTypeLabel": "DJ REEL — SYMMETRICAL FRAME / CLEAN COVER",
       "visualWorld": "HUMAN EXPERIENCE",
       "template": "T3",
       "templateName": "T3 — Artist Spotlight",
@@ -1060,8 +1070,8 @@
       "artistName": "Dakatz b2b Mattéo (Hardware set)",
       "artistCountry": "[COUNTRY TO CONFIRM]",
       "artistDescriptors": "LIVE HARDWARE SET · [DESCRIPTORS TO CONFIRM]",
-      "artwork": "RUPTURE_M160_v1.jpg",
-      "artworkTitle": "RUPTURE_M160 (T3 — Artist Spotlight)",
+      "artwork": "khaos_repl_17.jpg",
+      "artworkTitle": "G4_REPL_17 (T3 — Artist Spotlight)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_13",
@@ -1069,13 +1079,13 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_13_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_13.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_13.svg",
-      "creativeDirection": "Close-up live hardware performance clips of Dakatz & Mattéo paired with left-edge 56px draped chrome accent trim.",
+      "creativeDirection": "Identical standardized DJ Reel architecture framed symmetrically on BOTH flanks by G4 #17 sculpted chrome crest (or switchable to Clean Zero-Chrome cover).",
       "concept": "Fifth and final performance reveal — Dakatz b2b Mattéo (Hardware set).",
       "onScreenCopy": "KHAOS PRESENTS\nDakatz b2b Mattéo (Hardware set)\n[COUNTRY TO CONFIRM] · LIVE HARDWARE B2B\n[MUSICAL DESCRIPTORS TO CONFIRM]\nCOME EARLY. LEAVE LATE.\n12.03.27 · TRANSMISSION 01",
       "caption": "05 // Dakatz b2b Mattéo (Hardware set) [COUNTRY TO CONFIRM].\n\nCompleting the Transmission 01 lineup. Friday, 12 March 2027 — Mauritius.\n\nCome early. Leave late.",
       "productionNotes": "15–25s 9:16 Instagram Collab Reel. Feature real hardware/modular gear in action. Confirm country & audio stem.",
       "placeholderSpec": {
-        "kind": "minimal-accent",
+        "kind": "symmetrical-frame",
         "aspect": "9:16"
       }
     },
@@ -1088,14 +1098,15 @@
       "format": "Static poster",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "A",
-      "visualTypeLabel": "FULL KHAOS ARTWORK (LINEUP POSTER)",
+      "visualTypeLabel": "FULL KHAOS ARTWORK (G4 #19 LINEUP)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T4",
       "templateName": "T4 — Full Lineup Poster",
       "status": "Planned",
-      "artwork": "RUPTURE_M184_v1.jpg",
-      "artworkTitle": "RUPTURE_M184 (T4 — Full Lineup Poster)",
+      "artwork": "khaos_repl_19.jpg",
+      "artworkTitle": "G4_REPL_19 (T4 — Full Lineup Poster)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_14",
@@ -1103,11 +1114,11 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_14_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_14.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_14.svg",
-      "creativeDirection": "Monumental tectonic chrome monolith framed behind a razor-sharp architectural 5-row lineup panel. All b2b and (Hardware set) tags cleanly legible at mobile feed size.",
+      "creativeDirection": "Edition G4 signature Lineup sculpture (repl_19 16:9 chrome wave) unstretched between the KHAOS header and the razor-clean 5-performance Transmission 01 billing matrix.",
       "concept": "Bring all five Transmission 01 performances together in one definitive poster.",
       "onScreenCopy": "KHAOS\nTRANSMISSION 01\nTHE LINEUP\n\nAnnoying Prophet b2b Accent Aigu\nMUTECELL b2b AL [X]\nLucca\nFraktal\nDakatz b2b Mattéo (Hardware set)\n\nFIVE PERFORMANCES. EIGHT HOURS.\nCOME EARLY. LEAVE LATE.\n12.03.27 · MAURITIUS",
       "caption": "Five performances. One dancefloor. Eight hours of sound.\n\nTransmission 01 — Friday, 12 March 2027.",
-      "productionNotes": "Verify spelling & capitalization of all 5 acts before final export. Do not overcrowd poster.",
+      "productionNotes": "Uses Edition G4 #19 unstretched 16:9 liquid chrome wave with all 5 verified billing lines clearly legible below.",
       "placeholderSpec": {
         "kind": "full-artwork",
         "aspect": "4:5"
@@ -1122,6 +1133,7 @@
       "format": "Static editorial post",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "C",
       "visualTypeLabel": "NO CHROME — PURE EDITORIAL",
       "visualWorld": "INFORMATION SYSTEM",
@@ -1156,6 +1168,7 @@
       "format": "5-slide carousel",
       "isReel": false,
       "isCarousel": true,
+      "isArtistPost": false,
       "visualType": "C",
       "visualTypeLabel": "NO CHROME — 5-SLIDE GUIDE",
       "visualWorld": "INFORMATION SYSTEM",
@@ -1377,14 +1390,15 @@
       "format": "Instagram Reel",
       "isReel": true,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "D",
-      "visualTypeLabel": "VIDEO REEL COVER (COUNTDOWN)",
+      "visualTypeLabel": "VIDEO REEL COVER (G4 #16)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T7",
       "templateName": "T7 — Video Reel Cover",
       "status": "Planned",
-      "artwork": "RUPTURE_M174_v1.jpg",
-      "artworkTitle": "RUPTURE_M174 (T7 — Video Reel Cover)",
+      "artwork": "khaos_repl_16.jpg",
+      "artworkTitle": "G4_REPL_16 (T7 — Video Reel Cover)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_17",
@@ -1392,7 +1406,7 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_17_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_17.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_17.svg",
-      "creativeDirection": "Fast rhythmic cuts between chrome glitch monolith, industrial shadows, light tests and venue prep. Intense edit with stark 7 DAYS OUT lockup.",
+      "creativeDirection": "Edition G4 sharp upward angular shards (repl_16) paired with bold upper-left 7 DAYS OUT tension lockup.",
       "concept": "High-energy T-minus 7 days countdown Reel.",
       "onScreenCopy": "7 DAYS OUT.\nTRANSMISSION 01\n12.03.27\nADVANCE PASSES ONLY.",
       "caption": "One week until the first transmission.\n\nNo door sales. Secure your pass in advance.",
@@ -1404,7 +1418,7 @@
           {
             "shot": "01",
             "time": "00:00 – 00:04",
-            "visual": "Fast 6-frame flash cuts: raw concrete, metallic glitch ridge, sharp shadow sweep.",
+            "visual": "Fast 6-frame flash cuts: raw concrete, angular chrome shards, sharp shadow sweep.",
             "copy": "7 DAYS OUT."
           },
           {
@@ -1432,14 +1446,15 @@
       "format": "Static poster or graphic",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "A",
-      "visualTypeLabel": "FULL KHAOS ARTWORK",
+      "visualTypeLabel": "FULL KHAOS ARTWORK (G4 #20)",
       "visualWorld": "KHAOS UNIVERSE",
       "template": "T1",
       "templateName": "T1 — Hero Statement",
       "status": "Planned",
-      "artwork": "RUPTURE_M186_v1.jpg",
-      "artworkTitle": "RUPTURE_M186 (T1 — Hero Statement)",
+      "artwork": "khaos_repl_20.jpg",
+      "artworkTitle": "G4_REPL_20 (T1 — Hero Statement)",
       "video": "",
       "videoPoster": "",
       "fileStem": "T01_POST_18",
@@ -1447,7 +1462,7 @@
       "squareUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_18_sq.jpg",
       "pngUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_18.png",
       "editableSvgUrl": "/campaign/editions/edition_khaos_transmission_01/posts/T01_POST_18.svg",
-      "creativeDirection": "Stark symmetrical inverted chrome apex beneath bold FINAL CALL headline and verified advance-pass-only policy.",
+      "creativeDirection": "Edition G4 signature Final Release 16:9 crossed kinetic beams (repl_20) unstretched inside pure obsidian monument bands beneath bold FINAL CALL headline.",
       "concept": "Create real urgency without fabricating ticket numbers or percentages.",
       "onScreenCopy": "FINAL CALL.\nLIMITED CAPACITY.\nNO DOOR SALES.\nADVANCE PASSES ONLY.\n12.03.27",
       "caption": "The final passes are available.\n\nOnce capacity is reached, ticket sales close.",
@@ -1466,6 +1481,7 @@
       "format": "Static graphic + Instagram Stories",
       "isReel": false,
       "isCarousel": false,
+      "isArtistPost": false,
       "visualType": "C",
       "visualTypeLabel": "NO CHROME — EVENT DAY SLATE",
       "visualWorld": "INFORMATION SYSTEM",
@@ -1522,13 +1538,13 @@
       "format": "Instagram Reel (20–30s)",
       "timing": "Late January 2027",
       "visualType": "B",
-      "visualTypeLabel": "MINIMAL KHAOS ACCENT",
+      "visualTypeLabel": "SYMMETRICAL FRAME / CLEAN",
       "visualWorld": "HUMAN EXPERIENCE",
       "status": "Planned",
-      "artwork": "artworks/masters/RUPTURE_M180_v1.jpg",
+      "artwork": "artworks/khaos_replicated_16/khaos_repl_09.jpg",
       "onScreenCopy": "A FREQUENCY OF OUR OWN.",
       "caption": "Fast, hypnotic, driving. A signal of the sound shaping Transmission 01.",
-      "creativeDirection": "20–30s curated track excerpt over raw vinyl/CDJ platter macro with thin KHAOS corner trim. No artist reveal.",
+      "creativeDirection": "20–30s curated track excerpt over raw vinyl/CDJ platter macro. No artist reveal.",
       "productionNotes": "Confirm track clearance before posting."
     },
     {
@@ -1538,10 +1554,10 @@
       "format": "Instagram Reel",
       "timing": "February 2027",
       "visualType": "B",
-      "visualTypeLabel": "MINIMAL KHAOS ACCENT",
+      "visualTypeLabel": "SYMMETRICAL FRAME / CLEAN",
       "visualWorld": "HUMAN EXPERIENCE",
       "status": "Planned",
-      "artwork": "artworks/masters/RUPTURE_M177_v1.jpg",
+      "artwork": "artworks/khaos_replicated_16/khaos_repl_14.jpg",
       "onScreenCopy": "SOMEWHERE BETWEEN NATURE AND INDUSTRY.",
       "caption": "Texture, shadow, concrete, roots. The environment takes shape.",
       "creativeDirection": "Tight real architectural studies of concrete walls, banyan tree roots and daylight shadows in Wolmar.",
@@ -1554,10 +1570,10 @@
       "format": "Instagram Reel",
       "timing": "Early March 2027",
       "visualType": "B",
-      "visualTypeLabel": "MINIMAL KHAOS ACCENT",
+      "visualTypeLabel": "SYMMETRICAL FRAME / CLEAN",
       "visualWorld": "HUMAN EXPERIENCE",
       "status": "Planned",
-      "artwork": "artworks/masters/RUPTURE_M164_v1.jpg",
+      "artwork": "artworks/khaos_replicated_16/khaos_repl_11.jpg",
       "onScreenCopy": "EVERY DETAIL MATTERS.",
       "caption": "Hours before doors. Testing, wiring, tuning every detail.",
       "creativeDirection": "Documentary black-and-white vignettes of crew rigging lights, checking sound and wiring setups.",
@@ -1586,14 +1602,14 @@
       "format": "Instagram Reel or Story",
       "timing": "Early March 2027",
       "visualType": "B",
-      "visualTypeLabel": "MINIMAL KHAOS ACCENT",
+      "visualTypeLabel": "SYMMETRICAL FRAME / CLEAN",
       "visualWorld": "HUMAN EXPERIENCE",
       "status": "Planned",
-      "artwork": "artworks/masters/RUPTURE_M174_v1.jpg",
+      "artwork": "artworks/khaos_replicated_16/khaos_repl_01.jpg",
       "onScreenCopy": "THIS ONE IS FOR THE PEOPLE WHO GET IT.",
       "caption": "No hype. Just an open invitation to share eight hours together on the dancefloor.",
       "creativeDirection": "Unscripted candid vertical clips of organisers and Transmission 01 artists inviting the community.",
-      "productionNotes": "Authentic human footage only — corner KHAOS label without heavy overlays."
+      "productionNotes": "Authentic human footage only."
     }
   ]
 }

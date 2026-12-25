@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01pT1PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01pT1LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -54,15 +54,12 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="t01pT1Scrim0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000000" stop-opacity="0.78"/><stop offset="45%" stop-color="#000000" stop-opacity="0.73"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
-    <linearGradient id="t01pT1Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.84"/><stop offset="48%" stop-color="#000000" stop-opacity="0.79"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01pT1Scrim0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000" stop-opacity="0.45"/><stop offset="60%" stop-color="#000" stop-opacity="0.28"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01pT1Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.78"/><stop offset="60%" stop-color="#000" stop-opacity="0.48"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
-    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M176_v1.jpg">
-      <image href="../../../artworks/masters/RUPTURE_M176_v1.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
-    </g>
-  <g id="layer-scrim"><rect x="0" y="0" width="1080" height="430" fill="url(#t01pT1Scrim0)"/><rect x="0" y="1060" width="1080" height="290" fill="url(#t01pT1Scrim1)"/></g>
-  <g id="layer-hud"><line x1="64" y1="146" x2="1016" y2="146" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="146" x2="72" y2="146"/><line x1="64" y1="138" x2="64" y2="154"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="146" x2="1024" y2="146"/><line x1="1016" y1="138" x2="1016" y2="154"/></g></g>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../artworks/khaos_replicated_16/khaos_repl_12.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMax slice"/></g>
+  <g id="layer-scrim"><rect x="0" y="0" width="1080" height="280" fill="url(#t01pT1Scrim0)"/><rect x="0" y="1090" width="1080" height="260" fill="url(#t01pT1Scrim1)"/></g>
+  <g id="layer-hud"><line x1="64" y1="154" x2="1016" y2="154" stroke="#DDE3EC" stroke-opacity="0.24" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="540" x2="72" y2="540"/><line x1="64" y1="532" x2="64" y2="548"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="540" x2="1024" y2="540"/><line x1="1016" y1="532" x2="1016" y2="548"/></g></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS COLLECTIVE</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">TRANSMISSION 01</text>
@@ -70,7 +67,7 @@
     <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">MAURITIUS</text>
   </g>
   
-    <g id="layer-wordmark" opacity="1" transform="translate(150.00, 184.00) scale(0.802469)">
+    <g id="layer-wordmark" opacity="1" transform="translate(130.00, 196.00) scale(0.843621)">
       <g fill="url(#t01pT1ChromeMain)" stroke="url(#t01pT1ChromeSheen)" stroke-width="1.1" stroke-linejoin="miter">
         <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
         <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
@@ -78,14 +75,14 @@
         <path d="M 625,0 H 747 L 772,25 V 105 L 747,130 H 625 L 600,105 V 25 Z M 635,25 L 628,32 V 98 L 635,105 H 737 L 744,98 V 32 L 737,25 Z" fill-rule="evenodd"/>
         <path d="M 825,0 H 966 L 972,6 V 25 H 835 L 828,32 V 45 L 835,52 H 947 L 972,77 V 105 L 947,130 H 806 L 800,124 V 105 H 937 L 944,98 V 84 L 937,77 H 825 L 800,52 V 25 Z" fill-rule="evenodd"/>
       </g>
-      <text x="486" y="176" text-anchor="middle" fill="#C9D0DA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="19.93846153846154" letter-spacing="17.446153846153845">UNDERGROUND TECHNO COLLECTIVE</text>
+      <text x="486" y="176" text-anchor="middle" fill="#C9D0DA" font-family="Montserrat, Helvetica Neue, sans-serif" font-weight="300" font-size="20.15121951219512" letter-spacing="17.78048780487805">UNDERGROUND TECHNO COLLECTIVE</text>
     </g>
   
   
-  <g id="layer-primary-display"><text x="540" y="436" text-anchor="middle" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="54" letter-spacing="4">[HERO HEADLINE]</text></g>
-  <g id="layer-secondary-editorial"><text x="540" y="1200" text-anchor="middle" fill="#DCE3ED" font-family="Montserrat, sans-serif" font-weight="400" font-size="18" letter-spacing="9">[SUBHEADLINE · MAURITIUS · 12.03.27]</text></g>
+  <g id="layer-primary-display"><text x="540" y="452" text-anchor="middle" fill="url(#t01pT1DisplaySilver)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="46" letter-spacing="4">[HERO STATEMENT]</text></g>
+  <g id="layer-secondary-editorial"><text x="540" y="504" text-anchor="middle" fill="#D2D9E4" font-family="Montserrat, sans-serif" font-weight="300" font-size="18" letter-spacing="10">MAURITIUS · 12.03.27</text></g>
   
   
-  <g id="layer-details"><text x="64" y="1268" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">KHAOS — TRANSMISSION 01 // TEMPLATE T1</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">4:5 MASTER</text></g>
+  <g id="layer-details"><text x="64" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">KHAOS — TRANSMISSION 01 // TEMPLATE T1</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">4:5 MASTER</text></g>
   
 </svg>

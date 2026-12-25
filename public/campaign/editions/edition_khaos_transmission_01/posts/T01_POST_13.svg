@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01p13PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01p13LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -54,48 +54,56 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="t01p13Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.92"/><stop offset="58%" stop-color="#000000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
+    <linearGradient id="t01p13Scrim0" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000" stop-opacity="0.92"/><stop offset="58%" stop-color="#000" stop-opacity="0.86"/><stop offset="100%" stop-color="#000" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
-    <g id="layer-photo-stage">
-      <rect x="64" y="0" width="1016" height="1350" fill="url(#t01p13PhotoStageGrad)"/>
-      <!-- Subtle photographic viewfinder ticks (non-intrusive gallery framing) -->
-      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
-        <path d="M 128,168 h 22 M 128,168 v 22"/>
-        <path d="M 1016,168 h -22 M 1016,168 v 22"/>
-        <path d="M 128,792 h 22 M 128,792 v -22"/>
-        <path d="M 1016,792 h -22 M 1016,792 v -22"/>
-        <line x1="558" y1="480" x2="586" y2="480"/>
-        <line x1="572" y1="466" x2="572" y2="494"/>
-      </g>
-      <text x="572" y="534" text-anchor="middle" fill="#6F7889" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">DROP LIVE HARDWARE B2B FOOTAGE</text>
-      <text x="572" y="562" text-anchor="middle" fill="#464E5C" font-family="Montserrat, sans-serif" font-weight="400" font-size="11" letter-spacing="3">DAKATZ b2b MATTÉO (HARDWARE SET) · MODULAR / SYNTHS IN ACTION · 15–25s</text>
-    </g>
-    <g id="layer-chrome-accent-strip">
+    <g id="layer-chrome-symmetrical-frame">
       <defs>
-        <clipPath id="t01p13StripClip"><rect x="0" y="0" width="64" height="1350"/></clipPath>
+        <clipPath id="t01p13LeftWing"><rect x="0" y="0" width="76" height="1350"/></clipPath>
+        <clipPath id="t01p13RightWing"><rect x="1004" y="0" width="76" height="1350"/></clipPath>
+        <clipPath id="t01p13TopBotFrame"><rect x="76" y="0" width="928" height="1350"/></clipPath>
       </defs>
-      <rect x="0" y="0" width="64" height="1350" fill="#000000"/>
-      <image href="../../../../../artworks/masters/RUPTURE_M160_v1.jpg" x="-140" y="0" width="344" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p13StripClip)"/>
-      <line x1="64" y1="0" x2="64" y2="1350" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
-      <text transform="translate(36, 1286) rotate(-90)" text-anchor="start" fill="#FFFFFF" fill-opacity="0.72" font-family="Montserrat, sans-serif" font-weight="500" font-size="10" letter-spacing="5">KHAOS // IDENTITY ACCENT</text>
+      
+        <!-- Left chrome wing (centered focal crop of G4 sculpture so sculptural highlights stay rich) -->
+        <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_17.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p13LeftWing)"/>
+        <!-- Right chrome wing (exact horizontal mirror for perfect architectural symmetry!) -->
+        <g clip-path="url(#t01p13RightWing)">
+          <g transform="translate(1080, 0) scale(-1, 1)">
+            <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_17.jpg" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+        </g>
+        <!-- Subtle chrome top & bottom bars connecting the left/right frame -->
+        <image href="../../../../../artworks/khaos_replicated_16/khaos_repl_17.jpg" x="0" y="0" width="1080" height="1350" opacity="0.45" preserveAspectRatio="xMidYMid slice" clip-path="url(#t01p13TopBotFrame)"/>
+      
+      <!-- Centered matte video/photo window -->
+      <rect x="76" y="44" width="928" height="1262" fill="url(#t01p13PhotoStageGrad)"/>
+      <rect x="76" y="44" width="928" height="1262" fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="1.2"/>
+      <!-- Clean viewfinder registration marks inside centered window -->
+      <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" fill="none">
+        <path d="M 120,188 h 20 M 120,188 v 20"/>
+        <path d="M 960,188 h -20 M 960,188 v 20"/>
+        <path d="M 120,768 h 20 M 120,768 v -20"/>
+        <path d="M 960,768 h -20 M 960,768 v -20"/>
+        <line x1="528" y1="474" x2="552" y2="474"/>
+        <line x1="540" y1="462" x2="540" y2="486"/>
+      </g>
+      <text x="540" y="526" text-anchor="middle" fill="#747E90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">9:16 REEL / LIVE HARDWARE B2B STAGE</text>
+      <text x="540" y="554" text-anchor="middle" fill="#4B5464" font-family="Montserrat, sans-serif" font-weight="400" font-size="10.5" letter-spacing="2.8">DAKATZ b2b MATTÉO (HARDWARE SET) · SWITCH TO CLEAN COVER (NO CHROME) IN TOOLBAR</text>
     </g>
-  <g id="layer-scrim"><rect x="0" y="810" width="1080" height="540" fill="url(#t01p13Scrim0)"/></g>
-  <g id="layer-hud"><line x1="124" y1="1152" x2="1016" y2="1152" stroke="#DDE3EC" stroke-opacity="0.28" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="116" y1="840" x2="132" y2="840"/><line x1="124" y1="832" x2="124" y2="848"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="840" x2="1024" y2="840"/><line x1="1016" y1="832" x2="1016" y2="848"/></g></g>
+  <g id="layer-scrim" clip-path="url(#t01p13InnerWinClip)"><defs><clipPath id="t01p13InnerWinClip"><rect x="76" y="44" width="928" height="1262"/></clipPath></defs><rect x="0" y="830" width="1080" height="520" fill="url(#t01p13Scrim0)"/></g>
+  <g id="layer-hud"><line x1="120" y1="1128" x2="960" y2="1128" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="112" y1="826" x2="128" y2="826"/><line x1="120" y1="818" x2="120" y2="834"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="952" y1="826" x2="968" y2="826"/><line x1="960" y1="818" x2="960" y2="834"/></g></g>
   <g id="layer-micro-corners">
-    <text x="124" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
-    <text x="124" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 05 / 05</text>
-    <text x="1016" y="68" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:22</text>
-    <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">HARDWARE SET</text>
+    <text x="120" y="96" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
+    <text x="120" y="117" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">ARTIST 05 / 05</text>
+    <text x="960" y="96" text-anchor="end" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:22</text>
+    <text x="960" y="117" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">HARDWARE SET</text>
   </g>
   
-  <g id="layer-artist-badge">
-        <text x="124" y="886" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">05 / 05  //  LIVE HARDWARE B2B</text>
-      </g>
-  <g id="layer-primary-display"><text x="124" y="940" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="54" letter-spacing="2.5">DAKATZ B2B</text><text x="124" y="1004" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="54" letter-spacing="2.5">MATTÉO</text></g>
-  <g id="layer-secondary-editorial"><text x="124" y="1072" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="5">(HARDWARE SET) · [COUNTRY TO CONFIRM]</text><text x="124" y="1098" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="5">[MUSICAL DESCRIPTORS TO CONFIRM]</text></g>
+  <text x="120" y="870" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">05 / 05  //  LIVE HARDWARE B2B</text>
+  <g id="layer-primary-display"><text x="120" y="922" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="2.5">DAKATZ B2B</text><text x="120" y="984" text-anchor="start" fill="white" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="52" letter-spacing="2.5">MATTÉO</text></g>
+  <g id="layer-secondary-editorial"><text x="120" y="1052" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">(HARDWARE SET) · [COUNTRY TO CONFIRM]</text><text x="120" y="1077" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="4.5">[MUSICAL DESCRIPTORS TO CONFIRM]</text></g>
   
   
-  <g id="layer-details"><text x="124" y="1226" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">COME EARLY. LEAVE LATE.</text><text x="124" y="1252" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">12.03.27  //  TRANSMISSION 01 · MAURITIUS</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">▶ REEL</text></g>
+  <g id="layer-details"><text x="120" y="1198" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">COME EARLY. LEAVE LATE.</text><text x="120" y="1224" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4">12.03.27  //  TRANSMISSION 01 · MAURITIUS</text></g>
   
 </svg>

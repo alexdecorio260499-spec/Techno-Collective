@@ -40,9 +40,9 @@
       <stop offset="100%" stop-color="#B0B8C6"/>
     </linearGradient>
     <linearGradient id="t01p18PhotoStageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#13161D"/>
-      <stop offset="52%" stop-color="#0A0C10"/>
-      <stop offset="100%" stop-color="#050608"/>
+      <stop offset="0%" stop-color="#13161E"/>
+      <stop offset="52%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#040508"/>
     </linearGradient>
     <linearGradient id="t01p18LetterTopFeather" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#000000" stop-opacity="1"/>
@@ -54,15 +54,14 @@
       <stop offset="22%" stop-color="#000000" stop-opacity="1"/>
       <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="t01p18Scrim0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#000000" stop-opacity="0.84"/><stop offset="55%" stop-color="#000000" stop-opacity="0.79"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
-    <linearGradient id="t01p18Scrim1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#000000" stop-opacity="0.88"/><stop offset="52%" stop-color="#000000" stop-opacity="0.83"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></linearGradient>
   </defs>
-  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/>
-    <g id="layer-artwork" data-artwork="artworks/masters/RUPTURE_M186_v1.jpg">
-      <image href="../../../../artworks/masters/RUPTURE_M186_v1.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork">
+      <image href="../../../../artworks/khaos_replicated_16/khaos_repl_20.jpg" x="0" y="404" width="1080" height="540" preserveAspectRatio="xMidYMid meet"/>
+      <rect x="0" y="404" width="1080" height="44" fill="url(#t01p18LetterTopFeather)"/>
+      <rect x="0" y="900" width="1080" height="44" fill="url(#t01p18LetterBotFeather)"/>
     </g>
-  <g id="layer-scrim"><rect x="0" y="0" width="1080" height="470" fill="url(#t01p18Scrim0)"/><rect x="0" y="1030" width="1080" height="320" fill="url(#t01p18Scrim1)"/></g>
-  <g id="layer-hud"><line x1="64" y1="152" x2="1016" y2="152" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><line x1="64" y1="1178" x2="1016" y2="1178" stroke="#DDE3EC" stroke-opacity="0.25" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="152" x2="72" y2="152"/><line x1="64" y1="144" x2="64" y2="160"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="152" x2="1024" y2="152"/><line x1="1016" y1="144" x2="1016" y2="160"/></g></g>
+  
+  <g id="layer-hud"><line x1="64" y1="382" x2="1016" y2="382" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><line x1="64" y1="964" x2="1016" y2="964" stroke="#DDE3EC" stroke-opacity="0.35" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="382" x2="72" y2="382"/><line x1="64" y1="374" x2="64" y2="390"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="382" x2="1024" y2="382"/><line x1="1016" y1="374" x2="1016" y2="390"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="56" y1="964" x2="72" y2="964"/><line x1="64" y1="956" x2="64" y2="972"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="1008" y1="964" x2="1024" y2="964"/><line x1="1016" y1="956" x2="1016" y2="972"/></g></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">FINAL PASSES</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">T-MINUS 72H</text>
@@ -70,7 +69,7 @@
     <text x="1016" y="89" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">NO DOOR SALES</text>
   </g>
   
-    <g id="layer-wordmark" opacity="1" transform="translate(430.00, 1214.00) scale(0.226337)">
+    <g id="layer-wordmark" opacity="1" transform="translate(428.00, 1202.00) scale(0.230453)">
       <g fill="#FFFFFF" stroke="none" stroke-width="0" stroke-linejoin="miter">
         <path d="M 0,0 H 28 V 130 H 0 Z M 35,54 V 78 L 130,130 H 170 L 62,65 L 170,0 H 130 Z" fill-rule="evenodd"/>
         <path d="M 196,0 H 224 V 130 H 196 Z M 231,52 H 331 V 78 H 231 Z M 338,0 H 366 V 130 H 338 Z" fill-rule="evenodd"/>
@@ -82,10 +81,22 @@
     </g>
   
   
-  <g id="layer-primary-display"><text x="540" y="274" text-anchor="middle" fill="url(#t01p18DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="84" letter-spacing="4">FINAL CALL.</text></g>
-  <g id="layer-secondary-editorial"><text x="540" y="356" text-anchor="middle" fill="#E2E8F0" font-family="Montserrat, sans-serif" font-weight="400" font-size="18" letter-spacing="8">LIMITED CAPACITY · NO DOOR SALES</text><text x="540" y="386" text-anchor="middle" fill="#E2E8F0" font-family="Montserrat, sans-serif" font-weight="400" font-size="18" letter-spacing="8">ADVANCE PASSES ONLY · 12.03.27</text></g>
+  <g id="layer-primary-display"><text x="540" y="248" text-anchor="middle" fill="url(#t01p18DisplayChrome)" font-family="KHAOS Display, sans-serif" font-weight="400" font-size="80" letter-spacing="4">FINAL CALL.</text></g>
+  <g id="layer-secondary-editorial"><text x="540" y="318" text-anchor="middle" fill="#D8E0EC" font-family="Montserrat, sans-serif" font-weight="400" font-size="15" letter-spacing="6.5">LIMITED CAPACITY · NO DOOR SALES · ADVANCE PASSES ONLY</text></g>
   
-  
-  <g id="layer-details"><text x="64" y="1136" text-anchor="start" fill="#C2CAD6" font-family="Montserrat, sans-serif" font-weight="400" font-size="14" letter-spacing="4.2">ONCE CAPACITY IS REACHED, TICKET SALES CLOSE.</text><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">LINK IN BIO</text></g>
+  <g id="layer-tech-rows">
+        <line x1="64" y1="998" x2="1016" y2="998" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1034" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">CAPACITY</text>
+        <text x="1016" y="1034" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">~150–200 · ONCE REACHED, SALES CLOSE</text>
+      
+        <line x1="64" y1="1052" x2="1016" y2="1052" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1088" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">ACCESS</text>
+        <text x="1016" y="1088" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">ADVANCE PASSES ONLY · LINK IN BIO</text>
+      
+        <line x1="64" y1="1106" x2="1016" y2="1106" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/>
+        <text x="64" y="1142" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">DATE</text>
+        <text x="1016" y="1142" text-anchor="end" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">FRIDAY, 12 MARCH 2027 · WOLMAR</text>
+      <line x1="64" y1="1164" x2="1016" y2="1164" stroke="#DDE3EC" stroke-opacity="0.2" stroke-width="1"/></g>
+  <g id="layer-details"><text x="1016" y="1286" text-anchor="end" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4">12.03.27</text></g>
   
 </svg>
