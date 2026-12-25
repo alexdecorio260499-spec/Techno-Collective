@@ -305,7 +305,7 @@ const T01_POSTS = [
     editorialStyle: { x: 485, y: 726, size: 15, lineHeight: 26, tracking: 6, align: 'center', weight: 300, color: '#DCE3ED' },
     detailsBlock: { x: 64, y: 1258, align: 'left', items: ['03.01.27  //  INITIAL TRANSMISSION'] },
     footerRight: '▶ 9:16 MOTION',
-    crosshairs: [[485, 514], [485, 834]],
+    crosshairs: [],
     hairlines: [{ x1: 350, y1: 688, x2: 620, y2: 688, opacity: 0.4 }],
     storyboard: [
       { shot: '01', time: '00:00 – 00:03', visual: 'Obsidian black; circular liquid chrome rim catches studio light while center remains blank.', copy: '' },
@@ -1282,7 +1282,7 @@ const MASTER_TEMPLATES = [
       editorialStyle: { x: 485, y: 1024, size: 15, lineHeight: 28, tracking: 6, align: 'center', weight: 300, color: '#DCE3ED' },
       detailsBlock: { x: 540, y: 1524, align: 'center', items: ['CENTER 1080×1350 SAFE ZONE PRESERVES IG FEED CROP'] },
       footerRight: '',
-      crosshairs: [[485, 790], [485, 1134]],
+      crosshairs: [],
       hairlines: [{ x1: 360, y1: 980, x2: 610, y2: 980, opacity: 0.4 }]
     }
   },
@@ -1644,20 +1644,30 @@ function buildHtmlWrapper(svgContent, width = 1080, height = 1350, title = 'KHAO
 }
 
 function renderHtmlToPng(htmlPath, pngPath, width = 1080, height = 1350) {
-  execFileSync(
-    CHROME_BIN,
-    [
-      '--headless=new',
-      '--allow-file-access-from-files',
-      '--force-device-scale-factor=1',
-      `--window-size=${width},${height}`,
-      '--hide-scrollbars',
-      '--virtual-time-budget=1200',
-      `--screenshot=${pngPath}`,
-      `file://${htmlPath}`
-    ],
-    { stdio: 'pipe' }
-  );
+  const beforeMtime = fs.existsSync(pngPath) ? fs.statSync(pngPath).mtimeMs : 0;
+  try {
+    execFileSync(
+      CHROME_BIN,
+      [
+        '--headless=new',
+        '--allow-file-access-from-files',
+        '--force-device-scale-factor=1',
+        `--window-size=${width},${height}`,
+        '--hide-scrollbars',
+        '--virtual-time-budget=1200',
+        `--screenshot=${pngPath}`,
+        `file://${htmlPath}`
+      ],
+      { stdio: 'pipe', timeout: 45000 }
+    );
+  } catch (err) {
+    // macOS Chrome headless occasionally exits non-zero during teardown AFTER writing the full PNG
+    if (fs.existsSync(pngPath)) {
+      const st = fs.statSync(pngPath);
+      if (st.size > 5000 && st.mtimeMs > beforeMtime) return;
+    }
+    throw err;
+  }
 }
 
 /* ============================================================================
@@ -1665,11 +1675,14 @@ function renderHtmlToPng(htmlPath, pngPath, width = 1080, height = 1350) {
  * ========================================================================== */
 
 function main() {
-  console.log('Building locked 15-post (5x3) KHAOS — TRANSMISSION 01 with 6 Performances & Edition G4 artworks...');
+  const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+  const onlySet = onlyArg ? new Set(onlyArg.slice(7).split(',').map((s) => s.trim().toUpperCase()).filter(Boolean)) : null;
+  console.log(`Building locked 15-post (5x3) KHAOS — TRANSMISSION 01${onlySet ? ` (render filter: ${[...onlySet].join(',')})` : ''}...`);
 
   const pyTasks = [];
 
   for (const post of T01_POSTS) {
+    if (onlySet && !onlySet.has(post.id.toUpperCase())) continue;
     const svgEd1 = buildPostSvg(post, { relRootPrefix: '../../../..', fontPrefix: '../../../../public/fonts', includeXmlHeader: true });
     const svgEd2 = buildPostSvg(post, { relRootPrefix: '../../../../..', fontPrefix: '../../../../fonts', includeXmlHeader: true });
     fs.writeFileSync(path.join(DIRS.ed1Posts, `${post.fileStem}.svg`), svgEd1, 'utf8');
@@ -1685,7 +1698,8 @@ function main() {
     console.log(`  [POST ${post.id}] ${post.artworkId || 'EDITORIAL'} (${post.canvasMode}) -> ${post.fileStem}.png`);
   }
 
-  const pyScript = `
+  if (pyTasks.length) {
+    const pyScript = `
 import json, shutil
 from PIL import Image
 
@@ -1702,9 +1716,11 @@ for t in tasks:
         im.save(f"{d}/{stem}.jpg", "JPEG", quality=95, subsampling=0)
         sq_bg.save(f"{d}/{stem}_sq.jpg", "JPEG", quality=95, subsampling=0)
 `;
-  execFileSync('python3', ['-c', pyScript], { stdio: 'inherit' });
+    execFileSync('python3', ['-c', pyScript], { stdio: 'inherit' });
+  }
 
   for (const tpl of MASTER_TEMPLATES) {
+    if (onlySet && !onlySet.has(tpl.id.toUpperCase())) continue;
     const W = tpl.width || 1080;
     const H = tpl.height || 1350;
     const svgXml = buildPostSvg(tpl.post, { relRootPrefix: '../../..', fontPrefix: '../../fonts', includeXmlHeader: true });

@@ -60,7 +60,7 @@
   </defs>
   <rect x="0" y="0" width="1080" height="1350" fill="#000000"/><g id="layer-artwork"><image href="../../../../artworks/khaos_replicated_16/khaos_repl_03.jpg" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/></g>
   <g id="layer-scrim"><circle cx="485" cy="675" r="300" fill="url(#t01p01Scrim0)"/><rect x="0" y="0" width="1080" height="190" fill="url(#t01p01Scrim1)"/><rect x="0" y="1130" width="1080" height="220" fill="url(#t01p01Scrim2)"/></g>
-  <g id="layer-hud"><line x1="350" y1="688" x2="620" y2="688" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="514" x2="493" y2="514"/><line x1="485" y1="506" x2="485" y2="522"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="834" x2="493" y2="834"/><line x1="485" y1="826" x2="485" y2="842"/></g></g>
+  <g id="layer-hud"><line x1="350" y1="688" x2="620" y2="688" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">SIGNAL // 01</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">MAURITIUS · 2027</text>

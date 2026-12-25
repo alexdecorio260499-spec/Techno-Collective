@@ -60,7 +60,7 @@
   </defs>
   <rect x="0" y="0" width="1080" height="1920" fill="#000000"/><g id="layer-artwork"><image href="../../../artworks/khaos_replicated_16/khaos_repl_03.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice"/></g>
   <g id="layer-scrim"><circle cx="485" cy="960" r="340" fill="url(#t01pT7Scrim0)"/><rect x="0" y="0" width="1080" height="260" fill="url(#t01pT7Scrim1)"/><rect x="0" y="1600" width="1080" height="320" fill="url(#t01pT7Scrim2)"/></g>
-  <g id="layer-hud"><line x1="360" y1="980" x2="610" y2="980" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="790" x2="493" y2="790"/><line x1="485" y1="782" x2="485" y2="798"/></g><g stroke="#8B94A4" stroke-opacity="0.65" stroke-width="1"><line x1="477" y1="1134" x2="493" y2="1134"/><line x1="485" y1="1126" x2="485" y2="1142"/></g></g>
+  <g id="layer-hud"><line x1="360" y1="980" x2="610" y2="980" stroke="#DDE3EC" stroke-opacity="0.4" stroke-width="1"/></g>
   <g id="layer-micro-corners">
     <text x="64" y="68" text-anchor="start" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS // REEL</text>
     <text x="64" y="89" text-anchor="start" fill="#8B94A4" font-family="Montserrat, sans-serif" font-weight="400" font-size="13" letter-spacing="4.5">TRANSMISSION 01</text>

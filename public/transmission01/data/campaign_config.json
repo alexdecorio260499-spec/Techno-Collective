@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T14:34:21.715Z",
+  "generatedAt": "2026-12-25T15:09:30.410Z",
   "campaign": {
     "id": "edition_khaos_transmission_01",
     "name": "KHAOS — TRANSMISSION 01",
@@ -426,16 +426,7 @@
         ]
       },
       "footerRight": "▶ 9:16 MOTION",
-      "crosshairs": [
-        [
-          485,
-          514
-        ],
-        [
-          485,
-          834
-        ]
-      ],
+      "crosshairs": [],
       "hairlines": [
         {
           "x1": 350,
@@ -3374,16 +3365,7 @@
           ]
         },
         "footerRight": "",
-        "crosshairs": [
-          [
-            485,
-            790
-          ],
-          [
-            485,
-            1134
-          ]
-        ],
+        "crosshairs": [],
         "hairlines": [
           {
             "x1": 360,
@@ -3618,6 +3600,5 @@
       "label": "G4 #10 — Sculptural Burst 16:9 (1376×768)",
       "dims": "1376x768"
     }
-  ],
-  "archivedPosts": []
+  ]
 }
