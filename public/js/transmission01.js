@@ -124,13 +124,14 @@ export function renderEditorialGridView(data, currentMeta = {}, aspectMode = 'po
   const profileSequence = [...posts].reverse(); // Post 15 down to Post 01 (live IG order)
   const basePath = currentMeta.basePath || data.basePath || '/campaign/editions/edition_khaos_transmission_01';
   const hubUrl = currentMeta.lookbookUrl || data.lookbookUrl || '/transmission01/overview/';
-  const avatarSrc = `${basePath}/posts/T01_POST_03_sq.jpg`;
+  const ver = encodeURIComponent(data.generatedAt || 't01v4');
+  const avatarSrc = `${basePath}/posts/T01_POST_03_sq.jpg?v=${ver}`;
   const highlights = [
-    { title: 'SIGNAL', img: `${basePath}/posts/T01_POST_01_sq.jpg` },
-    { title: 'CODE', img: `${basePath}/posts/T01_POST_04_sq.jpg` },
-    { title: 'LINEUP', img: `${basePath}/posts/T01_POST_11_sq.jpg` },
-    { title: 'GUIDE', img: `${basePath}/posts/T01_POST_12_sq.jpg` },
-    { title: 'PASSES', img: `${basePath}/posts/T01_POST_14_sq.jpg` }
+    { title: 'SIGNAL', img: `${basePath}/posts/T01_POST_01_sq.jpg?v=${ver}` },
+    { title: 'CODE', img: `${basePath}/posts/T01_POST_04_sq.jpg?v=${ver}` },
+    { title: 'LINEUP', img: `${basePath}/posts/T01_POST_11_sq.jpg?v=${ver}` },
+    { title: 'GUIDE', img: `${basePath}/posts/T01_POST_12_sq.jpg?v=${ver}` },
+    { title: 'PASSES', img: `${basePath}/posts/T01_POST_14_sq.jpg?v=${ver}` }
   ];
 
   return `
@@ -187,9 +188,10 @@ export function renderEditorialGridView(data, currentMeta = {}, aspectMode = 'po
 
       <div class="ig-grid ${aspectMode === 'portrait' ? 'aspect-portrait' : 'aspect-square'}">
         ${profileSequence.map((p) => {
-          const imgSrc = aspectMode === 'sq'
+          const baseImg = aspectMode === 'sq'
             ? (p.squareUrl || `${basePath}/posts/${p.fileStem}_sq.jpg`)
             : (p.imageUrl || `${basePath}/posts/${p.fileStem}.jpg`);
+          const imgSrc = `${baseImg}?v=${ver}`;
           return `
             <div class="ig-grid-item" data-t01-inspect="${esc(p.id)}" data-t01-kind="post" tabindex="0">
               <img src="${esc(imgSrc)}" alt="Post ${esc(p.id)} — ${esc(p.title)}" loading="lazy">
@@ -598,7 +600,8 @@ export function openEditorialModal({ item, kind, editionId, editionTitle, onSave
   if (!modal || !item) return;
 
   const basePath = `/campaign/editions/${editionId}`;
-  const posterUrl = item.imageUrl || (item.fileStem ? `${basePath}/posts/${item.fileStem}.jpg` : (item.artwork ? `/artworks/masters/${item.artwork}` : ''));
+  const rawPoster = item.imageUrl || (item.fileStem ? `${basePath}/posts/${item.fileStem}.jpg` : (item.artwork ? `/artworks/masters/${item.artwork}` : ''));
+  const posterUrl = rawPoster ? `${rawPoster}?v=${Date.now()}` : '';
   const pngUrl = item.pngUrl || (item.fileStem ? `${basePath}/posts/${item.fileStem}.png` : '');
   const svgUrl = item.editableSvgUrl || (item.fileStem ? `${basePath}/posts/${item.fileStem}.svg` : '');
   const spec = item.placeholderSpec || {};

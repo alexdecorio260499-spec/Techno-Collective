@@ -8,11 +8,12 @@
     return;
   }
 
-  const STORAGE_KEY = 'khaos_t01_edits_v3';
+  const STORAGE_KEY = 'khaos_t01_edits_v4';
   const SPRINT_KEY = 'khaos_t01_sprint_checks_v1';
   const ARCHIVED_KEY = 'khaos_t01_archived_v1';
   const DELETED_KEY = 'khaos_t01_deleted_v1';
   const EDITION_ID = DATA.campaign.id || 'edition_khaos_transmission_01';
+  const ASSET_VER = encodeURIComponent(DATA.generatedAt || 'v4');
   const WORDMARK_PATHS = DATA.wordmarkPaths || [];
   const EDITION_POSTS_URL = `/campaign/editions/${EDITION_ID}/posts`;
   DATA.archivedPosts = Array.isArray(DATA.archivedPosts) ? DATA.archivedPosts : [];
@@ -695,7 +696,7 @@
       const isLiveFontOverride = (state.globalFont && state.globalFont !== 'architectural');
       const media = (edited || isLiveDjOverride || isLiveFontOverride)
         ? buildPostSvg(p, { prefix: `grid${p.id}`, includeXmlHeader: false })
-        : `<img src="${EDITION_POSTS_URL}/${esc(p.fileStem)}.jpg" alt="Post ${esc(p.id)} — ${esc(p.title)}" loading="lazy">`;
+        : `<img src="${EDITION_POSTS_URL}/${esc(p.fileStem)}.jpg?v=${ASSET_VER}" alt="Post ${esc(p.id)} — ${esc(p.title)}" loading="lazy">`;
       const icon = p.isReel
         ? '<span class="ig-tile__icon">▶ REEL</span>'
         : p.isCarousel
@@ -940,7 +941,7 @@
               const edited = isPostEdited(p.id);
               const media = edited
                 ? buildPostSvg(p, { prefix: `seq${p.id}`, includeXmlHeader: false })
-                : `<img src="${EDITION_POSTS_URL}/${esc(p.fileStem)}.jpg" alt="${esc(p.title)}" loading="lazy">`;
+                : `<img src="${EDITION_POSTS_URL}/${esc(p.fileStem)}.jpg?v=${ASSET_VER}" alt="${esc(p.title)}" loading="lazy">`;
               return `
                 <article class="seq-card">
                   <div class="seq-card__media" data-open-post="${esc(p.id)}">${media}</div>
@@ -1118,7 +1119,7 @@
 
     const frame = document.getElementById('stage-frame');
     if (isStaticAllowed) {
-      frame.innerHTML = `<img src="${EDITION_POSTS_URL}/${esc(obj.fileStem)}.png" alt="Post ${esc(obj.id)}">`;
+      frame.innerHTML = `<img src="${EDITION_POSTS_URL}/${esc(obj.fileStem)}.png?v=${ASSET_VER}" alt="Post ${esc(obj.id)}">`;
     } else {
       frame.innerHTML = buildPostSvg(obj, {
         prefix: `insp${obj.id}`,
@@ -1197,6 +1198,14 @@
           </div>
         `}
 
+        <div class="field-row">
+          <label class="field-label" for="inp-crosshairs">Crosshair Reticle Marks (+)</label>
+          <select class="field-select" id="inp-crosshairs" data-special="toggleCrosshairs">
+            <option value="on" ${(obj.crosshairs && obj.crosshairs.length) ? 'selected' : ''}>Show Reticle Marks</option>
+            <option value="off" ${(!obj.crosshairs || !obj.crosshairs.length) ? 'selected' : ''}>Hidden (Clean Canvas)</option>
+          </select>
+        </div>
+
         ${isPhotoMode ? `
           <div class="photo-upload-box">
             <span class="field-label" style="color:var(--cyan);">Upload Real Artist / Venue Photo:</span>
@@ -1210,9 +1219,16 @@
     // 2. Headlines & Editorial Lines
     const dispLines = activeView.displayLines || [];
     const edLines = activeView.editorialLines || [];
+    const hasWordmark = Boolean(obj.wordmark);
     blocks.push(`
       <div class="form-group">
         <h3 class="form-group__title">02 // Headlines &amp; Copy ${hasSlides ? `(Editing Slide ${activeView.slides[state.activeSlideIndex].slide})` : ''}</h3>
+        ${hasWordmark ? `
+          <div class="field-row">
+            <label class="field-label">Wordmark Tagline / Subline</label>
+            <input class="field-input" data-bind="wordmark.subline" value="${esc(obj.wordmark.subline || '')}" placeholder="e.g. THE RITUAL STARTS HERE.">
+          </div>
+        ` : ''}
         ${obj.artistBadge !== undefined ? `
           <div class="field-row">
             <label class="field-label">Artist / Performance Kicker</label>
@@ -1361,7 +1377,7 @@
     state.activePostId = postId;
     state.activeSlideIndex = 0;
     const obj = getEffectivePost(postId);
-    state.stageMode = (isPostEdited(postId) || (obj.canvasMode === 'photo-clean') || (state.globalFont && state.globalFont !== 'architectural')) ? 'svg' : 'png';
+    state.stageMode = 'svg';
     document.getElementById('inspector-eyebrow').textContent = `POST ${obj.id} // ${obj.publishDate} · TYPE ${obj.visualType} · ${obj.templateName}`;
     document.getElementById('inspector-title').textContent = obj.title;
     document.getElementById('btn-prev-post').hidden = false;
@@ -1725,7 +1741,7 @@
       if (state.activePostId) delete state.edits[state.activePostId];
       else if (state.activeTemplateId) delete state.edits[`TPL_${state.activeTemplateId}`];
       saveEdits();
-      state.stageMode = state.activePostId ? 'png' : 'svg';
+      state.stageMode = 'svg';
       renderActiveView();
       renderStagePreview();
       populateInspectorForm();
@@ -1750,6 +1766,14 @@
         cur._scrimScale = Number(el.value);
         const lbl = document.querySelector('label[for="inp-scrim"]');
         if (lbl) lbl.textContent = `Contrast Scrim (${Math.round(cur._scrimScale * 100)}%)`;
+      } else if (el.dataset.special === 'toggleCrosshairs') {
+        if (el.value === 'off') {
+          if (cur.crosshairs && cur.crosshairs.length) cur._savedCrosshairs = deepClone(cur.crosshairs);
+          cur.crosshairs = [];
+        } else {
+          const origBase = state.activePostId ? DATA.posts.find((p) => p.id === state.activePostId) : null;
+          cur.crosshairs = cur._savedCrosshairs || (origBase?.crosshairs?.length ? deepClone(origBase.crosshairs) : [[64, 180], [1016, 180]]);
+        }
       }
 
       state.stageMode = 'svg';
