@@ -437,21 +437,33 @@ code {
 /* ---------- MODALS ---------- */
 .modal-dialog {
   inline-size: min(96vw, 1260px);
+  block-size: min(92dvb, 920px);
   max-block-size: 92dvb;
+  margin: auto;
   padding: 0;
   background: var(--surface);
   color: var(--chrome);
   border: 1px solid var(--hairline-strong);
   overflow: hidden;
+  overscroll-behavior: contain;
+}
+.modal-dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 .modal-dialog::backdrop { background: rgba(0, 0, 0, 0.84); backdrop-filter: blur(6px); }
-.modal-dialog--compact { inline-size: min(94vw, 880px); }
+.modal-dialog--compact {
+  inline-size: min(94vw, 880px);
+  block-size: auto;
+  max-block-size: 90dvb;
+}
 
 .dialog-header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
   padding: 0.9rem 1.25rem;
   background: var(--obsidian);
   border-block-end: 1px solid var(--hairline);
+  flex-shrink: 0;
 }
 .dialog-header__eyebrow { font-size: 0.64rem; letter-spacing: 0.18em; color: var(--cyan); text-transform: uppercase; }
 .dialog-header__title { margin: 0.18rem 0 0; font-size: 0.96rem; color: var(--white); letter-spacing: 0.04em; }
@@ -460,31 +472,41 @@ code {
 .inspector-body {
   display: grid;
   grid-template-columns: minmax(320px, 460px) minmax(0, 1fr);
-  max-block-size: calc(92dvb - 68px);
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow: hidden;
 }
 
 .inspector-stage {
   display: flex; flex-direction: column; gap: 0.75rem;
-  padding: 1rem 1.15rem;
+  padding: 1rem 1.15rem 1.5rem;
   background: #040507;
   border-inline-end: 1px solid var(--hairline);
+  min-block-size: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
-.stage-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
-.stage-subbar { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.stage-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+.stage-subbar { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; flex-shrink: 0; }
 
 .stage-frame {
   inline-size: 100%;
   background: #000;
   border: 1px solid var(--hairline-strong);
   display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
-.stage-frame svg, .stage-frame img { inline-size: 100%; block-size: auto; max-block-size: 68dvb; object-fit: contain; }
+.stage-frame svg, .stage-frame img { inline-size: 100%; block-size: auto; max-block-size: 66dvb; object-fit: contain; }
 
 .inspector-controls {
   display: flex; flex-direction: column;
+  min-block-size: 0;
+  block-size: 100%;
   overflow-y: auto;
-  padding: 1rem 1.25rem 1.5rem;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  padding: 1rem 1.25rem 2.75rem;
 }
 
 .export-bar {
@@ -517,9 +539,11 @@ code {
 .photo-upload-box input[type="file"] { font-size: 0.72rem; max-inline-size: 240px; }
 
 .dialog-scroll-body {
-  padding: 1.15rem 1.35rem 1.5rem;
-  max-block-size: calc(92dvb - 68px);
+  padding: 1.15rem 1.35rem 2.25rem;
+  flex: 1 1 auto;
+  min-block-size: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex; flex-direction: column; gap: 1rem;
 }
 .batch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }
@@ -557,7 +581,13 @@ code {
 .archived-card__actions .btn { flex: 1; }
 
 @media (max-width: 860px) {
-  .inspector-body { grid-template-columns: 1fr; }
-  .inspector-stage { border-inline-end: none; border-block-end: 1px solid var(--hairline); }
+  .modal-dialog { block-size: 94dvb; max-block-size: 94dvb; }
+  .inspector-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    overflow-y: auto;
+  }
+  .inspector-stage { border-inline-end: none; border-block-end: 1px solid var(--hairline); overflow-y: visible; }
+  .inspector-controls { overflow-y: visible; block-size: auto; }
   .field-grid-2, .field-grid-3 { grid-template-columns: 1fr; }
 }
