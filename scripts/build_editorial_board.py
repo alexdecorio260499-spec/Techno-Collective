@@ -24,13 +24,113 @@ OUT_ARTIFACT_HTML = os.path.join(ARTIFACT_DIR, "khaos_bold_editorial_board.html"
 os.makedirs(PUBLIC_DIR, exist_ok=True)
 os.makedirs(ARTIFACT_DIR, exist_ok=True)
 
-# Master artwork paths (accessible via http://localhost:4747/artworks/masters/...)
+# Master artwork paths (accessible via http://localhost:4747/artworks/...)
 ART_M165 = "/artworks/masters/RUPTURE_M165_v1.jpg"  # Dark Concentric Vortex Portal
 ART_M176 = "/artworks/masters/RUPTURE_M176_v1.jpg"  # Razor Fin Stack
 ART_M180 = "/artworks/masters/RUPTURE_M180_v1.jpg"  # Orbital Obsidian Mercury Halo
 ART_M184 = "/artworks/masters/RUPTURE_M184_v1.jpg"  # Tectonic Shear Wedge
 ART_M167 = "/artworks/masters/RUPTURE_M167_v1.jpg"  # Fluid Chrome Loop Ribbon
 ART_M160 = "/artworks/masters/RUPTURE_M160_v1.jpg"  # Draped Chrome Fold
+
+# Edition G4 Curated Liquid-Chrome Artworks (for KHAOS Original Foundry prototypes)
+G4_03 = "/artworks/khaos_replicated_16/khaos_repl_03.jpg"  # Circular Chrome Portal
+G4_07 = "/artworks/khaos_replicated_16/khaos_repl_07.jpg"  # Minimal Curving Tendril
+G4_12 = "/artworks/khaos_replicated_16/khaos_repl_12.jpg"  # Circular Loop Portal
+G4_16 = "/artworks/khaos_replicated_16/khaos_repl_16.jpg"  # Upward Angular Shards
+G4_17 = "/artworks/khaos_replicated_16/khaos_repl_17.jpg"  # Sculpted Liquid Crest
+G4_19 = "/artworks/khaos_replicated_16/khaos_repl_19.jpg"  # 16:9 Lineup Wave Formation
+G4_20 = "/artworks/khaos_replicated_16/khaos_repl_20.jpg"  # 16:9 Crossed Kinetic Beams
+
+FOUNDRY_FONTS = [
+    {
+        "id": "architectural",
+        "code": "KHAOS // 00",
+        "name": "KHAOS ARCHITECTURAL",
+        "family": "KHAOS Display",
+        "file": "KHAOS-Display.ttf",
+        "status": "BENCHMARK · OWNED .TTF",
+        "tagline": "Extended Geometric Stencil-Cut Display (Original Benchmark)",
+        "dna": "Wide architectural proportions, 45° chamfered joints, uncrossed open chevron A, and disconnected vertical stems.",
+        "best_for": "Brand Anchor, Brand & Date Flyer, Full Lineup & core identity headlines",
+        "sample_size": 52,
+        "accent": "#ffffff"
+    },
+    {
+        "id": "monolith",
+        "code": "KHAOS // 01",
+        "name": "KHAOS MONOLITH",
+        "family": "KHAOS Monolith",
+        "file": "KHAOS-Monolith.ttf",
+        "status": "NEW ORIGINAL · OWNED .TTF",
+        "tagline": "Ultra-Condensed Brutalist Razor-Cut Concrete Tower",
+        "dna": "Towering 0.56 narrow ratio, brutal opposing 45° top-right/bottom-left concrete bevels, and 24u razor stem-disconnect slits.",
+        "best_for": "Giant stacked headlines, 12.03.27 Date Drops, Manifesto walls & 9:16 Reels",
+        "sample_size": 64,
+        "accent": "#e5e9f0"
+    },
+    {
+        "id": "fracture",
+        "code": "KHAOS // 02",
+        "name": "KHAOS FRACTURE",
+        "family": "KHAOS Fracture",
+        "file": "KHAOS-Fracture.ttf",
+        "status": "NEW ORIGINAL · OWNED .TTF",
+        "tagline": "Seismic Oblique Fault-Line Split Stencil",
+        "dna": "Solid industrial capitals surgically cleaved along an oblique 14° tectonic fault line — upper plates sheared +54u right across a 40u sub-bass fissure.",
+        "best_for": "THE SIGNAL launch, glitch motion Reels, vinyl sleeves & disruption statements",
+        "sample_size": 50,
+        "accent": "#7ae7ff"
+    },
+    {
+        "id": "liquidblade",
+        "code": "KHAOS // 03",
+        "name": "KHAOS LIQUID BLADE",
+        "family": "KHAOS Liquid Blade",
+        "file": "KHAOS-LiquidBlade.ttf",
+        "status": "NEW ORIGINAL · OWNED .TTF",
+        "tagline": "High-Contrast Dagger-Terminal Couture Techno",
+        "dna": "Extreme 4.2:1 thick-vs-needle stroke contrast, flared liquid-mercury dagger spurs on verticals/diagonals, and sculpted diamond-cut inner counters.",
+        "best_for": "Avant-garde fashion editorials, artist spotlights & metallic chrome lockups",
+        "sample_size": 56,
+        "accent": "#ebeae5"
+    },
+    {
+        "id": "signal",
+        "code": "KHAOS // 04",
+        "name": "KHAOS SIGNAL",
+        "family": "KHAOS Signal",
+        "file": "KHAOS-Signal.ttf",
+        "status": "NEW ORIGINAL · OWNED .TTF",
+        "tagline": "Ultra-Wide Modular Analog Synth Telemetry Stencil",
+        "dna": "Low-slung 1.32 horizontal octagonal frames with precision center-axis modular stencil bridges & disconnected signal bars.",
+        "best_for": "6-Act Full Lineup headers, Hardware Set callouts (DAKATZ B2B MATTÉO) & dossiers",
+        "sample_size": 46,
+        "accent": "#9fe9ff"
+    },
+    {
+        "id": "vortex",
+        "code": "KHAOS // 05",
+        "name": "KHAOS VORTEX",
+        "family": "KHAOS Vortex",
+        "file": "KHAOS-Vortex.ttf",
+        "status": "NEW ORIGINAL · OWNED .TTF",
+        "tagline": "14° Forward Kinetic Velocity Display",
+        "dna": "Aggressive 14° forward-italic shear with leading-edge aerodynamic wing-notches and razor stem cuts — built for 145 BPM driving momentum.",
+        "best_for": "DJ Announcement Reels (BLINDED MIRROR, FRAKTAL), 7 Days Out & motion titles",
+        "sample_size": 52,
+        "accent": "#c8d6eb"
+    }
+]
+
+FOUNDRY_FONT_FACE_CSS = "\n".join([
+    f"      @font-face {{ font-family: '{f['family']}'; font-weight: 400; font-style: normal; src: url('/fonts/{f['file']}') format('truetype'); }}"
+    for f in FOUNDRY_FONTS
+] + [
+    "      @font-face { font-family: 'Montserrat'; font-weight: 300; font-style: normal; src: url('/fonts/Montserrat-300.ttf') format('truetype'); }",
+    "      @font-face { font-family: 'Montserrat'; font-weight: 400; font-style: normal; src: url('/fonts/Montserrat-400.ttf') format('truetype'); }",
+    "      @font-face { font-family: 'Montserrat'; font-weight: 500; font-style: normal; src: url('/fonts/Montserrat-500.ttf') format('truetype'); }",
+    "      @font-face { font-family: 'Montserrat'; font-weight: 600; font-style: normal; src: url('/fonts/Montserrat-600.ttf') format('truetype'); }"
+])
 
 # ---------------------------------------------------------------------------
 # SVG POST BUILDERS
@@ -40,12 +140,14 @@ def svg_wrap(content, w=1080, h=1350, bg="#050505"):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%" style="background:{bg}; display:block;">
   <defs>
     <style>
+{FOUNDRY_FONT_FACE_CSS}
       @import url('https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&amp;family=Bebas+Neue&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&amp;family=Cinzel:wght@400;700;900&amp;family=Inter:wght@200;300;400;500;600;700;800&amp;family=Italiana&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Michroma&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Syne:wght@700;800&amp;display=swap');
     </style>
     <linearGradient id="chromeSheen" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
-      <stop offset="50%" stop-color="#8a94a6" stop-opacity="0.2"/>
-      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.6"/>
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="38%" stop-color="#dfe6f0"/>
+      <stop offset="68%" stop-color="#8b95a7"/>
+      <stop offset="100%" stop-color="#f2f6fc"/>
     </linearGradient>
     <linearGradient id="blueGlow" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#7ae7ff" stop-opacity="0.4"/>
@@ -1090,9 +1192,169 @@ def build_c6():
   </g>
 ''', 1080, 1920, bg="#0b0d11")
 
+# ----------------- KHAOS ORIGINAL FOUNDRY PROTOTYPES (F1–F6) -----------------
+
+def build_f1():
+    # F1 — KHAOS MONOLITH (Ultra-Condensed Concrete Tower) × G4 #12
+    return svg_wrap(f'''
+  <rect width="1080" height="1350" fill="#000000"/>
+  <image href="{G4_12}" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMax slice" opacity="0.92"/>
+  <rect x="0" y="0" width="1080" height="580" fill="#000000" opacity="0.68"/>
+  <rect x="0" y="1060" width="1080" height="290" fill="#000000" opacity="0.82"/>
+  <text x="64" y="72" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">FOUNDRY // 01</text>
+  <text x="64" y="94" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">KHAOS MONOLITH.TTF</text>
+  <text x="1016" y="72" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">12.03.27</text>
+  <text x="1016" y="94" text-anchor="end" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">WOLMAR · MAURITIUS</text>
+  <text x="540" y="346" text-anchor="middle" fill="url(#chromeSheen)" font-family="'KHAOS Monolith', sans-serif" font-size="228" letter-spacing="14">KHAOS</text>
+  <line x1="64" y1="398" x2="1016" y2="398" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="540" y="544" text-anchor="middle" fill="#ffffff" font-family="'KHAOS Monolith', sans-serif" font-size="132" letter-spacing="10">12.03.27</text>
+  <text x="540" y="600" text-anchor="middle" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="7">FAST · HYPNOTIC · DRIVING · DARK</text>
+  <text x="64" y="1238" fill="#dfe5ef" font-family="Montserrat, sans-serif" font-size="14" letter-spacing="4.5">TRANSMISSION 01  //  6 PERFORMANCES · 8 HOURS</text>
+  <text x="64" y="1266" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">PROPRIETARY TYPEFACE: KHAOS MONOLITH</text>
+  <text x="1016" y="1266" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">F1 // 4:5</text>
+''', 1080, 1350, bg="#000000")
+
+def build_f2():
+    # F2 — KHAOS FRACTURE (Seismic Oblique Split Stencil) × G4 #03
+    return svg_wrap(f'''
+  <rect width="1080" height="1350" fill="#000000"/>
+  <image href="{G4_03}" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="0" y="0" width="1080" height="1350" fill="#000000" opacity="0.46"/>
+  <text x="64" y="72" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">FOUNDRY // 02</text>
+  <text x="64" y="94" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">KHAOS FRACTURE.TTF</text>
+  <text x="1016" y="72" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">SIGNAL // 01</text>
+  <text x="1016" y="94" text-anchor="end" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">03.01.27</text>
+  <text x="510" y="618" text-anchor="middle" fill="#ffffff" font-family="'KHAOS Fracture', sans-serif" font-size="122" letter-spacing="10">KHAOS</text>
+  <line x1="280" y1="664" x2="740" y2="664" stroke="#7ae7ff" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="510" y="720" text-anchor="middle" fill="#eef3fa" font-family="'KHAOS Fracture', sans-serif" font-size="36" letter-spacing="5">THE RITUAL STARTS HERE.</text>
+  <text x="510" y="782" text-anchor="middle" fill="#b4bfce" font-family="Montserrat, sans-serif" font-weight="300" font-size="15" letter-spacing="6.5">SOMETHING IS SHIFTING.</text>
+  <text x="510" y="812" text-anchor="middle" fill="#b4bfce" font-family="Montserrat, sans-serif" font-weight="300" font-size="14" letter-spacing="5.5">NOT EVERYTHING NEEDS TO FOLLOW THE SAME PATTERN.</text>
+  <text x="64" y="1264" fill="#cfd6e2" font-family="Montserrat, sans-serif" font-size="13.5" letter-spacing="4">PROPRIETARY TYPEFACE: KHAOS FRACTURE (14° OBLIQUE SPLIT)</text>
+  <text x="1016" y="1264" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">F2 // 4:5</text>
+''', 1080, 1350, bg="#000000")
+
+def build_f3():
+    # F3 — KHAOS LIQUID BLADE (High-Contrast Couture Techno) × G4 #07
+    return svg_wrap(f'''
+  <rect width="1080" height="1350" fill="#000000"/>
+  <image href="{G4_07}" x="0" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/>
+  <rect x="0" y="0" width="540" height="1350" fill="#000000" opacity="0.62"/>
+  <text x="64" y="72" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">FOUNDRY // 03</text>
+  <text x="64" y="94" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">KHAOS LIQUID BLADE.TTF</text>
+  <text x="1016" y="72" text-anchor="end" fill="#ebeae5" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">THE MANIFESTO</text>
+  <text x="1016" y="94" text-anchor="end" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">COUTURE CONTRAST</text>
+  <text x="64" y="456" fill="#ffffff" font-family="'KHAOS Liquid Blade', sans-serif" font-size="78" letter-spacing="4">WE DO NOT</text>
+  <text x="64" y="546" fill="#ffffff" font-family="'KHAOS Liquid Blade', sans-serif" font-size="78" letter-spacing="4">REPEAT.</text>
+  <text x="64" y="652" fill="#ebeae5" font-family="'KHAOS Liquid Blade', sans-serif" font-size="78" letter-spacing="4">WE DO NOT</text>
+  <text x="64" y="742" fill="#ebeae5" font-family="'KHAOS Liquid Blade', sans-serif" font-size="78" letter-spacing="4">CONFORM.</text>
+  <line x1="64" y1="794" x2="380" y2="794" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="64" y="840" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-size="16" letter-spacing="7.5">01 // SONIC INTEGRITY</text>
+  <text x="64" y="1238" fill="#cfd6e2" font-family="Montserrat, sans-serif" font-size="13.5" letter-spacing="4">PROPRIETARY TYPEFACE: KHAOS LIQUID BLADE (4.2:1 CONTRAST)</text>
+  <text x="64" y="1266" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">KHAOS COLLECTIVE // MAURITIUS</text>
+  <text x="1016" y="1266" text-anchor="end" fill="#ebeae5" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">F3 // 4:5</text>
+''', 1080, 1350, bg="#000000")
+
+def build_f4():
+    # F4 — KHAOS SIGNAL (Wide Modular Synth Stencil) × G4 #19 (6-Act Full Lineup!)
+    acts = [
+        ("01", "ANNOYING PROPHET B2B ACCENT AIGU", "B2B SET"),
+        ("02", "MUTECELL B2B AL [X]", "B2B SET"),
+        ("03", "LUCCA B2B DOKUS", "B2B SET"),
+        ("04", "FRAKTAL", "SOLO SET"),
+        ("05", "BLINDED MIRROR", "SOLO SET"),
+        ("06", "DAKATZ B2B MATTÉO", "HARDWARE SET"),
+    ]
+    rows_svg = ""
+    for i, (num, nm, tag) in enumerate(acts):
+        y = 612 + i * 82
+        fs = 19 if len(nm) > 26 else 24
+        rows_svg += f'''
+    <rect x="64" y="{y}" width="952" height="70" fill="#07080c" stroke="#2c3342" stroke-width="1"/>
+    <text x="88" y="{y+42}" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-weight="500" font-size="13.5" letter-spacing="4">{num}</text>
+    <text x="148" y="{y+43}" fill="#ffffff" font-family="'KHAOS Signal', sans-serif" font-size="{fs}" letter-spacing="2">{nm}</text>
+    <text x="992" y="{y+42}" text-anchor="end" fill="#8b95a5" font-family="Montserrat, sans-serif" font-size="11.5" letter-spacing="4">{tag}</text>'''
+    return svg_wrap(f'''
+  <rect width="1080" height="1350" fill="#000000"/>
+  <text x="64" y="70" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">FOUNDRY // 04</text>
+  <text x="64" y="92" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">KHAOS SIGNAL.TTF</text>
+  <text x="1016" y="70" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">FRIDAY 12.03.27</text>
+  <text x="1016" y="92" text-anchor="end" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">WOLMAR · MAURITIUS</text>
+  <text x="64" y="192" fill="url(#chromeSheen)" font-family="'KHAOS Signal', sans-serif" font-size="56" letter-spacing="5">LINEUP.</text>
+  <text x="1016" y="192" text-anchor="end" fill="#ffffff" font-family="'KHAOS Signal', sans-serif" font-size="40" letter-spacing="5">KHAOS</text>
+  <text x="64" y="232" fill="#9aa4b4" font-family="Montserrat, sans-serif" font-size="14" letter-spacing="6">TRANSMISSION 01  //  SIX PERFORMANCES · EIGHT HOURS</text>
+  <line x1="64" y1="258" x2="1016" y2="258" stroke="#dde3ec" stroke-opacity="0.32" stroke-width="1"/>
+  <image href="{G4_19}" x="64" y="274" width="952" height="292" preserveAspectRatio="xMidYMid slice"/>
+  <line x1="64" y1="582" x2="1016" y2="582" stroke="#dde3ec" stroke-opacity="0.32" stroke-width="1"/>
+  {rows_svg}
+  <text x="64" y="1256" fill="#cfd6e2" font-family="Montserrat, sans-serif" font-size="13.5" letter-spacing="4">PROPRIETARY TYPEFACE: KHAOS SIGNAL (MODULAR SYNTH STENCIL)</text>
+  <text x="1016" y="1256" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">F4 // 4:5</text>
+''', 1080, 1350, bg="#000000")
+
+def build_f5():
+    # F5 — KHAOS VORTEX (14° Kinetic Velocity) × Symmetrical Chrome Frame DJ Cover (BLINDED MIRROR!)
+    return svg_wrap(f'''
+  <rect width="1080" height="1350" fill="#000000"/>
+  <defs>
+    <clipPath id="f5L"><rect x="0" y="0" width="76" height="1350"/></clipPath>
+    <clipPath id="f5R"><rect x="1004" y="0" width="76" height="1350"/></clipPath>
+  </defs>
+  <image href="{G4_17}" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice" clip-path="url(#f5L)"/>
+  <g clip-path="url(#f5R)"><g transform="translate(1080,0) scale(-1,1)"><image href="{G4_17}" x="-502" y="0" width="1080" height="1350" preserveAspectRatio="xMidYMid slice"/></g></g>
+  <rect x="76" y="44" width="928" height="1262" fill="#0a0c12" stroke="#ffffff" stroke-opacity="0.28" stroke-width="1.2"/>
+  <text x="120" y="96" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">KHAOS PRESENTS</text>
+  <text x="120" y="118" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">ARTIST 05 / 06 · VORTEX.TTF</text>
+  <text x="960" y="96" text-anchor="end" fill="#c2cad6" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">REEL · 00:20</text>
+  <text x="960" y="118" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">12.03.27</text>
+  <g stroke="#ffffff" stroke-opacity="0.18" stroke-width="1" fill="none">
+    <path d="M 120,188 h 20 M 120,188 v 20 M 960,188 h -20 M 960,188 v 20"/>
+    <path d="M 120,760 h 20 M 120,760 v -20 M 960,760 h -20 M 960,760 v -20"/>
+    <line x1="528" y1="474" x2="552" y2="474"/><line x1="540" y1="462" x2="540" y2="486"/>
+  </g>
+  <text x="540" y="524" text-anchor="middle" fill="#747e90" font-family="Montserrat, sans-serif" font-weight="500" font-size="13" letter-spacing="4.8">9:16 REEL / SYMMETRICAL CHROME FRAME</text>
+  <text x="120" y="838" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">05 / 06  //  SOLO SET</text>
+  <text x="116" y="924" fill="#ffffff" font-family="'KHAOS Vortex', sans-serif" font-size="80" letter-spacing="4">BLINDED</text>
+  <text x="116" y="1008" fill="url(#chromeSheen)" font-family="'KHAOS Vortex', sans-serif" font-size="80" letter-spacing="4">MIRROR</text>
+  <text x="120" y="1076" fill="#b4bfce" font-family="Montserrat, sans-serif" font-size="15" letter-spacing="5">FAST. HYPNOTIC. RELENTLESS.  //  14° KINETIC VELOCITY</text>
+  <line x1="120" y1="1140" x2="960" y2="1140" stroke="#dde3ec" stroke-opacity="0.25" stroke-width="1"/>
+  <text x="120" y="1198" fill="#cfd6e2" font-family="Montserrat, sans-serif" font-size="14" letter-spacing="4">COME EARLY. LEAVE LATE.</text>
+  <text x="120" y="1226" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">PROPRIETARY TYPEFACE: KHAOS VORTEX</text>
+  <text x="960" y="1226" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">F5 // 4:5</text>
+''', 1080, 1350, bg="#000000")
+
+def build_f6():
+    # F6 — KHAOS ARCHITECTURAL (Original Benchmark) × G4 #20 (FINAL CALL)
+    return svg_wrap(f'''
+  <rect width="1080" height="1350" fill="#000000"/>
+  <text x="64" y="72" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">FOUNDRY // 00</text>
+  <text x="64" y="94" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">KHAOS ARCHITECTURAL (DISPLAY.TTF)</text>
+  <text x="1016" y="72" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="4.5">12.03.27</text>
+  <text x="1016" y="94" text-anchor="end" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4.5">NO DOOR SALES</text>
+  <text x="540" y="252" text-anchor="middle" fill="url(#chromeSheen)" font-family="'KHAOS Display', sans-serif" font-size="80" letter-spacing="6">FINAL CALL.</text>
+  <text x="540" y="318" text-anchor="middle" fill="#c2cad6" font-family="Montserrat, sans-serif" font-size="16" letter-spacing="6.5">LIMITED CAPACITY · ADVANCE PASSES ONLY</text>
+  <line x1="64" y1="382" x2="1016" y2="382" stroke="#dde3ec" stroke-opacity="0.34" stroke-width="1"/>
+  <image href="{G4_20}" x="64" y="408" width="952" height="532" preserveAspectRatio="xMidYMid slice"/>
+  <line x1="64" y1="966" x2="1016" y2="966" stroke="#dde3ec" stroke-opacity="0.34" stroke-width="1"/>
+  <text x="64" y="1048" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">CAPACITY</text>
+  <text x="1016" y="1048" text-anchor="end" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">~150–200 · ONCE REACHED, SALES CLOSE</text>
+  <line x1="64" y1="1074" x2="1016" y2="1074" stroke="#dde3ec" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="64" y="1116" fill="#8b94a4" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">LINEUP</text>
+  <text x="1016" y="1116" text-anchor="end" fill="#ffffff" font-family="Montserrat, sans-serif" font-weight="500" font-size="15" letter-spacing="3">6 PERFORMANCES · 10 ARTISTS · 8 HOURS</text>
+  <text x="540" y="1226" text-anchor="middle" fill="#ffffff" font-family="'KHAOS Display', sans-serif" font-size="40" letter-spacing="10">KHAOS</text>
+  <text x="1016" y="1282" text-anchor="end" fill="#7ae7ff" font-family="Montserrat, sans-serif" font-size="13" letter-spacing="4">F6 // BENCHMARK</text>
+''', 1080, 1350, bg="#000000")
+
 # ---------------------------------------------------------------------------
 # HTML COMPARISON BOARD BUILDER
 # ---------------------------------------------------------------------------
+
+FOUNDRY_POSTS_DATA = [
+    {"dir": "F", "fontId": "monolith", "id": "F1", "title": "F1 · KHAOS MONOLITH", "concept": "Ultra-Condensed Brutalist Slab · Brand & Date Flyer (G4 #12)", "format": "4:5 Post (1080×1350)", "svg": build_f1()},
+    {"dir": "F", "fontId": "fracture", "id": "F2", "title": "F2 · KHAOS FRACTURE", "concept": "14° Oblique Tectonic Split · The Signal (G4 #03)", "format": "4:5 Post (1080×1350)", "svg": build_f2()},
+    {"dir": "F", "fontId": "liquidblade", "id": "F3", "title": "F3 · KHAOS LIQUID BLADE", "concept": "4.2:1 Couture Dagger Contrast · The Manifesto (G4 #07)", "format": "4:5 Post (1080×1350)", "svg": build_f3()},
+    {"dir": "F", "fontId": "signal", "id": "F4", "title": "F4 · KHAOS SIGNAL", "concept": "Wide Modular Synth Stencil · 6-Act Full Lineup (G4 #19)", "format": "4:5 Post (1080×1350)", "svg": build_f4()},
+    {"dir": "F", "fontId": "vortex", "id": "F5", "title": "F5 · KHAOS VORTEX", "concept": "14° Forward Kinetic Velocity · Blinded Mirror Sym. Frame (G4 #17)", "format": "4:5 Post (1080×1350)", "svg": build_f5()},
+    {"dir": "F", "fontId": "architectural", "id": "F6", "title": "F6 · KHAOS ARCHITECTURAL", "concept": "Original Benchmark (.ttf) · Final Call (G4 #20)", "format": "4:5 Post (1080×1350)", "svg": build_f6()},
+]
 
 POSTS_DATA = [
     # Direction A
@@ -1121,27 +1383,31 @@ POSTS_DATA = [
 ]
 
 def generate_full_html():
+    all_posts = FOUNDRY_POSTS_DATA + POSTS_DATA
     posts_json = json.dumps([
         {
             "id": p["id"],
             "dir": p["dir"],
+            "fontId": p.get("fontId", ""),
             "title": p["title"],
             "concept": p["concept"],
             "format": p["format"]
-        } for p in POSTS_DATA
+        } for p in all_posts
     ])
+    foundry_json = json.dumps(FOUNDRY_FONTS)
     
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KHAOS — Bold Editorial Typographic Campaign Board</title>
+  <title>KHAOS // Typography Lab &amp; Original Type Foundry</title>
   <meta name="color-scheme" content="dark">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,700&amp;family=Cinzel:wght@400;700;900&amp;family=Inter:wght@200;300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Michroma&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,900&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
+{FOUNDRY_FONT_FACE_CSS}
     :root {{
       --bg: #07080a;
       --card: #0d0f14;
@@ -1406,24 +1672,137 @@ def generate_full_html():
     .modal-close-bar {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }}
     .close-btn {{ background: transparent; border: 1px solid var(--card-border); color: var(--text); padding: 6px 12px; border-radius: 4px; cursor: pointer; font-family: var(--mono); font-size: 12px; }}
     .close-btn:hover {{ border-color: var(--cyan); color: var(--cyan); }}
+    .btn-amber {{ background: rgba(245,201,118,0.08); border: 1px solid rgba(245,201,118,0.42); color: #f5c976; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-family: var(--mono); font-size: 11px; }}
+    .btn-amber:hover {{ background: rgba(245,201,118,0.2); color: #fff; border-color: #f5c976; }}
+    .btn-danger {{ background: rgba(255,92,92,0.1); border: 1px solid rgba(255,92,92,0.42); color: #ff6b6b; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-family: var(--mono); font-size: 11px; }}
+    .btn-danger:hover {{ background: rgba(255,92,92,0.24); color: #fff; border-color: #ff6b6b; }}
+    .post-card-actions {{ display: flex; gap: 6px; margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.06); }}
+    .post-card-actions button {{ flex: 1; text-align: center; }}
+
+    /* KHAOS ORIGINAL FOUNDRY LAB */
+    .foundry-tester {{
+      background: #0a0c12;
+      border: 1px solid rgba(122,231,255,0.28);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 28px;
+    }}
+    .tester-controls {{
+      display: grid;
+      grid-template-columns: minmax(260px, 2fr) auto auto auto;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 14px;
+    }}
+    @media (max-width: 1024px) {{ .tester-controls {{ grid-template-columns: 1fr 1fr; }} }}
+    .tester-input {{
+      width: 100%;
+      background: #050608;
+      border: 1px solid #2a3142;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: 0.08em;
+    }}
+    .tester-input:focus {{ outline: none; border-color: var(--cyan); }}
+    .tester-field-lbl {{
+      display: block; font-family: var(--mono); font-size: 10px;
+      letter-spacing: 0.14em; color: var(--muted); margin-bottom: 6px; text-transform: uppercase;
+    }}
+    .preset-chips {{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }}
+    .foundry-stack {{ display: grid; gap: 14px; }}
+    .foundry-card {{
+      background: #0d1017;
+      border: 1px solid #1e2433;
+      border-radius: 6px;
+      padding: 18px 22px;
+      transition: border-color 0.18s ease;
+    }}
+    .foundry-card:hover {{ border-color: rgba(122,231,255,0.45); }}
+    .foundry-card.surface-bone {{ background: #eae8e2; border-color: #c8c4b8; }}
+    .foundry-card.surface-bone .foundry-card__meta,
+    .foundry-card.surface-bone .foundry-card__dna {{ color: #464c56; }}
+    .foundry-card.surface-bone .foundry-card__name {{ color: #0b0c0f; }}
+    .foundry-card__top {{
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.07);
+    }}
+    .foundry-card.surface-bone .foundry-card__top {{ border-bottom-color: rgba(0,0,0,0.12); }}
+    .foundry-card__name {{ font-family: var(--mono); font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #fff; }}
+    .foundry-card__meta {{ font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.1em; }}
+    .foundry-card__actions {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }}
+    .foundry-specimen-live {{
+      font-size: 54px;
+      line-height: 1.18;
+      letter-spacing: 0.06em;
+      color: #ffffff;
+      word-break: break-word;
+      padding: 8px 0 12px;
+      min-height: 76px;
+    }}
+    .foundry-specimen-live.finish-chrome {{
+      background: linear-gradient(125deg, #ffffff 0%, #dbe2ec 28%, #778192 52%, #f8fafc 74%, #9aa4b4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }}
+    .foundry-specimen-live.finish-cyan {{ color: #7ae7ff; }}
+    .foundry-specimen-live.finish-bone {{ color: #0c0d10; }}
+    .foundry-card__dna {{ font-size: 12.5px; color: #96a0b2; line-height: 1.5; }}
+    .foundry-glyph-map {{
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,0.12);
+      display: none;
+    }}
+    .foundry-glyph-map.open {{ display: block; }}
+    .glyph-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }}
+    .glyph-cell {{
+      background: #06070a;
+      border: 1px solid #1e2330;
+      padding: 10px 4px;
+      text-align: center;
+      font-size: 24px;
+      color: #fff;
+      border-radius: 3px;
+    }}
+    .archived-lab-drawer {{
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px dashed rgba(245,201,118,0.4);
+    }}
+    .archived-lab-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }}
   </style>
 </head>
 <body>
 
   <header class="board-header">
     <div class="brand-wrap">
-      <span class="brand-mark">KHAOS // LAB</span>
-      <span class="brand-title">Bold Editorial Typographic Campaign Board</span>
-      <span class="brand-badge">TRANSMISSION 01 · 2027</span>
+      <span class="brand-mark">KHAOS // TYPOGRAPHY LAB</span>
+      <span class="brand-title">Original Type Foundry &amp; Editorial Board</span>
+      <span class="brand-badge">6 PROPRIETARY .TTF FONTS</span>
     </div>
     
     <div class="nav-controls">
-      <button type="button" class="chip-btn active" data-filter-dir="ALL">ALL DIRECTIONS (18)</button>
+      <button type="button" class="chip-btn cyan active" data-filter-dir="FOUNDRY">★ KHAOS FOUNDRY (6)</button>
+      <button type="button" class="chip-btn" data-filter-dir="ALL">ALL POSTERS (24)</button>
       <button type="button" class="chip-btn" data-filter-dir="A">DIR A · BRUTALIST</button>
-      <button type="button" class="chip-btn" data-filter-dir="B">DIR B · LUXURY EDITORIAL</button>
-      <button type="button" class="chip-btn" data-filter-dir="C">DIR C · UNDERGROUND PRINT</button>
-      <button type="button" class="chip-btn cyan" data-filter-view="matrix">MATRIX VIEW</button>
-      <a href="http://localhost:4747/#campaign" class="home-link">← RUPTURE Studio</a>
+      <button type="button" class="chip-btn" data-filter-dir="B">DIR B · LUXURY</button>
+      <button type="button" class="chip-btn" data-filter-dir="C">DIR C · PRINT</button>
+      <button type="button" class="chip-btn" data-filter-view="matrix">MATRIX</button>
+      <a href="/transmission01/overview/" target="_blank" class="home-link" style="color:var(--cyan); border-color:rgba(122,231,255,0.4);">T01 Customizer ↗</a>
+      <a href="/#campaign" class="home-link">← RUPTURE Studio</a>
     </div>
   </header>
 
@@ -1432,22 +1811,22 @@ def generate_full_html():
     <!-- Intro Banner -->
     <div class="intro-banner">
       <div>
-        <div class="intro-kicker">Exploration Phase // Visual Identity Evolution</div>
-        <h1 class="intro-title">From Pure Chrome to Bold Typographic Authority</h1>
+        <div class="intro-kicker">KHAOS Proprietary Type Foundry // 100% Original Owned Typefaces</div>
+        <h1 class="intro-title">6 Bespoke KHAOS Typefaces — Built Exclusively for Our Identity</h1>
         <p class="intro-desc">
-          Testing three distinct visual directions for KHAOS (Underground Techno Collective, Mauritius). 
-          Moving beyond ambient liquid chrome toward a powerful, publication-grade editorial identity that bridges 
-          Berlin/European club culture, avant-garde print design, and contemporary high-fashion typography.
+          Inspired by <strong>KHAOS Architectural</strong> (<code>KHAOS-Display.ttf</code>), we compiled <strong>5 brand-new proprietary TrueType (.ttf) fonts</strong> owned exclusively by KHAOS: 
+          <strong>Monolith</strong>, <strong>Fracture</strong>, <strong>Liquid Blade</strong>, <strong>Signal</strong>, and <strong>Vortex</strong>.
+          Test any headline live below, download installable <code>.TTF</code> files for Illustrator/Premiere/After Effects, or apply any font straight to all 15 Transmission 01 posters.
         </p>
       </div>
       <div class="intro-stats">
         <div class="stat-box">
-          <span class="stat-label">EXPLORATION</span>
-          <span class="stat-val">3 DIRECTIONS</span>
+          <span class="stat-label">OWNED .TTF FONTS</span>
+          <span class="stat-val" style="color:var(--cyan);">6 PROPRIETARY</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">TOTAL DESIGNS</span>
-          <span class="stat-val">18 POSTERS</span>
+          <span class="stat-label">LAB POSTERS</span>
+          <span class="stat-val" id="lab-active-count">24 POSTERS</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">CAMPAIGN DATE</span>
@@ -1455,13 +1834,97 @@ def generate_full_html():
         </div>
         <div class="stat-box">
           <span class="stat-label">LINEUP FOCUS</span>
-          <span class="stat-val">5 PERFORMANCES</span>
+          <span class="stat-val">6 ACTS · 10 ARTISTS</span>
         </div>
       </div>
     </div>
 
+    <!-- FLAGSHIP SECTION: KHAOS ORIGINAL TYPE FOUNDRY (DEFAULT VISIBLE) -->
+    <section class="dir-section" data-dir-section="FOUNDRY" id="foundry-section">
+      <div class="foundry-tester">
+        <div class="section-header" style="margin-top:0; margin-bottom:16px;">
+          <div>
+            <h2 class="section-title">LIVE FOUNDRY PLAYGROUND // COMPARE ALL 6 PROPRIETARY KHAOS FONTS</h2>
+            <p class="intro-desc" style="font-size:12px; margin-top:2px;">Type any artist name, manifesto line, or event date to preview all 6 original KHAOS .ttf typefaces simultaneously.</p>
+          </div>
+          <span class="section-sub">59 GLYPHS EACH · A–Z · 0–9 · É</span>
+        </div>
+
+        <div class="tester-controls">
+          <div>
+            <label class="tester-field-lbl" for="foundry-input">Live Headline Specimen</label>
+            <input type="text" id="foundry-input" class="tester-input" value="KHAOS · 12.03.27 · TRANSMISSION 01" placeholder="Type any KHAOS headline...">
+          </div>
+          <div>
+            <label class="tester-field-lbl" for="foundry-size">Size: <span id="foundry-size-val">54px</span></label>
+            <input type="range" id="foundry-size" min="26" max="96" value="54" style="width:140px;">
+          </div>
+          <div>
+            <label class="tester-field-lbl" for="foundry-track">Tracking: <span id="foundry-track-val">0.06em</span></label>
+            <input type="range" id="foundry-track" min="0" max="24" value="6" style="width:140px;">
+          </div>
+          <div>
+            <label class="tester-field-lbl">Surface / Finish</label>
+            <div style="display:flex; gap:5px;">
+              <button type="button" class="chip-btn active" data-finish="white">White</button>
+              <button type="button" class="chip-btn" data-finish="chrome">Chrome</button>
+              <button type="button" class="chip-btn" data-finish="cyan">Icy Blue</button>
+              <button type="button" class="chip-btn" data-finish="bone">Bone</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="preset-chips">
+          <button type="button" class="chip-btn" data-preset="KHAOS · 12.03.27 · TRANSMISSION 01">KHAOS · 12.03.27</button>
+          <button type="button" class="chip-btn" data-preset="THE RITUAL STARTS HERE.">THE RITUAL STARTS HERE.</button>
+          <button type="button" class="chip-btn" data-preset="WE DO NOT REPEAT. WE DO NOT CONFORM.">MANIFESTO</button>
+          <button type="button" class="chip-btn" data-preset="BLINDED MIRROR">BLINDED MIRROR</button>
+          <button type="button" class="chip-btn" data-preset="LUCCA B2B DOKUS">LUCCA B2B DOKUS</button>
+          <button type="button" class="chip-btn" data-preset="DAKATZ B2B MATTÉO">DAKATZ B2B MATTÉO</button>
+          <button type="button" class="chip-btn" data-preset="ANNOYING PROPHET B2B ACCENT AIGU">ANNOYING PROPHET</button>
+          <button type="button" class="chip-btn" data-preset="MUTECELL B2B AL [X] · FRAKTAL">MUTECELL · FRAKTAL</button>
+        </div>
+
+        <div class="foundry-stack" id="foundry-cards-mount"></div>
+      </div>
+
+      <div class="section-header">
+        <div>
+          <h3 class="section-title">PROPRIETARY FOUNDRY POSTER PROTOTYPES // EDITION G4 CHROME × 6 CUSTOM FONTS</h3>
+          <p class="intro-desc" style="font-size:12px; margin-top:2px;">Real 4:5 Transmission 01 posters rendered live with our 6 owned .ttf typefaces. Click any poster to inspect, archive, or delete.</p>
+        </div>
+        <span class="section-sub">6 PROPRIETARY POSTERS (F1–F6)</span>
+      </div>
+      <div class="posts-grid" id="foundry-posters-grid">
+'''
+    for p in FOUNDRY_POSTS_DATA:
+        html += f'''
+        <div class="post-card" data-post-id="{p["id"]}">
+          <div class="post-thumb ratio-4-5" onclick="inspectPost('{p["id"]}')">
+            {p["svg"]}
+          </div>
+          <div class="post-meta">
+            <div class="post-badge-row">
+              <span class="post-id-tag">{p["id"]}</span>
+              <span class="post-fmt-tag">{p["format"]}</span>
+            </div>
+            <div class="post-name">{p["title"]}</div>
+            <div class="post-concept">{p["concept"]}</div>
+            <div class="post-card-actions">
+              <button type="button" class="chip-btn" onclick="inspectPost('{p["id"]}')">Inspect</button>
+              <a class="chip-btn" style="text-decoration:none; color:var(--cyan);" href="/transmission01/overview/?font={p["fontId"]}" target="_blank">Use Font ↗</a>
+              <button type="button" class="btn-amber" onclick="labArchivePost('{p["id"]}')">Archive</button>
+              <button type="button" class="btn-danger" onclick="labDeletePost('{p["id"]}')">Delete</button>
+            </div>
+          </div>
+        </div>
+'''
+    html += '''
+      </div>
+    </section>
+
     <!-- Direction Summary Cards -->
-    <div class="directions-summary-grid">
+    <div class="directions-summary-grid" id="ref-directions-summary" style="display:none;">
       <!-- Direction A -->
       <div class="dir-card dir-a">
         <div>
@@ -1580,7 +2043,7 @@ def generate_full_html():
     </div>
 
     <!-- Direction A Grid -->
-    <div class="dir-section" data-dir-section="A">
+    <div class="dir-section" data-dir-section="A" style="display:none;">
       <div class="section-header">
         <div>
           <h3 class="section-title">DIRECTION A // BRUTALIST TYPOGRAPHY</h3>
@@ -1606,6 +2069,11 @@ def generate_full_html():
             </div>
             <div class="post-name">{p["title"]}</div>
             <div class="post-concept">{p["concept"]}</div>
+            <div class="post-card-actions">
+              <button type="button" class="chip-btn" onclick="inspectPost('{p["id"]}')">Inspect</button>
+              <button type="button" class="btn-amber" onclick="labArchivePost('{p["id"]}')">Archive</button>
+              <button type="button" class="btn-danger" onclick="labDeletePost('{p["id"]}')">Delete</button>
+            </div>
           </div>
         </div>
 '''
@@ -1615,7 +2083,7 @@ def generate_full_html():
     </div>
 
     <!-- Direction B Grid -->
-    <div class="dir-section" data-dir-section="B">
+    <div class="dir-section" data-dir-section="B" style="display:none;">
       <div class="section-header">
         <div>
           <h3 class="section-title">DIRECTION B // LUXURY EDITORIAL</h3>
@@ -1641,6 +2109,11 @@ def generate_full_html():
             </div>
             <div class="post-name">{p["title"]}</div>
             <div class="post-concept">{p["concept"]}</div>
+            <div class="post-card-actions">
+              <button type="button" class="chip-btn" onclick="inspectPost('{p["id"]}')">Inspect</button>
+              <button type="button" class="btn-amber" onclick="labArchivePost('{p["id"]}')">Archive</button>
+              <button type="button" class="btn-danger" onclick="labDeletePost('{p["id"]}')">Delete</button>
+            </div>
           </div>
         </div>
 '''
@@ -1650,7 +2123,7 @@ def generate_full_html():
     </div>
 
     <!-- Direction C Grid -->
-    <div class="dir-section" data-dir-section="C">
+    <div class="dir-section" data-dir-section="C" style="display:none;">
       <div class="section-header">
         <div>
           <h3 class="section-title">DIRECTION C // UNDERGROUND PRINT CULTURE</h3>
@@ -1676,6 +2149,11 @@ def generate_full_html():
             </div>
             <div class="post-name">{p["title"]}</div>
             <div class="post-concept">{p["concept"]}</div>
+            <div class="post-card-actions">
+              <button type="button" class="chip-btn" onclick="inspectPost('{p["id"]}')">Inspect</button>
+              <button type="button" class="btn-amber" onclick="labArchivePost('{p["id"]}')">Archive</button>
+              <button type="button" class="btn-danger" onclick="labDeletePost('{p["id"]}')">Delete</button>
+            </div>
           </div>
         </div>
 '''
@@ -1683,6 +2161,17 @@ def generate_full_html():
     html += f'''
       </div>
     </div>
+
+    <!-- Archived Lab Posts Tray -->
+    <section id="archived-lab-drawer" class="archived-lab-drawer" style="display:none;">
+      <div class="section-header" style="margin-top:0;">
+        <div>
+          <h3 class="section-title" style="color:#f5c976;" id="archived-lab-heading">ARCHIVED LAB POSTS (0)</h3>
+          <p class="intro-desc" style="font-size:12px; margin-top:2px;">Hidden completely from active views — restore anytime or delete permanently.</p>
+        </div>
+      </div>
+      <div class="archived-lab-grid" id="archived-lab-grid"></div>
+    </section>
 
   </main>
 
@@ -1710,9 +2199,11 @@ def generate_full_html():
           <p id="modal-notes" style="font-size:13px; color:#a2acbd; line-height:1.5;"></p>
         </div>
         
-        <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--line); display:flex; gap:10px;">
-          <button type="button" class="chip-btn active" onclick="alert('Vector SVG is fully scalable and ready for production export.')">Production Ready ✓</button>
-          <button type="button" class="close-btn" onclick="document.getElementById('inspect-modal').close()">Done</button>
+        <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <a id="modal-apply-font" href="/transmission01/overview/" target="_blank" class="chip-btn active" style="text-decoration:none; display:none;">Apply Font to T01 ↗</a>
+          <button type="button" class="btn-amber" id="modal-btn-archive">Archive Post</button>
+          <button type="button" class="btn-danger" id="modal-btn-delete">Delete Permanently</button>
+          <button type="button" class="close-btn" style="margin-left:auto;" onclick="document.getElementById('inspect-modal').close()">Done</button>
         </div>
       </div>
     </div>
@@ -1720,7 +2211,16 @@ def generate_full_html():
 
   <script>
     const postsData = {posts_json};
+    const foundryFonts = {foundry_json};
     const postSVGs = {{}};
+    let currentModalPostId = null;
+
+    const LAB_ARCH_KEY = 'khaos_lab_archived_v1';
+    const LAB_DEL_KEY = 'khaos_lab_deleted_v1';
+    const loadIds = (k) => {{ try {{ return JSON.parse(localStorage.getItem(k) || '[]'); }} catch {{ return []; }} }};
+    const saveIds = (k, arr) => {{ try {{ localStorage.setItem(k, JSON.stringify(arr)); }} catch {{}} }};
+    let archivedIds = loadIds(LAB_ARCH_KEY);
+    let deletedIds = loadIds(LAB_DEL_KEY);
     
     // Cache SVGs from DOM on load
     document.querySelectorAll('.post-card').forEach(card => {{
@@ -1728,8 +2228,186 @@ def generate_full_html():
       const svg = card.querySelector('svg');
       if (svg) postSVGs[pid] = svg.outerHTML;
     }});
-    
+
+    // ---------- INTERACTIVE KHAOS ORIGINAL FOUNDRY PLAYGROUND ----------
+    const GLYPH_SET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789É.,:;!?-/·&[]()+'.split('');
+    let currentFinish = 'white';
+
+    function renderFoundryPlayground() {{
+      const mount = document.getElementById('foundry-cards-mount');
+      if (!mount) return;
+      const text = document.getElementById('foundry-input')?.value || 'KHAOS · 12.03.27 · TRANSMISSION 01';
+      const size = Number(document.getElementById('foundry-size')?.value || 54);
+      const track = (Number(document.getElementById('foundry-track')?.value || 6) / 100).toFixed(2);
+
+      mount.innerHTML = foundryFonts.map((f) => `
+        <article class="foundry-card ${{currentFinish === 'bone' ? 'surface-bone' : ''}}" data-foundry-id="${{f.id}}">
+          <div class="foundry-card__top">
+            <div>
+              <span class="foundry-card__meta">${{f.code}} // ${{f.status}}</span>
+              <div class="foundry-card__name">${{f.name}} — <span style="font-weight:400; opacity:0.78;">${{f.tagline}}</span></div>
+            </div>
+            <div class="foundry-card__actions">
+              <button type="button" class="chip-btn" data-toggle-glyphs="${{f.id}}">Glyphs (59)</button>
+              <a class="chip-btn" style="text-decoration:none; color:#fff;" href="/fonts/${{f.file}}" download="${{f.file}}">Download .TTF ↓</a>
+              <a class="chip-btn cyan active" style="text-decoration:none;" href="/transmission01/overview/?font=${{f.id}}" target="_blank">Apply to T01 Customizer ↗</a>
+            </div>
+          </div>
+          <div class="foundry-specimen-live finish-${{currentFinish}}" style="font-family:'${{f.family}}', sans-serif; font-size:${{size}}px; letter-spacing:${{track}}em;">
+            ${{text.replace(/[&<>]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;'}}[c]))}}
+          </div>
+          <div class="foundry-card__dna">
+            <strong style="color:${{currentFinish === 'bone' ? '#000' : '#dce3ed'}};">Anatomy DNA:</strong> ${{f.dna}}
+            <span style="margin-left:10px; color:${{currentFinish === 'bone' ? '#333' : '#7ae7ff'}};">Best for: ${{f.best_for}}</span>
+          </div>
+          <div class="foundry-glyph-map" id="glyph-map-${{f.id}}">
+            <div class="foundry-card__meta" style="margin-bottom:6px;">COMPLETE PROPRIETARY GLYPH SET (${{f.file}})</div>
+            <div class="glyph-grid">
+              ${{GLYPH_SET.map(g => `<div class="glyph-cell" style="font-family:'${{f.family}}', sans-serif;">${{g}}</div>`).join('')}}
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }}
+
+    function updateSpecimenTextOnly() {{
+      const text = document.getElementById('foundry-input')?.value || '';
+      const size = Number(document.getElementById('foundry-size')?.value || 54);
+      const track = (Number(document.getElementById('foundry-track')?.value || 6) / 100).toFixed(2);
+      document.getElementById('foundry-size-val').textContent = size + 'px';
+      document.getElementById('foundry-track-val').textContent = track + 'em';
+      document.querySelectorAll('.foundry-specimen-live').forEach(el => {{
+        el.textContent = text;
+        el.style.fontSize = size + 'px';
+        el.style.letterSpacing = track + 'em';
+      }});
+    }}
+
+    renderFoundryPlayground();
+    document.getElementById('foundry-input')?.addEventListener('input', updateSpecimenTextOnly);
+    document.getElementById('foundry-size')?.addEventListener('input', updateSpecimenTextOnly);
+    document.getElementById('foundry-track')?.addEventListener('input', updateSpecimenTextOnly);
+    document.querySelectorAll('[data-preset]').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        document.getElementById('foundry-input').value = btn.dataset.preset;
+        updateSpecimenTextOnly();
+      }});
+    }});
+    document.querySelectorAll('[data-finish]').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        currentFinish = btn.dataset.finish;
+        document.querySelectorAll('[data-finish]').forEach(b => b.classList.toggle('active', b === btn));
+        renderFoundryPlayground();
+      }});
+    }});
+    document.getElementById('foundry-cards-mount')?.addEventListener('click', (e) => {{
+      const btn = e.target.closest('[data-toggle-glyphs]');
+      if (!btn) return;
+      const box = document.getElementById('glyph-map-' + btn.dataset.toggleGlyphs);
+      if (box) {{
+        box.classList.toggle('open');
+        btn.classList.toggle('active', box.classList.contains('open'));
+      }}
+    }});
+
+    // ---------- ARCHIVE, RESTORE & PERMANENT DELETE POST FUNCTIONS ----------
+    function syncLabPostVisibility() {{
+      const delSet = new Set(deletedIds);
+      const archSet = new Set(archivedIds);
+      let activeCount = 0;
+
+      document.querySelectorAll('.post-card[data-post-id]').forEach(card => {{
+        const pid = card.dataset.postId;
+        const hidden = delSet.has(pid) || archSet.has(pid);
+        card.style.display = hidden ? 'none' : '';
+        if (!hidden) activeCount++;
+      }});
+
+      const cntEl = document.getElementById('lab-active-count');
+      if (cntEl) cntEl.textContent = `${{activeCount}} ACTIVE` + (archivedIds.length ? ` · ${{archivedIds.length}} ARCH` : '');
+
+      const drawer = document.getElementById('archived-lab-drawer');
+      const grid = document.getElementById('archived-lab-grid');
+      const head = document.getElementById('archived-lab-heading');
+      const visibleArch = archivedIds.filter(id => !delSet.has(id));
+      if (!visibleArch.length) {{
+        drawer.style.display = 'none';
+        grid.innerHTML = '';
+        return;
+      }}
+      drawer.style.display = 'block';
+      head.textContent = `ARCHIVED LAB POSTS (${{visibleArch.length}})`;
+      grid.innerHTML = visibleArch.map(pid => {{
+        const p = postsData.find(x => x.id === pid) || {{ id: pid, title: pid, concept: '' }};
+        return `
+          <div class="post-card" style="border-color:rgba(245,201,118,0.35);">
+            <div class="post-thumb ratio-4-5" style="filter:grayscale(0.4);" onclick="inspectPost('${{pid}}')">${{postSVGs[pid] || ''}}</div>
+            <div class="post-meta">
+              <div class="post-badge-row"><span class="post-id-tag" style="color:#f5c976;">${{pid}} · ARCHIVED</span></div>
+              <div class="post-name">${{p.title}}</div>
+              <div class="post-card-actions">
+                <button type="button" class="chip-btn active" onclick="labRestorePost('${{pid}}')">↩ Restore</button>
+                <button type="button" class="btn-danger" onclick="labDeletePost('${{pid}}')">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }}).join('');
+    }}
+
+    function labArchivePost(id, skipConfirm = false) {{
+      const p = postsData.find(x => x.id === id);
+      if (!p) return false;
+      if (!skipConfirm && !confirm(`Archive "${{p.title}}"?\n\nIt will be hidden completely from active views and moved to the Archived Lab Posts drawer (restorable anytime).`)) return false;
+      if (!archivedIds.includes(id)) {{
+        archivedIds.push(id);
+        saveIds(LAB_ARCH_KEY, archivedIds);
+      }}
+      const modal = document.getElementById('inspect-modal');
+      if (modal?.open && currentModalPostId === id) modal.close();
+      syncLabPostVisibility();
+      return true;
+    }}
+
+    function labRestorePost(id) {{
+      archivedIds = archivedIds.filter(x => x !== id);
+      saveIds(LAB_ARCH_KEY, archivedIds);
+      syncLabPostVisibility();
+      return true;
+    }}
+
+    function labDeletePost(id, skipConfirm = false) {{
+      const p = postsData.find(x => x.id === id);
+      if (!p) return false;
+      if (!skipConfirm && !confirm(`PERMANENTLY DELETE "${{p.title}}"?\n\nThis removes the post completely from the Typography Lab board and archive.`)) return false;
+      if (!deletedIds.includes(id)) {{
+        deletedIds.push(id);
+        saveIds(LAB_DEL_KEY, deletedIds);
+      }}
+      archivedIds = archivedIds.filter(x => x !== id);
+      saveIds(LAB_ARCH_KEY, archivedIds);
+      const modal = document.getElementById('inspect-modal');
+      if (modal?.open && currentModalPostId === id) modal.close();
+      syncLabPostVisibility();
+      return true;
+    }}
+
+    window.labArchivePost = labArchivePost;
+    window.labRestorePost = labRestorePost;
+    window.labDeletePost = labDeletePost;
+    syncLabPostVisibility();
+
     const dirInfo = {{
+      'F': {{
+        badge: 'KHAOS ORIGINAL TYPE FOUNDRY // PROPRIETARY .TTF',
+        headlineFont: 'Owned KHAOS TrueType Family (Monolith / Fracture / Liquid Blade / Signal / Vortex / Architectural)',
+        bodyFont: 'Montserrat Light–Medium (Wide-Tracked Technical Metadata)',
+        scale: 'Hero Custom Display (40–230px)',
+        leading: 'Architectural Precision (0.95–1.12 line-height)',
+        tracking: 'Custom Engineered (+0.04em to +0.12em)',
+        chromeRole: 'Paired exclusively with Edition G4 liquid-chrome artworks & Symmetrical Chrome Frame DJ covers.',
+        notes: '100% original proprietary TrueType (.ttf) typefaces engineered specifically for KHAOS — installable natively on macOS/Illustrator/Premiere and integrated live into the Transmission 01 SVG Customizer.'
+      }},
       'A': {{
         badge: 'DIRECTION A // BRUTALIST TYPOGRAPHY',
         headlineFont: 'Barlow Condensed / DIN 1451 / Impact',
@@ -1765,9 +2443,11 @@ def generate_full_html():
     function inspectPost(id) {{
       const p = postsData.find(item => item.id === id);
       if (!p) return;
-      const info = dirInfo[p.dir];
+      currentModalPostId = id;
+      const info = dirInfo[p.dir] || dirInfo['F'];
+      const fMeta = p.fontId ? foundryFonts.find(x => x.id === p.fontId) : null;
       
-      document.getElementById('modal-dir-badge').textContent = info.badge;
+      document.getElementById('modal-dir-badge').textContent = fMeta ? `${{fMeta.code}} // ${{fMeta.name}}` : info.badge;
       document.getElementById('modal-title').textContent = p.title;
       document.getElementById('modal-concept').textContent = p.concept + ' · ' + p.format;
       
@@ -1775,16 +2455,33 @@ def generate_full_html():
       document.getElementById('modal-svg-slot').innerHTML = svgHTML;
       
       document.getElementById('modal-specs').innerHTML = `
-        <div><strong style="color:#fff;">Headline Typeface:</strong> ${{info.headlineFont}}</div>
+        <div><strong style="color:#fff;">Headline Typeface:</strong> ${{fMeta ? fMeta.name + ' (' + fMeta.file + ')' : info.headlineFont}}</div>
         <div><strong style="color:#fff;">Secondary Typography:</strong> ${{info.bodyFont}}</div>
         <div><strong style="color:#fff;">Type Scale &amp; Tracking:</strong> ${{info.scale}} · ${{info.tracking}}</div>
         <div><strong style="color:#fff;">Chrome Usage:</strong> ${{info.chromeRole}}</div>
       `;
-      document.getElementById('modal-notes').textContent = info.notes;
+      document.getElementById('modal-notes').textContent = fMeta ? fMeta.dna + ' Best for: ' + fMeta.best_for : info.notes;
+
+      const applyLink = document.getElementById('modal-apply-font');
+      if (applyLink) {{
+        if (fMeta) {{
+          applyLink.href = `/transmission01/overview/?font=${{fMeta.id}}`;
+          applyLink.style.display = 'inline-flex';
+        }} else {{
+          applyLink.style.display = 'none';
+        }}
+      }}
       
       const modal = document.getElementById('inspect-modal');
       modal.showModal();
     }}
+
+    document.getElementById('modal-btn-archive')?.addEventListener('click', () => {{
+      if (currentModalPostId) labArchivePost(currentModalPostId);
+    }});
+    document.getElementById('modal-btn-delete')?.addEventListener('click', () => {{
+      if (currentModalPostId) labDeletePost(currentModalPostId);
+    }});
     
     // Filter controls
     document.querySelectorAll('[data-filter-dir]').forEach(btn => {{
@@ -1794,6 +2491,8 @@ def generate_full_html():
         const dir = btn.dataset.filterDir;
         
         document.getElementById('matrix-container').style.display = 'none';
+        const refSummary = document.getElementById('ref-directions-summary');
+        if (refSummary) refSummary.style.display = (dir === 'FOUNDRY') ? 'none' : 'grid';
         
         document.querySelectorAll('.dir-section').forEach(sec => {{
           if (dir === 'ALL' || sec.dataset.dirSection === dir) {{
@@ -1808,6 +2507,8 @@ def generate_full_html():
     document.querySelector('[data-filter-view="matrix"]').addEventListener('click', (e) => {{
       document.querySelectorAll('.nav-controls .chip-btn').forEach(b => b.classList.remove('active'));
       e.target.classList.add('active');
+      const refSummary = document.getElementById('ref-directions-summary');
+      if (refSummary) refSummary.style.display = 'none';
       
       document.querySelectorAll('.dir-section').forEach(sec => sec.style.display = 'none');
       document.getElementById('matrix-container').style.display = 'block';

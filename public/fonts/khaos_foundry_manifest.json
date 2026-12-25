@@ -1,0 +1,65 @@
+{
+  "foundry": "KHAOS Original Type Foundry",
+  "fonts": [
+    {
+      "id": "monolith",
+      "family": "KHAOS Monolith",
+      "filename": "KHAOS-Monolith.ttf",
+      "url": "/fonts/KHAOS-Monolith.ttf",
+      "tagline": "Ultra-Condensed Brutalist Razor-Cut Concrete Tower",
+      "dna": "Narrow 0.56 aspect ratio, heavy vertical slabs, opposing 45\u00b0 top-right/bottom-left concrete bevels, and razor 24u stem-disconnect slits.",
+      "bestFor": "Giant stacked headlines, Date Drops (12.03.27), Manifesto banners & 9:16 Reels",
+      "scale": 1.15,
+      "glyphCount": 59,
+      "bytes": 7240
+    },
+    {
+      "id": "fracture",
+      "family": "KHAOS Fracture",
+      "filename": "KHAOS-Fracture.ttf",
+      "url": "/fonts/KHAOS-Fracture.ttf",
+      "tagline": "Seismic Oblique Fault-Line Split Stencil",
+      "dna": "Solid industrial capitals surgically cleaved along an oblique 14\u00b0 tectonic fault plane \u2014 upper plates sheared +54 units right across a 40u sub-bass fissure.",
+      "bestFor": "Hero statements (THE SIGNAL, TRANSMISSION 01), glitch motion covers & vinyl stamps",
+      "scale": 0.94,
+      "glyphCount": 59,
+      "bytes": 9072
+    },
+    {
+      "id": "liquidblade",
+      "family": "KHAOS Liquid Blade",
+      "filename": "KHAOS-LiquidBlade.ttf",
+      "url": "/fonts/KHAOS-LiquidBlade.ttf",
+      "tagline": "High-Contrast Dagger-Terminal Couture Techno",
+      "dna": "4.2:1 extreme stroke contrast (124u vertical pillars vs 30u needle hairlines), flared liquid-mercury blade spurs, and chiseled diamond-cut inner counters.",
+      "bestFor": "Avant-garde artist spotlights, luxury editorial posters & chrome-sculpture lockups",
+      "scale": 1.02,
+      "glyphCount": 59,
+      "bytes": 7592
+    },
+    {
+      "id": "signal",
+      "family": "KHAOS Signal",
+      "filename": "KHAOS-Signal.ttf",
+      "url": "/fonts/KHAOS-Signal.ttf",
+      "tagline": "Ultra-Wide Modular Analog Synth Telemetry Stencil",
+      "dna": "Low-slung 1.32 wide-aspect octagonal frames with precision center-axis modular stencil splits and disconnected horizontal signal bus bars.",
+      "bestFor": "Full Lineup headers, Hardware Set highlights (DAKATZ B2B MATT\u00c9O) & technical dossiers",
+      "scale": 0.86,
+      "glyphCount": 59,
+      "bytes": 8504
+    },
+    {
+      "id": "vortex",
+      "family": "KHAOS Vortex",
+      "filename": "KHAOS-Vortex.ttf",
+      "url": "/fonts/KHAOS-Vortex.ttf",
+      "tagline": "14\u00b0 Forward Kinetic Velocity Display",
+      "dna": "Aggressive 14\u00b0 forward-italic shear with leading-edge aerodynamic wing-notches and razor stem cuts \u2014 engineered to feel like 145 BPM driving techno.",
+      "bestFor": "DJ Announcement Reels (BLINDED MIRROR, FRAKTAL), 7 Days Out countdowns & motion titles",
+      "scale": 0.96,
+      "glyphCount": 59,
+      "bytes": 7376
+    }
+  ]
+}

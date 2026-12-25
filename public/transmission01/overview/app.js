@@ -26,9 +26,14 @@
   ];
 
   const FONT_STYLES = {
-    architectural: { label: 'KHAOS Architectural (Default)', family: 'KHAOS Display, sans-serif', weight: 400, scale: 1.0 },
-    brutalist: { label: 'Brutalist Heavy Sans (Dir A)', family: 'Inter, Helvetica Neue, sans-serif', weight: 800, scale: 1.04 },
-    underground: { label: 'Underground Extended (Dir C)', family: 'Michroma, sans-serif', weight: 400, scale: 0.86 }
+    architectural: { label: '00 · KHAOS Architectural (Default)', family: 'KHAOS Display, sans-serif', weight: 400, scale: 1.0 },
+    monolith: { label: '01 · KHAOS Monolith (Ultra-Condensed)', family: 'KHAOS Monolith, sans-serif', weight: 400, scale: 1.14 },
+    fracture: { label: '02 · KHAOS Fracture (Seismic Split)', family: 'KHAOS Fracture, sans-serif', weight: 400, scale: 0.94 },
+    liquidblade: { label: '03 · KHAOS Liquid Blade (Couture)', family: 'KHAOS Liquid Blade, sans-serif', weight: 400, scale: 1.02 },
+    signal: { label: '04 · KHAOS Signal (Modular Stencil)', family: 'KHAOS Signal, sans-serif', weight: 400, scale: 0.86 },
+    vortex: { label: '05 · KHAOS Vortex (14° Kinetic)', family: 'KHAOS Vortex, sans-serif', weight: 400, scale: 0.96 },
+    brutalist: { label: 'Ref · Brutalist Heavy Sans (Inter)', family: 'Inter, Helvetica Neue, sans-serif', weight: 800, scale: 1.04 },
+    underground: { label: 'Ref · Underground Extended (Michroma)', family: 'Michroma, sans-serif', weight: 400, scale: 0.86 }
   };
 
   const state = {
@@ -39,6 +44,7 @@
     crop: '4:5',
     order: 'desc',
     djStyle: 'photo-frame-both', // 'photo-frame-both' (Symmetrical Chrome Frame) | 'photo-clean' (Clean Full-Bleed Zero Chrome)
+    globalFont: 'architectural',
     showLabels: false,
     edits: loadJson(STORAGE_KEY, {}),
     sprintChecks: loadJson(SPRINT_KEY, {}),
@@ -93,6 +99,9 @@
     const obj = deepClone(state.edits[id] || base);
     if (!state.edits[id] && (obj.canvasMode === 'photo-frame-both' || obj.canvasMode === 'photo-clean')) {
       obj.canvasMode = state.djStyle;
+    }
+    if (!state.edits[id] && state.globalFont && state.globalFont !== 'architectural') {
+      obj.fontStyle = state.globalFont;
     }
     return obj;
   }
@@ -241,6 +250,11 @@
   function getFontCss(fontDataUrls = null) {
     const specs = [
       { fam: 'KHAOS Display', w: 400, file: 'KHAOS-Display.ttf' },
+      { fam: 'KHAOS Monolith', w: 400, file: 'KHAOS-Monolith.ttf' },
+      { fam: 'KHAOS Fracture', w: 400, file: 'KHAOS-Fracture.ttf' },
+      { fam: 'KHAOS Liquid Blade', w: 400, file: 'KHAOS-LiquidBlade.ttf' },
+      { fam: 'KHAOS Signal', w: 400, file: 'KHAOS-Signal.ttf' },
+      { fam: 'KHAOS Vortex', w: 400, file: 'KHAOS-Vortex.ttf' },
       { fam: 'Montserrat', w: 300, file: 'Montserrat-300.ttf' },
       { fam: 'Montserrat', w: 400, file: 'Montserrat-400.ttf' },
       { fam: 'Montserrat', w: 500, file: 'Montserrat-500.ttf' },
@@ -678,7 +692,8 @@
     grid.innerHTML = list.map((p) => {
       const edited = isPostEdited(p.id);
       const isLiveDjOverride = (p.canvasMode === 'photo-clean' && !edited);
-      const media = (edited || isLiveDjOverride)
+      const isLiveFontOverride = (state.globalFont && state.globalFont !== 'architectural');
+      const media = (edited || isLiveDjOverride || isLiveFontOverride)
         ? buildPostSvg(p, { prefix: `grid${p.id}`, includeXmlHeader: false })
         : `<img src="${EDITION_POSTS_URL}/${esc(p.fileStem)}.jpg" alt="Post ${esc(p.id)} — ${esc(p.title)}" loading="lazy">`;
       const icon = p.isReel
@@ -1346,7 +1361,7 @@
     state.activePostId = postId;
     state.activeSlideIndex = 0;
     const obj = getEffectivePost(postId);
-    state.stageMode = (isPostEdited(postId) || (obj.canvasMode === 'photo-clean')) ? 'svg' : 'png';
+    state.stageMode = (isPostEdited(postId) || (obj.canvasMode === 'photo-clean') || (state.globalFont && state.globalFont !== 'architectural')) ? 'svg' : 'png';
     document.getElementById('inspector-eyebrow').textContent = `POST ${obj.id} // ${obj.publishDate} · TYPE ${obj.visualType} · ${obj.templateName}`;
     document.getElementById('inspector-title').textContent = obj.title;
     document.getElementById('btn-prev-post').hidden = false;
@@ -1410,7 +1425,11 @@
   }
 
   async function buildSelfContainedSvg(obj) {
-    const fontFiles = ['KHAOS-Display.ttf', 'Montserrat-300.ttf', 'Montserrat-400.ttf', 'Montserrat-500.ttf', 'Inter-800.ttf', 'Michroma-400.ttf'];
+    const fontFiles = [
+      'KHAOS-Display.ttf', 'KHAOS-Monolith.ttf', 'KHAOS-Fracture.ttf',
+      'KHAOS-LiquidBlade.ttf', 'KHAOS-Signal.ttf', 'KHAOS-Vortex.ttf',
+      'Montserrat-300.ttf', 'Montserrat-400.ttf', 'Montserrat-500.ttf', 'Inter-800.ttf', 'Michroma-400.ttf'
+    ];
     const fontDataUrls = {};
     await Promise.all(fontFiles.map(async (f) => {
       try { fontDataUrls[f] = await fetchAsDataUrl(`/fonts/${f}`); } catch {}
@@ -1570,6 +1589,14 @@
         renderActiveView();
       });
     });
+
+    const fontSel = document.getElementById('global-font-select');
+    if (fontSel) {
+      fontSel.addEventListener('change', (e) => {
+        state.globalFont = e.target.value || 'architectural';
+        renderActiveView();
+      });
+    }
 
     document.getElementById('btn-toggle-labels').addEventListener('click', (e) => {
       state.showLabels = !state.showLabels;
@@ -1800,8 +1827,13 @@
         : 'Enter at least one field to apply.';
     });
 
-    // Support deep link hash (#marketing, #templates, #post=14, #template=T3)
+    // Support deep link params (?view=marketing, ?post=11, ?template=T3, ?font=monolith)
     const params = new URLSearchParams(window.location.search);
+    if (params.get('font') && FONT_STYLES[params.get('font')]) {
+      state.globalFont = params.get('font');
+      const fs = document.getElementById('global-font-select');
+      if (fs) fs.value = state.globalFont;
+    }
     if (params.get('view') && ['ig', 'templates', 'marketing', 'sequence', 'specs'].includes(params.get('view'))) {
       switchView(params.get('view'));
     }
