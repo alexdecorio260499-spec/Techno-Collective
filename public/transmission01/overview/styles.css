@@ -239,11 +239,11 @@ code {
 .ig-tile__media img, .ig-tile__media svg { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
 .ig-tile__icon {
-  position: absolute; top: 10px; right: 10px; z-index: 3;
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 3px 7px;
-  background: rgba(0, 0, 0, 0.72); border: 1px solid rgba(255, 255, 255, 0.22);
-  font-size: 0.58rem; font-weight: 600; letter-spacing: 0.12em; color: var(--white);
+  position: absolute; top: 6px; right: 6px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.78); border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.5rem; font-weight: 600; letter-spacing: 0.12em; color: var(--white);
   backdrop-filter: blur(4px);
 }
 

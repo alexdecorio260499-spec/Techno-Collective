@@ -1756,8 +1756,9 @@ function buildPostSvg(post, { relRootPrefix = '../../..', fontPrefix = '../../..
 
   const wmLayer = post.wordmark?.enabled ? renderWordmarkGroup({ ...post.wordmark, prefix }) : '';
 
+  const badgeGap = Math.round((post.displayStyle?.size || 44) * 0.88) + 24;
   const artistBadgeLayer = post.artistBadge
-    ? `<text x="${post.displayStyle?.x || leftMargin}" y="${(post.displayStyle?.y || 922) - 52}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">${escapeXml(post.artistBadge)}</text>`
+    ? `<text x="${post.displayStyle?.x || leftMargin}" y="${(post.displayStyle?.y || 922) - badgeGap}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">${escapeXml(post.artistBadge)}</text>`
     : '';
 
   let displayLayer = '';

@@ -376,8 +376,9 @@
         ? 120
         : (post.displayStyle?.x ?? leftMargin);
 
+    const badgeGap = Math.round((post.displayStyle?.size || 44) * 0.88) + 24;
     const artistBadgeLayer = post.artistBadge
-      ? `<text x="${displayX}" y="${(post.displayStyle?.y || 922) - 52}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">${esc(post.artistBadge)}</text>`
+      ? `<text x="${displayX}" y="${(post.displayStyle?.y || 922) - badgeGap}" text-anchor="start" fill="#7AE7FF" font-family="Montserrat, sans-serif" font-weight="500" font-size="14" letter-spacing="5">${esc(post.artistBadge)}</text>`
       : '';
 
     let displayLayer = '';
