@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KHAOS — POST 01: THE SIGNAL // Three Cinematic Video Experiments</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    @font-face { font-family: 'KHAOS Display'; src: url('/fonts/KHAOS-Display.ttf') format('truetype'); }
+    @font-face { font-family: 'KHAOS Displacement'; font-weight: 700; src: url('/fonts/KHAOS-Displacement-Bold.ttf') format('truetype'); }
+    :root {
+      --bg: #040405;
+      --panel: #0a0b0e;
+      --surface: #0f1116;
+      --line: #1e222c;
+      --ink: #f2f4f8;
+      --muted: #8b94a4;
+      --cyan: #7ae7ff;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Inter', -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 80px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(4,4,5,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 32px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .hdr-brand { display: flex; flex-direction: column; gap: 4px; }
+    .hdr-kicker { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em; color: var(--cyan); text-transform: uppercase; }
+    .hdr-title { font-family: 'KHAOS Display', sans-serif; font-size: 20px; letter-spacing: 0.14em; }
+    .hdr-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 8px 13px; background: transparent; color: var(--ink); border: 1px solid #2b3140;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .btn:hover { border-color: var(--ink); }
+    .btn.primary { background: var(--ink); color: #050505; border-color: var(--ink); font-weight: 600; }
+    .btn.cyan { border-color: rgba(122,231,255,0.45); color: var(--cyan); }
+    .btn.cyan:hover { background: rgba(122,231,255,0.12); }
+
+    main { max-width: 1520px; margin: 0 auto; padding: 32px 28px; }
+    .hero {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+    }
+    .hero h1 { font-family: 'KHAOS Displacement', sans-serif; font-size: clamp(28px, 3.8vw, 48px); line-height: 1.0; letter-spacing: 0.04em; }
+    .hero p { color: var(--muted); font-size: 13.5px; line-height: 1.55; max-width: 740px; margin-top: 10px; }
+    .specs-bar {
+      display: flex; flex-wrap: wrap; gap: 18px;
+      font-family: var(--mono); font-size: 11px; color: var(--muted);
+    }
+    .specs-bar strong { color: var(--ink); }
+
+    .sync-toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--panel); border: 1px solid var(--line); padding: 12px 18px; margin-bottom: 24px;
+    }
+    .sync-note { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+    .grid-3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-bottom: 42px;
+    }
+    @media (max-width: 1040px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .vid-card {
+      background: var(--panel); border: 1px solid var(--line);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .vid-head {
+      padding: 16px 18px; border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    }
+    .vid-tag { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; color: var(--cyan); text-transform: uppercase; }
+    .vid-title { font-weight: 700; font-size: 18px; letter-spacing: 0.04em; margin-top: 3px; }
+    .vid-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .vid-stage {
+      background: #000; position: relative; aspect-ratio: 9 / 16; width: 100%; overflow: hidden;
+    }
+    .vid-stage video {
+      width: 100%; height: 100%; object-fit: contain; display: block; background: #000;
+    }
+    .vid-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .cue-list { display: grid; gap: 6px; font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+    .cue-row { display: grid; grid-template-columns: 78px 1fr; gap: 8px; border-bottom: 1px dotted #1c202a; padding-bottom: 5px; }
+    .cue-t { font-family: var(--mono); font-size: 10.5px; color: var(--ink); }
+    .vid-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .vid-actions .btn { flex: 1; justify-content: center; }
+
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px;
+      border-top: 2px solid var(--ink); padding-top: 14px; margin: 42px 0 18px;
+    }
+    .section-head h2 { font-size: 17px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .section-head span { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+    .matrix-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--panel); }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.cmp th, table.cmp td {
+      text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.5;
+    }
+    table.cmp th {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cyan); background: #07080b;
+    }
+    table.cmp td:first-child { font-family: var(--mono); font-size: 11px; color: var(--ink); width: 170px; font-weight: 600; }
+    table.cmp td { color: #c4ccd8; }
+
+    .sheets-stack { display: grid; gap: 18px; }
+    .sheet-card { background: var(--panel); border: 1px solid var(--line); padding: 14px; }
+    .sheet-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.14em; margin-bottom: 10px; }
+    .sheet-card img { width: 100%; height: auto; display: block; border: 1px solid #191d26; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hdr-brand">
+      <span class="hdr-kicker">KHAOS // POST 01: THE SIGNAL · CINEMATIC REEL EXPERIMENTS</span>
+      <span class="hdr-title">SOMETHING IS SHIFTING.</span>
+    </div>
+    <div class="hdr-actions">
+      <a href="/transmission01/overview/" class="btn cyan">Transmission 01 Hub ↗</a>
+      <a href="/editorial-board/" class="btn">Typeface &amp; Logo Lab</a>
+      <a href="/#campaign" class="btn">← RUPTURE Studio</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>POST 01 // THREE CINEMATIC EXPERIMENTS</h1>
+        <p>
+          Three standalone <strong>9:16 (1080×1920 · 24fps · H.264 + 48kHz Stereo Industrial-Techno Audio)</strong> video directions built directly from your exact liquid-chrome master sculpture (<code>khaos_repl_03.jpg</code>) with 3-plane 3D structural depth, chamfered chrome extrusion, moving studio softbox reflections, and exact extracted metallic typography (<code>SOMETHING IS SHIFTING.</code> → <code>KHAOS</code>).
+        </p>
+      </div>
+      <div class="specs-bar">
+        <span>FORMAT <strong>1080×1920 (9:16)</strong></span>
+        <span>FRAME RATE <strong>24 FPS</strong></span>
+        <span>AUDIO <strong>48kHz STEREO AAC</strong></span>
+        <span>FX <strong>ZERO PARTICLES · PURE CHROME</strong></span>
+      </div>
+    </section>
+
+    <div class="sync-toolbar">
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn primary" id="btn-play-all">▶ Play All 3 Synced (Muted)</button>
+        <button type="button" class="btn" id="btn-pause-all">⏸ Pause All</button>
+        <button type="button" class="btn" id="btn-restart-all">↺ Restart All</button>
+      </div>
+      <span class="sync-note">Tip: Unmute any single player below to audition its dedicated underground industrial-techno sound design.</span>
+    </div>
+
+    <section class="grid-3">
+      <!-- VERSION 01 -->
+      <article class="vid-card">
+        <div class="vid-head">
+          <div>
+            <div class="vid-tag">EXPERIMENT 01 // 18.0s · 24FPS</div>
+            <div class="vid-title">THE REVELATION</div>
+            <div class="vid-sub">Macro discovery → crane pullback → silent breath → reveal</div>
+          </div>
+        </div>
+        <div class="vid-stage">
+          <video id="vid-01" controls playsinline preload="metadata" poster="./thumb_01_revelation.jpg">
+            <source src="./KHAOS_01_THE_REVELATION.mp4?v=1" type="video/mp4">
+          </video>
+        </div>
+        <div class="vid-body">
+          <div class="cue-list">
+            <div class="cue-row"><span class="cue-t">00:00–03</span><span>Extreme macro glide along curved chrome rim in darkness</span></div>
+            <div class="cue-row"><span class="cue-t">00:03–07</span><span>Slow bank across circular ring &amp; vertical twisted column</span></div>
+            <div class="cue-row"><span class="cue-t">00:07–12</span><span>Controlled crane pullback revealing full sculpture</span></div>
+            <div class="cue-row"><span class="cue-t">00:12–15</span><span>Camera stills; <strong>SOMETHING IS SHIFTING.</strong> fades in</span></div>
+            <div class="cue-row"><span class="cue-t">00:15–18</span><span><strong>KHAOS</strong> emerges via metallic light sweep + 38Hz sub-impact</span></div>
+          </div>
+          <div class="vid-actions">
+            <button type="button" class="btn cyan" onclick="soloPlay('vid-01')">🔊 Solo With Sound</button>
+            <a class="btn primary" href="./KHAOS_01_THE_REVELATION.mp4" download="KHAOS_01_THE_REVELATION.mp4">Download .MP4 ↓</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- VERSION 02 -->
+      <article class="vid-card">
+        <div class="vid-head">
+          <div>
+            <div class="vid-tag">EXPERIMENT 02 // 19.0s · 24FPS</div>
+            <div class="vid-title">THE AWAKENING</div>
+            <div class="vid-sub">Dormant shadow → mechanical tremor → orbital activation</div>
+          </div>
+        </div>
+        <div class="vid-stage">
+          <video id="vid-02" controls playsinline preload="metadata" poster="./thumb_02_awakening.jpg">
+            <source src="./KHAOS_02_THE_AWAKENING.mp4?v=1" type="video/mp4">
+          </video>
+        </div>
+        <div class="vid-body">
+          <div class="cue-list">
+            <div class="cue-row"><span class="cue-t">00:00–03</span><span>Motionless shadowed close-up; single creeping chrome reflection</span></div>
+            <div class="cue-row"><span class="cue-t">00:03–06</span><span>Heavy mechanical tremor; ring rotates, vertical column flexes</span></div>
+            <div class="cue-row"><span class="cue-t">00:06–10</span><span>Dynamic 3-plane activation + orbital pullback with studio flare</span></div>
+            <div class="cue-row"><span class="cue-t">00:10–13</span><span>Full reveal + final hydraulic settle lock into exact poster</span></div>
+            <div class="cue-row"><span class="cue-t">00:13–19</span><span><strong>SOMETHING IS SHIFTING.</strong> (13s) → razor silver <strong>KHAOS</strong> (16s)</span></div>
+          </div>
+          <div class="vid-actions">
+            <button type="button" class="btn cyan" onclick="soloPlay('vid-02')">🔊 Solo With Sound</button>
+            <a class="btn primary" href="./KHAOS_02_THE_AWAKENING.mp4" download="KHAOS_02_THE_AWAKENING.mp4">Download .MP4 ↓</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- VERSION 03 -->
+      <article class="vid-card">
+        <div class="vid-head">
+          <div>
+            <div class="vid-tag">EXPERIMENT 03 // 19.0s · 24FPS</div>
+            <div class="vid-title">THE SHIFT</div>
+            <div class="vid-sub">Forward chrome immersion → portal pass-through → tectonic shift</div>
+          </div>
+        </div>
+        <div class="vid-stage">
+          <video id="vid-03" controls playsinline preload="metadata" poster="./thumb_03_shift.jpg">
+            <source src="./KHAOS_03_THE_SHIFT.mp4?v=1" type="video/mp4">
+          </video>
+        </div>
+        <div class="vid-body">
+          <div class="cue-list">
+            <div class="cue-row"><span class="cue-t">00:00–04</span><span>Forward macro immersion gliding tight along left chrome rail</span></div>
+            <div class="cue-row"><span class="cue-t">00:04–08</span><span>Camera passes <em>through</em> the ring with heavy 3D depth parallax</span></div>
+            <div class="cue-row"><span class="cue-t">00:08–12</span><span>Dramatic wide crane exit revealing the complete monument</span></div>
+            <div class="cue-row"><span class="cue-t">00:12–15</span><span>Sculpture performs a visible final shift as <strong>SOMETHING IS SHIFTING.</strong> enters</span></div>
+            <div class="cue-row"><span class="cue-t">00:15–19</span><span>Dramatic metallic slash across <strong>KHAOS</strong> + cavernous sub tail</span></div>
+          </div>
+          <div class="vid-actions">
+            <button type="button" class="btn cyan" onclick="soloPlay('vid-03')">🔊 Solo With Sound</button>
+            <a class="btn primary" href="./KHAOS_03_THE_SHIFT.mp4" download="KHAOS_03_THE_SHIFT.mp4">Download .MP4 ↓</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <h2>SIDE-BY-SIDE EXECUTION MATRIX</h2>
+      <span>CAMERA · SCULPTURE · TYPOGRAPHY · SOUND DESIGN</span>
+    </div>
+    <div class="matrix-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>01 — THE REVELATION (18s)</th>
+            <th>02 — THE AWAKENING (19s)</th>
+            <th>03 — THE SHIFT (19s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CAMERA MOVEMENT</td>
+            <td>Extreme macro skim (3.3×) along upper-left rim → smooth diagonal bank across top intersection → slow, authoritative wide crane pullback (1.0×) → motionless lock.</td>
+            <td>Locked dark macro on lower-right nexus (2.8×) → subtle low-frequency camera shudder during activation → sweeping orbital arc pullback (yaw -17° → +17°) → level lock-in.</td>
+            <td>Aggressive wide-angle (780mm–940mm) forward push along rail → banking dive <em>through</em> circular opening (3.65×) → dramatic backwards portal exit into wide monument.</td>
+          </tr>
+          <tr>
+            <td>SCULPTURE ANIMATION</td>
+            <td>Dormant edge reveal → restrained, elegant counter-rotation between circular ring &amp; rear twisted column (3–12s) → whisper-subtle living light drift during text hold.</td>
+            <td>Zero motion in 0–3s → heavy physical mechanical tremor at 3s → full 3-plane 3D rotation/flex activation → decisive hydraulic lock-in at 12.8s into exact source geometry.</td>
+            <td>Maximum 2.2× 3D plane separation during portal transit (4–8s) → deliberate, unmistakable wide-scale mechanical rotation &amp; column shift at 12–14.8s right on cue.</td>
+          </tr>
+          <tr>
+            <td>TYPOGRAPHY TREATMENT</td>
+            <td>Zero text 0–12s. Slow deliberate fade of extracted <code>SOMETHING IS SHIFTING.</code> (12–15s), followed by smooth studio chrome light sweep revealing exact <code>KHAOS</code> (15–18s).</td>
+            <td>Zero text 0–13s. Crisp authoritative fade of <code>SOMETHING IS SHIFTING.</code> (13–16s) after hydraulic settle, followed by sharper platinum reflection sweep across <code>KHAOS</code> (16–19s).</td>
+            <td>Zero text 0–12.4s. <code>SOMETHING IS SHIFTING.</code> enters precisely during the sculpture's wide physical shift (12.4–15s), capped by a bold high-contrast reflection slash across <code>KHAOS</code> (15–19s).</td>
+          </tr>
+          <tr>
+            <td>SOUND DESIGN</td>
+            <td>41Hz subterranean drone → bowed metallic harmonics → crisp breath of near-silence at 11.7s → icy modal ping (12.0s) → monumental 38Hz sub-impact + steel tail (15.0s).</td>
+            <td>Near-silent dark room floor (0–3s) → accelerating dark techno actuator pulse (3–10s) → hydraulic lock thud (12.65s) → cold steel tone (13.15s) → massive controlled sub-drop (16.0s).</td>
+            <td>Close metallic scrape → stereo-panned Doppler chrome rush passing through portal (4–8s) → vast cavernous pullback bloom → tectonic shift impact (12.15s) → huge KHAOS drop (15.05s).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head">
+      <h2>CINEMATIC STORYBOARD CONTACT SHEETS</h2>
+      <span>5 KEY TIMESTAMPS PER VERSION · 1080×1920 NATIVE FRAMES</span>
+    </div>
+    <div class="sheets-stack">
+      <div class="sheet-card">
+        <div class="sheet-label">01 // THE REVELATION — KEYFRAME PROGRESSION (1.5s · 5.2s · 9.8s · 13.8s · 16.8s)</div>
+        <img src="./sheet_01_revelation.jpg?v=1" alt="The Revelation storyboard sheet" loading="lazy">
+      </div>
+      <div class="sheet-card">
+        <div class="sheet-label">02 // THE AWAKENING — KEYFRAME PROGRESSION (1.5s · 5.2s · 8.5s · 14.5s · 17.6s)</div>
+        <img src="./sheet_02_awakening.jpg?v=1" alt="The Awakening storyboard sheet" loading="lazy">
+      </div>
+      <div class="sheet-card">
+        <div class="sheet-label">03 // THE SHIFT — KEYFRAME PROGRESSION (2.0s · 6.0s · 10.2s · 13.6s · 17.2s)</div>
+        <img src="./sheet_03_shift.jpg?v=1" alt="The Shift storyboard sheet" loading="lazy">
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const vids = ['vid-01', 'vid-02', 'vid-03'].map(id => document.getElementById(id));
+    document.getElementById('btn-play-all').addEventListener('click', () => {
+      vids.forEach(v => { v.muted = true; v.currentTime = 0; v.play().catch(() => {}); });
+    });
+    document.getElementById('btn-pause-all').addEventListener('click', () => {
+      vids.forEach(v => v.pause());
+    });
+    document.getElementById('btn-restart-all').addEventListener('click', () => {
+      vids.forEach(v => { v.currentTime = 0; });
+    });
+    window.soloPlay = (id) => {
+      vids.forEach(v => {
+        if (v.id === id) {
+          v.muted = false;
+          v.currentTime = 0;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+          v.muted = true;
+        }
+      });
+    };
+  </script>
+</body>
+</html>
