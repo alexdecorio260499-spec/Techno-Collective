@@ -207,102 +207,95 @@ def synth_version_01_revelation(out_path, duration=18.0):
     write_wav_stereo(out_path, stereo)
 
 
-def synth_version_02_awakening(out_path, duration=19.0):
-    """02 — THE AWAKENING (19.0s): Dormant silence -> 3.0s mechanical vibration pulses -> 6.0-10.0s accelerating activation -> 12.7s lock thud -> 13.1s text -> 16.0s KHAOS impact."""
+def synth_version_02_awakening(out_path, duration=18.0):
+    """02 — THE AWAKENING (18.0s): Shadow emergence (0-4s) -> ascending column studio sweep (4-8s) -> reveal pullback (8-12s) -> 12.0s text -> 15.0s KHAOS drop."""
     n = int(round(duration * SR))
     t = np.arange(n, dtype=np.float32) / SR
     rng = np.random.default_rng(202)
     stereo = np.zeros((n, 2), dtype=np.float32)
 
-    # 1. Dormant deep dark room floor (0.0s -> 3.0s barely audible, then wakes up!)
-    floor_env = env_smooth(t, 0.0, 18.7, attack=0.8, release=1.8) * (0.14 + 0.86 * np.clip((t - 2.6) / 6.0, 0.0, 1.0))
-    # Breath dip right before KHAOS drop at 15.5-15.95s
-    drop_dip = 1.0 - 0.72 * np.exp(-((t - 15.72) / 0.28) ** 2)
-    ph = 2 * np.pi * np.cumsum(38.9 + 2.0 * np.sin(0.22 * t)) / SR
+    # 1. Dormant deep dark room floor waking smoothly as studio lights rise
+    floor_env = env_smooth(t, 0.0, 17.7, attack=0.8, release=1.8) * (0.16 + 0.84 * np.clip((t - 2.4) / 5.5, 0.0, 1.0))
+    drop_dip = 1.0 - 0.76 * np.exp(-((t - 14.70) / 0.28) ** 2)
+    ph = 2 * np.pi * np.cumsum(38.9 + 1.8 * np.sin(0.22 * t)) / SR
     stereo[:, 0] += np.sin(ph) * floor_env * drop_dip * 0.36
     stereo[:, 1] += np.sin(ph + 0.15) * floor_env * drop_dip * 0.36
 
-    # 2. Mechanical vibration pulses (3.0s -> 11.8s): heavy dark industrial techno heartbeat/actuator (124 BPM-inspired slow double-pulse!)
-    vib_env = env_smooth(t, 2.8, 12.6, attack=1.4, release=0.8)
-    # Slow accelerating mechanical LFO (1.5 Hz -> 3.8 Hz)
-    lfo_rate = 1.4 + 2.2 * np.clip((t - 3.0) / 7.0, 0.0, 1.0)
+    # 2. Subtle deep industrial low-frequency pulse (2.8s -> 11.4s)
+    vib_env = env_smooth(t, 2.8, 11.6, attack=1.4, release=0.8)
+    lfo_rate = 1.3 + 1.9 * np.clip((t - 3.0) / 6.5, 0.0, 1.0)
     lfo_ph = 2 * np.pi * np.cumsum(lfo_rate) / SR
     mech_pulse = np.maximum(0.0, np.sin(lfo_ph)) ** 3.2
-    ph_m = 2 * np.pi * np.cumsum(52.0 + 18.0 * mech_pulse) / SR
-    mech_sig = np.tanh(np.sin(ph_m) * 2.1) * mech_pulse * vib_env * 0.34
+    ph_m = 2 * np.pi * np.cumsum(52.0 + 16.0 * mech_pulse) / SR
+    mech_sig = np.tanh(np.sin(ph_m) * 2.0) * mech_pulse * vib_env * 0.32
     stereo[:, 0] += mech_sig
     stereo[:, 1] += mech_sig
 
-    # 3. Activation industrial turbine & chrome resonance sweep (6.0s -> 12.8s)
-    act_env = env_smooth(t, 5.8, 12.85, attack=2.2, release=0.55)
-    n_l = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 140.0, 1600.0)
-    n_r = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 140.0, 1600.0)
-    f_res = 146.8 + 42.0 * np.clip((t - 6.0) / 4.8, 0.0, 1.0)
+    # 3. Studio chrome resonance sweep during ascending flyover & reveal (4.0s -> 11.8s)
+    act_env = env_smooth(t, 4.0, 11.85, attack=2.0, release=0.55)
+    n_l = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 130.0, 1500.0)
+    n_r = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 130.0, 1500.0)
+    f_res = 146.8 + 38.0 * np.clip((t - 4.2) / 5.5, 0.0, 1.0)
     ph_res = 2 * np.pi * np.cumsum(f_res) / SR
-    chrome_hum = (np.sin(ph_res) * 0.5 + np.sin(ph_res * 1.498) * 0.35 + np.sin(ph_res * 2.83) * 0.15) * act_env * 0.24
+    chrome_hum = (np.sin(ph_res) * 0.5 + np.sin(ph_res * 1.498) * 0.35 + np.sin(ph_res * 2.83) * 0.15) * act_env * 0.22
     pan = 0.5 + 0.4 * np.sin(2 * np.pi * 0.35 * t)
-    stereo[:, 0] += chrome_hum * (0.6 + 0.4 * pan) + n_l * act_env * 0.14
-    stereo[:, 1] += chrome_hum * (0.6 + 0.4 * (1.0 - pan)) + n_r * act_env * 0.14
+    stereo[:, 0] += chrome_hum * (0.6 + 0.4 * pan) + n_l * act_env * 0.13
+    stereo[:, 1] += chrome_hum * (0.6 + 0.4 * (1.0 - pan)) + n_r * act_env * 0.13
 
-    # 4. Hydraulic settling lock thud at 12.65s (full sculpture locks into original poster!)
-    add_khaos_impact(stereo, t, t_hit=12.65, tail_dur=1.6, amp=0.38)
+    # 4. Controlled reveal settle at 11.8s + SOMETHING IS SHIFTING. tone at 12.1s
+    add_khaos_impact(stereo, t, t_hit=11.80, tail_dur=1.5, amp=0.34)
+    add_metallic_shimmer(stereo, t, t_hit=12.10, dur=2.7, amp=0.26, pan=0.14)
 
-    # 5. SOMETHING IS SHIFTING. metallic tone at 13.15s
-    add_metallic_shimmer(stereo, t, t_hit=13.15, dur=2.7, amp=0.26, pan=0.14)
+    # 5. KHAOS monumental low-frequency impact at 15.02s
+    add_khaos_impact(stereo, t, t_hit=15.02, tail_dur=3.0, amp=0.94)
 
-    # 6. KHAOS monumental low-frequency impact at 16.02s
-    add_khaos_impact(stereo, t, t_hit=16.02, tail_dur=3.0, amp=0.95)
-
-    stereo = chamber_reverb(stereo, wet=0.35, decay=0.58)
+    stereo = chamber_reverb(stereo, wet=0.36, decay=0.58)
     stereo *= env_smooth(t, 0.0, duration, attack=0.12, release=0.45)[:, None]
     write_wav_stereo(out_path, stereo)
 
 
-def synth_version_03_shift(out_path, duration=19.0):
-    """03 — THE SHIFT (19.0s): Close chrome immersion -> 4.0-8.0s stereo Doppler portal dive -> 8.0-12.0s expansive pullback -> 12.1s tectonic shift lock -> 15.0s KHAOS drop."""
+def synth_version_03_shift(out_path, duration=18.0):
+    """03 — THE SHIFT (18.0s): Low-rim glide (0-4s) -> diagonal sweep across void (4-8s) -> architectural pullback (8-12s) -> 12.1s text -> 15.0s KHAOS drop."""
     n = int(round(duration * SR))
     t = np.arange(n, dtype=np.float32) / SR
     rng = np.random.default_rng(303)
     stereo = np.zeros((n, 2), dtype=np.float32)
 
-    # 1. Deep subterranean warp drone
-    shift_dip = 1.0 - 0.80 * np.exp(-((t - 14.70) / 0.32) ** 2)
-    drone_env = env_smooth(t, 0.0, 18.6, attack=1.2, release=2.0) * shift_dip
-    # Pitch bends downward during portal transit (4-8s) for Doppler gravity feel
-    portal_bend = -5.5 * np.exp(-((t - 6.2) / 1.8) ** 2)
+    # 1. Deep subterranean stereo drone
+    shift_dip = 1.0 - 0.80 * np.exp(-((t - 14.70) / 0.30) ** 2)
+    drone_env = env_smooth(t, 0.0, 17.6, attack=1.2, release=2.0) * shift_dip
+    portal_bend = -4.5 * np.exp(-((t - 6.0) / 1.8) ** 2)
     ph = 2 * np.pi * np.cumsum(43.6 + portal_bend) / SR
     sub = np.tanh((np.sin(ph) * 0.8 + np.sin(ph * 2.0) * 0.22) * 1.35) * drone_env * 0.40
     stereo[:, 0] += sub
     stereo[:, 1] += sub
 
-    # 2. Portal Transit Stereo Doppler Whoosh & Metallic Pass (3.2s -> 9.2s)
+    # 2. Stereo tracking sweep & Doppler metallic resonance (3.2s -> 9.0s)
     port_env = np.exp(-((t - 6.0) / 2.2) ** 2)
-    wn_l = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 90.0, 2400.0)
-    wn_r = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 90.0, 2400.0)
-    # Pan sweeps hard left -> center -> right as camera passes THROUGH the circular chrome ring!
-    pan_sweep = np.clip((t - 4.0) / 4.2, 0.0, 1.0)
-    # Eerie Doppler metallic whine dropping from 420Hz -> 130Hz through the opening
-    f_dop = 130.0 + 310.0 / (1.0 + np.exp((t - 5.9) * 1.35))
+    wn_l = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 90.0, 2200.0)
+    wn_r = bandpass_fft(rng.normal(0, 1, n).astype(np.float32), 90.0, 2200.0)
+    pan_sweep = np.clip((t - 3.8) / 4.4, 0.0, 1.0)
+    f_dop = 135.0 + 275.0 / (1.0 + np.exp((t - 5.8) * 1.25))
     ph_d = 2 * np.pi * np.cumsum(f_dop) / SR
-    dop_tone = (np.sin(ph_d) * 0.55 + np.sin(ph_d * 1.414) * 0.28 + np.sin(ph_d * 2.71) * 0.14) * port_env * 0.28
-    stereo[:, 0] += (dop_tone + wn_l * port_env * 0.24) * (1.0 - 0.65 * pan_sweep)
-    stereo[:, 1] += (dop_tone + wn_r * port_env * 0.24) * (0.35 + 0.65 * pan_sweep)
+    dop_tone = (np.sin(ph_d) * 0.55 + np.sin(ph_d * 1.414) * 0.28 + np.sin(ph_d * 2.71) * 0.14) * port_env * 0.26
+    stereo[:, 0] += (dop_tone + wn_l * port_env * 0.22) * (1.0 - 0.65 * pan_sweep)
+    stereo[:, 1] += (dop_tone + wn_r * port_env * 0.22) * (0.35 + 0.65 * pan_sweep)
 
-    # 3. Pullback vast cavernous sub-bloom (8.0s -> 12.2s)
-    bloom_env = env_smooth(t, 7.8, 12.4, attack=2.5, release=0.5)
-    f_bl = 82.4 + 28.0 * np.clip((t - 8.0) / 4.0, 0.0, 1.0)
+    # 3. Pullback vast cavernous sub-bloom (8.0s -> 11.9s)
+    bloom_env = env_smooth(t, 7.8, 12.1, attack=2.3, release=0.45)
+    f_bl = 82.4 + 28.0 * np.clip((t - 8.0) / 3.8, 0.0, 1.0)
     ph_bl = 2 * np.pi * np.cumsum(f_bl) / SR
     bloom = (np.sin(ph_bl) * 0.6 + np.sin(ph_bl * 1.5) * 0.3) * bloom_env * 0.22
     stereo[:, 0] += bloom
     stereo[:, 1] += bloom * 0.96
 
-    # 4. Tectonic mechanical shift impact at 12.15s (final sculpture shift) + SOMETHING IS SHIFTING. shimmer
-    add_khaos_impact(stereo, t, t_hit=12.15, tail_dur=1.9, amp=0.45)
-    add_metallic_shimmer(stereo, t, t_hit=12.35, dur=2.6, amp=0.26, pan=0.0)
+    # 4. Crisp reveal settle + SOMETHING IS SHIFTING. shimmer at 12.1s
+    add_khaos_impact(stereo, t, t_hit=11.95, tail_dur=1.6, amp=0.38)
+    add_metallic_shimmer(stereo, t, t_hit=12.15, dur=2.6, amp=0.26, pan=0.0)
 
-    # 5. Monumental KHAOS reveal impact at 15.05s + high metallic slash
-    add_khaos_impact(stereo, t, t_hit=15.05, tail_dur=3.8, amp=0.95)
-    add_metallic_shimmer(stereo, t, t_hit=15.10, dur=2.4, amp=0.22, pan=-0.2)
+    # 5. Monumental KHAOS reveal impact at 15.02s + icy metallic shimmer tail
+    add_khaos_impact(stereo, t, t_hit=15.02, tail_dur=3.0, amp=0.95)
+    add_metallic_shimmer(stereo, t, t_hit=15.08, dur=2.4, amp=0.22, pan=-0.2)
 
     stereo = chamber_reverb(stereo, wet=0.42, decay=0.66)
     stereo *= env_smooth(t, 0.0, duration, attack=0.12, release=0.50)[:, None]
@@ -313,8 +306,8 @@ if __name__ == "__main__":
     out_dir = "/Users/alex/.gemini/antigravity/brain/caf6c4ea-9b06-4d9f-9428-74b197be24de/scratch/post01_audio"
     os.makedirs(out_dir, exist_ok=True)
     synth_version_01_revelation(os.path.join(out_dir, "01_revelation.wav"), 18.0)
-    synth_version_02_awakening(os.path.join(out_dir, "02_awakening.wav"), 19.0)
-    synth_version_03_shift(os.path.join(out_dir, "03_shift.wav"), 19.0)
+    synth_version_02_awakening(os.path.join(out_dir, "02_awakening.wav"), 18.0)
+    synth_version_03_shift(os.path.join(out_dir, "03_shift.wav"), 18.0)
     for f in sorted(os.listdir(out_dir)):
         p = os.path.join(out_dir, f)
         print(f"✓ {f}: {os.path.getsize(p)/1024:.1f} KB")
